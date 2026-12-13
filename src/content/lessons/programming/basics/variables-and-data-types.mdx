@@ -1,18 +1,269 @@
 ---
 title: Variables & Data Types
-description: Store values in variables and learn the basic data types.
+description: Store values in variables and learn the basic data types in JavaScript and Python.
 order: 1
 duration: 15
 level: basic
 objectives:
-  - Declare variables in JavaScript and Python
-  - Recognise numbers, strings and booleans
+  - Create and change variables in JavaScript and Python
+  - Choose good variable names
+  - Recognise numbers, strings, booleans and "empty" values
+  - Check and convert the type of a value
 quiz:
   questions:
-    - question: Which keyword declares a variable that cannot be reassigned in JavaScript?
+    - question: Which keyword declares a variable that **cannot** be reassigned in JavaScript?
       options: [var, let, const, static]
       answer: const
-      explanation: "`const` creates a binding that cannot be reassigned."
+      explanation: "`const` creates a variable that cannot be given a new value. Use `let` when the value needs to change."
+    - question: What does `typeof "42"` return in JavaScript?
+      options: ['"number"', '"string"', '"boolean"', '"undefined"']
+      answer: '"string"'
+      explanation: The quotes make `"42"` a piece of text (a string), even though it looks like a number.
+    - question: In Python, what is the type of `3.5`?
+      options: [int, float, str, bool]
+      answer: float
+      explanation: Numbers with a decimal point are `float`. Whole numbers like `3` are `int`.
+    - question: What does `"5" + 3` produce in JavaScript?
+      options: ['8', '"53"', 'An error', '15']
+      answer: '"53"'
+      explanation: When one side of `+` is a string, JavaScript joins the values as text, so you get `"53"`.
+    - question: Which of these is a valid variable name?
+      options: [2ndPlace, my-score, totalScore, let]
+      answer: totalScore
+      explanation: Names can't start with a digit, can't contain `-`, and can't be a reserved word like `let`.
 ---
 
-A **variable** is a named box that stores a value. Full lesson text arrives in Stage 2.
+Every program works with information: a player's score, a username, whether a light is on.
+To work with that information, a program needs somewhere to keep it. That place is a
+**variable**.
+
+## What is a variable?
+
+Think of a variable as a **labelled box**. The label is the variable's *name*, and the
+thing inside is its *value*. You can look inside the box, and you can replace what's in it.
+
+Here is how you create two variables and print them. First in JavaScript:
+
+```js run
+let name = "Ada";
+let age = 16;
+
+console.log(name);
+console.log(age);
+```
+
+And the same program in Python:
+
+```python run
+name = "Ada"
+age = 16
+
+print(name)
+print(age)
+```
+
+The `=` sign means **"store the value on the right in the variable on the left"**. It is
+not the same as `=` in maths: it is an instruction, not a statement that two things are equal.
+
+<Callout type="note">
+In JavaScript you introduce a new variable with `let` (or `const`, see below). In Python you
+simply assign a value, and the variable is created automatically.
+</Callout>
+
+### Changing a variable
+
+Because a variable is a box, you can put a new value in it. The old value is replaced.
+
+```js run
+let score = 10;
+score = score + 5; // take the current score, add 5, store the result
+console.log(score); // 15
+```
+
+Read `score = score + 5` from right to left: first work out `score + 5` (that's `15`), then
+store `15` in `score`.
+
+### Variables that never change: `const`
+
+Some values should never change, like the number of days in a week. In JavaScript, declare
+them with `const`:
+
+```js
+const daysInWeek = 7;
+daysInWeek = 8; // ❌ TypeError: Assignment to constant variable.
+```
+
+<Callout type="tip">
+In JavaScript, use `const` by default and switch to `let` only when the value really needs
+to change. You may also see `var` in older code. Avoid it: it has confusing rules.
+</Callout>
+
+Python has no `const`. By convention, programmers write constant names in capitals, such as
+`DAYS_IN_WEEK = 7`, to say "please don't change this".
+
+## Naming variables
+
+A good name tells the reader what the box contains. The rules are almost the same in both
+languages:
+
+- Use letters, digits and underscores (`_`). JavaScript also allows `$`.
+- A name **cannot start with a digit**.
+- No spaces or hyphens.
+- You can't use reserved words like `let`, `if` or `class`.
+- Names are case-sensitive: `score` and `Score` are different variables.
+
+| Good name | Poor name | Why |
+|---|---|---|
+| `totalPrice` | `tp` | Says what it stores |
+| `isLoggedIn` | `flag` | Clear yes/no meaning |
+| `studentCount` | `x` | `x` could be anything |
+
+JavaScript programmers usually write names in **camelCase** (`totalPrice`). Python
+programmers usually use **snake_case** (`total_price`).
+
+## Data types
+
+Every value has a **type**, which tells the computer what kind of value it is and what you
+can do with it. You can multiply two numbers, but you can't multiply two names.
+
+| Kind of value | JavaScript | Python | Examples |
+|---|---|---|---|
+| Whole number | `number` | `int` | `16`, `-3`, `2026` |
+| Decimal number | `number` | `float` | `3.14`, `-0.5` |
+| Text | `string` | `str` | `"hello"`, `'Ada'` |
+| True or false | `boolean` | `bool` | `true` / `True` |
+| "No value" | `null`, `undefined` | `None` | |
+
+### Numbers
+
+JavaScript has a single `number` type for all numbers. Python separates whole numbers
+(`int`) from decimal numbers (`float`).
+
+```python run
+apples = 12        # int
+price = 0.75       # float
+print(apples * price)
+```
+
+### Strings
+
+A **string** is text inside quotes. You can join strings with `+`, and you can put values
+inside a string. JavaScript uses backticks and `${ }`, Python uses an `f` before the quotes:
+
+```js run
+const name = "Ada";
+console.log("Hello, " + name + "!");
+console.log(`Hello, ${name}! Your name has ${name.length} letters.`);
+```
+
+```python run
+name = "Ada"
+print("Hello, " + name + "!")
+print(f"Hello, {name}! Your name has {len(name)} letters.")
+```
+
+### Booleans
+
+A **boolean** is either true or false. Booleans answer yes/no questions, like "is the
+player still alive?". Notice the capital letter in Python:
+
+```js run
+const isRaining = false;
+console.log(isRaining);
+console.log(10 > 3); // comparisons produce booleans
+```
+
+```python run
+is_raining = False
+print(is_raining)
+print(10 > 3)
+```
+
+### "No value"
+
+Sometimes a box is deliberately empty. Python uses `None`. JavaScript has `null` (empty on
+purpose) and `undefined` (a variable that was never given a value).
+
+## Checking a type
+
+You can ask for the type of any value. In JavaScript use `typeof`, in Python use `type()`:
+
+```js run
+console.log(typeof 42);       // "number"
+console.log(typeof "hello");  // "string"
+console.log(typeof true);     // "boolean"
+```
+
+```python run
+print(type(42))       # <class 'int'>
+print(type(4.2))      # <class 'float'>
+print(type("hello"))  # <class 'str'>
+print(type(True))     # <class 'bool'>
+```
+
+Both languages are **dynamically typed**: a variable's type is decided by the value it holds
+right now, and the same variable could hold a number now and a string later. That is
+allowed, but it usually makes programs harder to understand.
+
+## Converting between types
+
+Values that come from a user, like text typed into a form, arrive as strings. To do maths
+with them you must **convert** them first:
+
+```js run
+const typed = "5";
+const number = Number(typed);
+console.log(number + 3);       // 8
+console.log(String(42) + "!"); // "42!"
+```
+
+```python run
+typed = "5"
+number = int(typed)
+print(number + 3)      # 8
+print(str(42) + "!")   # 42!
+```
+
+## Common mistakes
+
+<Callout type="warning" title="Mixing strings and numbers">
+In JavaScript, `"5" + 3` gives `"53"`: the number is turned into text and the two are
+joined. In Python, `"5" + 3` is an error. In both languages, convert first: `Number("5") + 3`
+or `int("5") + 3`.
+</Callout>
+
+- **Forgetting the quotes.** `name = Ada` looks for a *variable* called `Ada`. Text needs
+  quotes: `name = "Ada"`.
+- **Wrong capital letters.** Python's booleans are `True` and `False`; JavaScript's are
+  `true` and `false`.
+- **Confusing `=` and `==`.** `=` stores a value. `==` (and `===` in JavaScript) *compares*
+  two values.
+- **Using a variable before creating it.** The computer reads from top to bottom, so create
+  the box before you use it.
+
+## Try it yourself
+
+Fix the program so that it prints exactly `Ada is 16 years old`:
+
+```python exercise expected="Ada is 16 years old" hint="Only the age needs to change."
+name = "Ada"
+age = 15
+print(f"{name} is {age} years old")
+```
+
+The value below is stored as text. Change the first line so that the program prints
+`number`:
+
+```js exercise expected="number" hint="Numbers are written without quotes."
+let points = "10";
+console.log(typeof points);
+```
+
+## Summary
+
+- A **variable** is a named box that stores a value. `=` puts a value into the box.
+- In JavaScript, use `const` for values that never change and `let` for values that do.
+- The basic types are **numbers**, **strings**, **booleans** and "no value"
+  (`null`/`undefined`/`None`).
+- Use `typeof` (JavaScript) or `type()` (Python) to check a type, and `Number()`/`String()`
+  or `int()`/`str()` to convert.

@@ -3,11 +3,15 @@
  * Lesson page frame: breadcrumbs, chapter sidebar, lesson header, the lesson body
  * (default slot) and previous/next links.
  */
+import 'katex/dist/katex.min.css';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import LessonSidebar from '../components/layout/LessonSidebar.astro';
 import PrevNext from '../components/layout/PrevNext.astro';
+import Quiz from '../components/quiz/Quiz';
+import MarkCompleteButton from '../components/quiz/MarkCompleteButton';
 import type { LessonInfo, SubjectTree } from '../lib/content-model';
+import type { RenderedQuiz } from '../lib/inline-markdown';
 import { findNeighbors } from '../lib/content-model';
 import { url } from '../lib/url';
 
@@ -15,9 +19,11 @@ interface Props {
   tree: SubjectTree;
   lesson: LessonInfo;
   objectives: string[];
+  /** The lesson's quiz, with text already rendered to HTML. */
+  quiz?: RenderedQuiz;
 }
 
-const { tree, lesson, objectives } = Astro.props;
+const { tree, lesson, objectives, quiz } = Astro.props;
 const chapterGroup = tree.chapters.find((c) => c.chapter.slug === lesson.chapter)!;
 const { prev, next } = findNeighbors(tree, lesson.id);
 const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
@@ -58,9 +64,35 @@ const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
           }
         </header>
 
-        <div class="lesson-body mt-8">
+        <div class="lesson-body prose prose-slate mt-8 max-w-none dark:prose-invert">
           <slot />
         </div>
+
+        {
+          quiz ? (
+            <section aria-labelledby="quiz-title" class="mt-12">
+              <h2 id="quiz-title" class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                Check your understanding
+              </h2>
+              <p class="mt-1 mb-5 text-slate-600 dark:text-slate-400">
+                Answer the questions to complete this lesson. You need {Math.round(quiz.passScore * 100)}% to pass.
+              </p>
+              <Quiz
+                client:load
+                lessonId={lesson.id}
+                passScore={quiz.passScore}
+                questions={quiz.questions}
+                nextLesson={next ? { href: next.href, title: next.title } : undefined}
+              />
+            </section>
+          ) : (
+            <section aria-labelledby="complete-title" class="mt-12 rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
+              <h2 id="complete-title" class="text-lg font-semibold text-slate-900 dark:text-white">Finished this lesson?</h2>
+              <p class="mt-1 mb-4 text-slate-600 dark:text-slate-400">Mark it as complete to track your progress.</p>
+              <MarkCompleteButton client:idle lessonId={lesson.id} />
+            </section>
+          )
+        }
 
         <PrevNext prev={prev} next={next} />
       </div>

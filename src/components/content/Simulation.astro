@@ -1,0 +1,16 @@
+---
+/**
+ * Interactive simulation inside a lesson: <Simulation name="uniform-motion" />.
+ * Unknown names fail the build. Register new simulations in ../sims/registry.ts and here.
+ */
+import { assertSimulation } from '../sims/registry';
+import UniformMotionSim from '../sims/UniformMotionSim';
+
+interface Props {
+  name: string;
+}
+
+const simulation = assertSimulation(Astro.props.name);
+---
+
+{simulation === 'uniform-motion' && <UniformMotionSim client:visible />}

@@ -129,26 +129,152 @@
 
 ---
 
-## Stage 2 — Lesson page (outline; detailed before starting)
-- Prose styling (`@tailwindcss/typography`, 70ch), objectives box, duration/level meta.
-- `remark-math` + `rehype-katex`, KaTeX CSS; display math scrolls horizontally inside its box.
-- `Callout` component passed via `<Content components={…} />`.
-- Shiki dual themes for static code.
-- Full text of the 3 sample lessons; `docs/authoring-guide.md`.
-- Tests: math renders `.katex` elements; callout renders; no page overflow with long formulas.
+## Stage 2 — Lesson page
 
-## Stage 3 — Quiz (outline)
-- `src/lib/quiz.ts` (pure scoring), `components/quiz/Quiz.tsx`; inline Markdown/math in questions rendered at build time and passed as HTML.
-- Completion → `recordQuizResult`; "Mark as complete" for lessons without quiz.
-- Tests: unit scoring/pass; e2e answer-all → completed status on subject page; keyboard operation.
+Review Focus additions for Stage 2:
+6. A very long display formula or wide table on a 375 px phone → scrolls inside its own box; the page itself never scrolls sideways. (Task 6)
+7. An author misspells a callout type (`<Callout type="tipp">`) → the build fails naming the allowed types, instead of rendering an unstyled box. (Task 6)
 
-## Stage 4 — Code editor (outline)
-- `remark-runnable-code` turns `run` / `exercise expected="…" hint="…"` fences into `<CodeRunner>`.
-- CodeMirror editor island; `run-code.ts` worker orchestration with 5 s timeout; JS worker; Python worker loading self-hosted Pyodide (`scripts/copy-pyodide.mjs`).
-- `check-output.ts` (trim, normalise line endings).
-- Tests: unit for check-output and remark plugin; e2e run JS, exercise pass/fail, infinite loop times out, Python run (one test).
+### Task 6: Lesson rendering pipeline (math, code, prose, callouts)
 
-## Stage 5 — Physics simulation (outline)
-- `lib/physics/uniform-motion.ts` (pure), `sims/registry.ts`, `UniformMotionSim.tsx`, `SimSlider`, `LineChart` (SVG).
-- Reduced motion: time scrubber instead of autoplay.
-- Tests: unit physics; e2e slider changes readout/graph; ux-audit.
+**Files:**
+- Modify: `astro.config.mjs` (remark-math, rehype-katex, Shiki dual themes `github-light`/`github-dark`), `src/layouts/LessonLayout.astro` (prose wrapper, KaTeX CSS), `src/styles/global.css` (prose tweaks, dark Shiki, `.katex-display` horizontal scroll, table scroll)
+- Modify: `src/pages/[subject]/[chapter]/[lesson].astro` (pass `components={{ Callout, table: ScrollTable }}` to `<Content />`)
+- Create: `src/components/content/Callout.astro`, `src/components/content/ScrollTable.astro`, `src/lib/callout.ts`
+- Test: `tests/unit/callout.test.ts`, `tests/e2e/lesson-rendering.spec.ts`
+
+**Interfaces:**
+- Produces: `CALLOUT_TYPES = ['tip','note','warning'] as const`; `type CalloutType`; `calloutConfig(type: string): { label: string; tone: CalloutType }` — throws `Error` "Unknown callout type "tipp". Use one of: tip, note, warning." (RF 7).
+- `Callout` props `{ type?: CalloutType = 'note'; title?: string }`, renders `<aside role="note" data-callout={type}>` with a visible label (title or default "Tip"/"Note"/"Watch out").
+- `ScrollTable` wraps `<table>` in `<div class="table-scroll">` (overflow-x auto).
+
+- [ ] Step 1: Unit tests for `calloutConfig` (labels, unknown type error). E2E (using the sample lessons, which gain a formula, a table, a callout and a code block in this task): lesson page contains `.katex` (inline) and `.katex-display` (block); `[data-callout="tip"]` visible with its label; code block `pre.astro-code` present; dark mode switches code colours (computed color differs between light/dark); 375 px: no page overflow with a deliberately long display formula (RF 6).
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: `npm test`, build, e2e → PASS. Step 5: commit.
+
+### Task 7: Full sample lessons and authoring guide
+
+**Files:**
+- Modify: the three lesson `.mdx` files (full text; quizzes with 4–5 questions each)
+- Create: `docs/authoring-guide.md`; Modify: `README.md` (link to guide)
+- Test: `tests/e2e/lesson-content.spec.ts`
+
+Content requirements (high school level, plain English, short paragraphs, worked examples):
+- Programming — variables (box analogy), `let`/`const` in JS and assignment in Python, naming rules, types (number/int/float, string, boolean, null/None), checking types (`typeof`, `type()`), common mistakes (`"5" + 3`). Code fences use `js`/`python` with `run` or `exercise expected="…"` meta (become runnable in Stage 4; render as static code until then).
+- Mathematics — what a linear equation is, the balance principle, step-by-step method, 4 worked examples (incl. brackets, fractions, unknown on both sides), checking the solution, special cases (no solution / infinitely many), a word problem, common mistakes.
+- Physics — position, displacement, velocity, `v = Δx/Δt`, `x(t) = x₀ + v·t`, table of values, reading x–t and v–t graphs (slope / area), unit conversion km/h ↔ m/s, 2 worked examples, common mistakes. The `<Simulation>` tag is added in Stage 5.
+
+- [ ] Step 1: E2E: each lesson shows its section headings (e.g. Programming "Data types", Mathematics "Worked examples", Physics "The position formula"), at least one `.katex` in Math and Physics, and no page overflow at 375 px for all three.
+- [ ] Step 2: FAIL. Step 3: write content + guide. Step 4: build + all tests PASS; screenshots reviewed light/dark/mobile. Step 5: commit; push.
+
+## Stage 3 — Quiz
+
+Review Focus additions for Stage 3:
+8. A student double-clicks an option, or clicks a second option after answering → the first answer stands and is counted once. (Task 8)
+9. A student who already passed retakes the quiz and scores lower → the lesson stays Completed and the best score is kept. (Task 3 tests cover the store; Task 9 e2e confirms through the UI)
+10. Keyboard only: Tab reaches the options, arrow keys move between them, Enter/Space answers, focus moves to "Next question" so the student never loses their place. (Task 9)
+
+### Task 8: Quiz logic and build-time rendering of quiz text
+
+**Files:**
+- Create: `src/lib/quiz.ts`, `src/lib/inline-markdown.ts`
+- Test: `tests/unit/quiz.test.ts`, `tests/unit/inline-markdown.test.ts`
+
+**Interfaces:**
+- `type QuizState = { index: number; answers: (string | null)[]; finished: boolean }`
+- `type QuizAction = { type: 'select'; option: string } | { type: 'next' } | { type: 'restart' }`
+- `initialQuizState(questionCount: number): QuizState`
+- `quizReducer(state: QuizState, action: QuizAction): QuizState` — `select` only records when the current question is unanswered; `next` only advances when answered; after the last question `next` sets `finished`; `restart` resets.
+- `scoreQuiz(answers: (string | null)[], correctAnswers: string[]): { correct: number; total: number; score: number }` (score 0–1; unanswered = wrong).
+- `renderInlineMarkdown(text: string): Promise<string>` — Markdown + `$math$` → HTML (KaTeX), without a wrapping `<p>` when the text is a single paragraph.
+- `type RenderedQuestion = { questionHtml: string; options: { value: string; html: string }[]; answer: string; explanationHtml?: string }`; `renderQuiz(quiz: Quiz): Promise<{ passScore: number; questions: RenderedQuestion[] }>` in `inline-markdown.ts`.
+
+- [ ] Step 1: Tests — reducer: select records answer; second select ignored (RF 8); next before answering ignored; next advances; next on last → finished; restart. scoreQuiz: 4/5 → 0.8; nulls count wrong. renderInlineMarkdown: `**bold**` → `<strong>`; `` `x` `` → `<code>`; `$x^2$` → contains `class="katex"`; no `<p>` wrapper; plain text unchanged.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: PASS. Step 5: commit.
+
+### Task 9: Quiz UI and completion
+
+**Files:**
+- Create: `src/components/quiz/Quiz.tsx`, `src/components/quiz/MarkCompleteButton.tsx`
+- Modify: `src/layouts/LessonLayout.astro` (section "Check your understanding" between content and prev/next), `src/pages/[subject]/[chapter]/[lesson].astro` (pass rendered quiz)
+- Test: `tests/e2e/quiz.spec.ts`
+
+**Behaviour (spec §9):** one question at a time; header "Question n of N" + progress bar; options as large buttons; choosing locks the question, marks the choice ✓/✗, reveals the correct option, shows "Correct!" / "Not quite." + explanation in an `aria-live` region and moves focus to "Next question" ("See results" on the last). Results: "You got c of N right (p%)"; pass (≥ passScore) → "Lesson completed!" and a "Next lesson" link when one exists; fail → "You need p% to complete this lesson." Both offer "Try again". Finishing calls `recordQuizResult`. Lessons without a quiz show `MarkCompleteButton` ("Mark as complete" → "Completed").
+
+- [ ] Step 1: E2E — all correct → 100%, "Lesson completed!", subject page shows Completed; one wrong answer shows "Not quite." + explanation and reveals the correct option; 2 of 5 → fail message, lesson stays In progress, Try again returns to question 1; retake after pass with 0% keeps Completed (RF 9); keyboard-only run (RF 10); math in the Mathematics quiz renders `.katex`.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
+
+## Stage 4 — Code editor
+
+Review Focus additions for Stage 4:
+11. Infinite loop or endless printing → stopped after 5 s with "Your code took too long — is there an infinite loop?"; output is capped (first 1,000 lines) so the page stays responsive. (Task 10 unit for the cap; Task 11 e2e for the timeout)
+12. Code that throws → the error is shown in red, never a blank panel; Python tracebacks are trimmed to the lines from the student's code, with the last line (the error itself) emphasised. (Task 10 unit, Task 11 e2e)
+13. Python can't load (offline, blocked) → a friendly "Python couldn't be loaded. Check your connection and press Run to try again." and Run works again afterwards. (Task 11)
+14. Exercise output with a trailing newline, trailing spaces or Windows line endings → still counts as correct. (Task 10)
+15. Keyboard users can always leave the editor: Esc then Tab moves focus out (CodeMirror tab-focus mode), and a hint under the editor says so. Ctrl/Cmd+Enter runs. (Task 11)
+
+### Task 10: Code block parsing, output checking and Pyodide hosting
+
+**Files:**
+- Create: `src/lib/runner/code-meta.ts`, `src/lib/remark/remark-runnable-code.ts`, `src/lib/runner/check-output.ts`, `src/lib/runner/format.ts`, `scripts/copy-pyodide.mjs`
+- Modify: `astro.config.mjs` (add remark plugin), `package.json` (`predev`/`prebuild`: `node scripts/copy-pyodide.mjs`)
+- Test: `tests/unit/code-meta.test.ts`, `tests/unit/remark-runnable-code.test.ts`, `tests/unit/check-output.test.ts`, `tests/unit/format.test.ts`
+
+**Interfaces:**
+- `type RunnableLanguage = 'javascript' | 'python'`
+- `parseCodeMeta(lang: string | null, meta: string | null): null | { language: RunnableLanguage; mode: 'run' | 'exercise'; expected?: string; hint?: string }` — `null` when the meta has neither `run` nor `exercise`. Accepts `js`/`javascript`/`py`/`python`. `expected="…"` and `hint="…"` support `\n` and `\"`. Throws `Error` for `exercise` without `expected`, and for `run`/`exercise` on any other language (message names the language and the allowed ones).
+- `remarkRunnableCode()` — replaces matching `code` nodes with an MDX JSX element `<CodeRunner language code mode expected? hint? />`.
+- `checkOutput(actual: string, expected: string): boolean` — compares after normalising `\r\n` → `\n`, trimming trailing spaces on each line and trailing blank lines.
+- `formatConsoleArgs(args: unknown[]): string` — like the browser console: strings raw, numbers/booleans/null/undefined as written, arrays/objects as compact JSON-like text (`[1, 2]`, `{ a: 1 }`), errors as `Name: message`.
+- `trimPythonTraceback(text: string): string` — keeps the `Traceback` header, the frames from `File "<exec>"` and the final error line; drops Pyodide-internal frames.
+- `capOutput(lines: string[], max = 1000): string[]` — appends `… output truncated after 1000 lines` when exceeded.
+
+- [ ] Step 1: unit tests for all of the above (incl. RF 12, 14 and the cap in RF 11).
+- [ ] Step 2: FAIL. Step 3: implement; copy script copies `pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.wasm`, `python_stdlib.zip`, `pyodide-lock.json` into `public/pyodide/` (git-ignored). Step 4: PASS; `npm run build` shows code blocks with `run`/`exercise` no longer as plain `pre.astro-code`. Step 5: commit.
+
+### Task 11: Running code in the browser (workers, editor, runner UI)
+
+**Files:**
+- Create: `src/lib/runner/js.worker.ts`, `src/lib/runner/py.worker.ts`, `src/lib/runner/run-code.ts`, `src/components/code/CodeEditor.tsx`, `src/components/code/CodeRunner.tsx`, `src/components/content/CodeRunner.astro` (wrapper, `client:visible`)
+- Modify: `src/pages/[subject]/[chapter]/[lesson].astro` (add `CodeRunner` to MDX components)
+- Test: `tests/e2e/code-runner.spec.ts`
+
+**Interfaces:**
+- `type RunResult = { output: string; error?: string; timedOut: boolean }`
+- `runCode(language: RunnableLanguage, code: string, options?: { timeoutMs?: number; onStatus?: (s: 'loading-python' | 'running') => void }): Promise<RunResult>` — JS: fresh module worker per run, terminated afterwards. Python: one shared worker, Pyodide loaded on first use from `url('/pyodide/')`; the 5 s timeout starts when the worker reports it has started executing (loading time excluded); on timeout the worker is terminated and recreated next run. Loading failure → `error` with the RF 13 message.
+- `CodeEditor` props `{ value: string; language: RunnableLanguage; onChange(v): void; onRun(): void; label: string }` — CodeMirror 6 with line numbers, history, bracket matching, `indentWithTab`, Ctrl/Cmd+Enter → `onRun`, light theme / One Dark following `html.dark` live.
+- `CodeRunner` props `{ language; code; mode; expected?; hint? }` — toolbar (language label, "Exercise" badge, Reset, Run), editor, output panel (`aria-live`), exercise result, optional "Show hint". Before hydration the starter code is shown in a `<pre>` and Run is disabled.
+
+- [ ] Step 1: E2E — JS playground Run shows `Ada` and `16`; JS exercise as given → "Not yet" with expected and actual; after editing the code (`"10"` → `10`) → "Correct!"; Reset restores the starter code; `while (true) {}` → timeout message within 8 s and the next Run still works; a thrown error shows in red; Ctrl+Enter runs; Python `print` run shows output (one test, 60 s timeout); Python exercise fixed → Correct.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
+
+## Stage 5 — Physics simulation
+
+Review Focus additions for Stage 5:
+16. Settings that send the car off the track (e.g. x₀ = 20 m, v = 10 m/s) → the motion stops at the track edge (±50 m) with a note "The car reached the end of the track", the graphs end there too, and the time slider's maximum shrinks to match. (Task 12 unit, Task 13 e2e)
+17. v = 0 → the car stays put, the x–t line is horizontal, Play still runs the clock to 10 s. (Task 12)
+18. Changing a slider while playing → the animation continues from the same time with the new settings; t is clamped if it is now past the end. (Task 13)
+19. Reduced motion or no animation wanted → nothing moves on its own; the time slider lets students scrub through the motion. (Task 13)
+20. Readouts never show "-0.0". (Task 12)
+
+### Task 12: Uniform motion maths and chart scales
+
+**Files:** Create `src/lib/physics/uniform-motion.ts`, `src/lib/chart/scale.ts`, `src/components/sims/registry.ts`. Test `tests/unit/uniform-motion.test.ts`, `tests/unit/scale.test.ts`, `tests/unit/sim-registry.test.ts`.
+
+**Interfaces:**
+- `TRACK = { min: -50, max: 50 }`, `T_MAX = 10`
+- `positionAt(x0: number, v: number, t: number): number`
+- `endTime(x0: number, v: number, limits = { tMax: T_MAX, xMin: TRACK.min, xMax: TRACK.max }): number` — time when the car reaches a track edge, or `tMax`; 0 if it starts at the edge moving outwards.
+- `formatQuantity(value: number, decimals = 1): string` — fixed decimals, never `-0.0`, minus sign `−` (U+2212).
+- `linearScale(domain: [number, number], range: [number, number]): (value: number) => number` and `.invert` via a returned object `{ (v) , invert(px) }` → define as `createScale(domain, range): { map(v: number): number; invert(px: number): number }`.
+- `SIMULATIONS = ['uniform-motion'] as const`; `assertSimulation(name: string): SimulationName` — throws `Unknown simulation "x". Available: uniform-motion.`
+
+- [ ] Step 1: tests (positions; endTime for right/left exits, v = 0, already at edge; formatQuantity -0.04 → "0.0", -2.5 → "−2.5"; scale map/invert incl. inverted y range; registry error). Step 2: FAIL. Step 3: implement. Step 4: PASS. Step 5: commit.
+
+### Task 13: Uniform motion simulation UI
+
+**Files:** Create `src/components/sims/UniformMotionSim.tsx`, `src/components/sims/SimSlider.tsx`, `src/components/sims/LineChart.tsx`, `src/components/content/Simulation.astro` (validates name, renders the island `client:visible`). Modify the lesson page components map (`Simulation`) and the physics lesson (insert `<Simulation name="uniform-motion" />` after "The position formula" table). Test `tests/e2e/simulation.spec.ts`.
+
+**Behaviour:** sliders x₀ (−20…20 m, step 1), v (−10…10 m/s, step 0.5), t (0…endTime, step 0.1) — native range inputs with visible labels and values; Play/Pause (rAF at real time; Play at the end restarts from 0), Reset (t = 0, defaults x₀ = 0, v = 2). Track SVG −50…50 m with ticks every 10 m, origin label, start marker, car. Readout: `x = x₀ + v·t = 5 + 2 · 3.0 = 11.0 m` and `Δx = v·t = 6.0 m`. Charts (single series, no legend, 2 px line, brand-600 light / brand-500 dark, recessive grid, ≥8 px current-point marker with 2 px surface ring): x–t (fixed axes t 0–10 s, x −50…50 m) and v–t (v −10…10 m/s) with the area 0…t shaded = displacement. Hover/touch on a chart shows a crosshair and a tooltip with t and the value. Each chart has `role="img"` and an `aria-label` describing the line.
+
+- [ ] Step 1: E2E — defaults readout; moving v slider (keyboard arrows) updates readout and the x–t line slope label; time slider updates x and car position; Play advances t, Pause stops it; Reset restores; off-track settings stop at the edge with the note; hovering the x–t chart shows a tooltip; 375 px no page overflow; `<Simulation name="nope">` fails the build (manual check).
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push. Then the final whole-branch review.

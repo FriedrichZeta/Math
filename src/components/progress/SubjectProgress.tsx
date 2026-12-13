@@ -6,7 +6,7 @@ interface Props {
   lessonIds: string[];
 }
 
-/** "x of n lessons completed" with a progress bar. */
+/** "x of n lessons completed" (singular for one lesson) with a progress bar. */
 export default function SubjectProgress({ lessonIds }: Props) {
   const progress = useProgress();
   const mounted = useMounted();
@@ -17,7 +17,7 @@ export default function SubjectProgress({ lessonIds }: Props) {
   return (
     <div className={mounted ? '' : 'invisible'}>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        {done} of {total} lessons completed
+        {done} of {total} {total === 1 ? 'lesson' : 'lessons'} completed
       </p>
       <div
         className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"

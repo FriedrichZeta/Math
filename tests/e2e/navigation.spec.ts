@@ -37,7 +37,7 @@ test('navigate from home to a lesson and see it marked in progress', async ({ pa
   await expect(
     page.getByRole('link', { name: /Variables & Data Types/ }).getByText('In progress'),
   ).toBeVisible();
-  await expect(page.getByText('0 of 1 lessons completed')).toBeVisible();
+  await expect(page.getByText('0 of 1 lesson completed')).toBeVisible();
 });
 
 test('lesson page has no previous/next when it is the only lesson in its subject', async ({ page }) => {
@@ -70,7 +70,7 @@ test('progress survives corrupt saved data', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.setItem('learn:progress:v1', '{broken'));
   await page.goto('/programming/');
-  await expect(page.getByText('0 of 1 lessons completed')).toBeVisible();
+  await expect(page.getByText('0 of 1 lesson completed')).toBeVisible();
 });
 
 test('reset progress clears lesson status after confirming', async ({ page }) => {

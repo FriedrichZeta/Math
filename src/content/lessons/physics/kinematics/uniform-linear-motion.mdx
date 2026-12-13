@@ -1,18 +1,202 @@
 ---
 title: Uniform Linear Motion
-description: Describe motion in a straight line at constant velocity.
+description: Describe motion in a straight line at constant velocity, with formulas and graphs.
 order: 1
 duration: 20
 level: basic
 objectives:
-  - Describe motion with position, velocity and time
-  - Use x = x0 + v·t to predict position
+  - Tell position, displacement and distance apart
+  - Calculate velocity and convert between km/h and m/s
+  - Predict where an object will be with the position formula
+  - Read position–time and velocity–time graphs
 quiz:
   questions:
     - question: A car moves at a constant 10 m/s. How far does it travel in 3 s?
       options: [3 m, 10 m, 13 m, 30 m]
       answer: 30 m
       explanation: Distance = velocity × time = 10 m/s × 3 s = 30 m.
+    - question: What is 36 km/h in m/s?
+      options: [3.6 m/s, 10 m/s, 36 m/s, 129.6 m/s]
+      answer: 10 m/s
+      explanation: To convert km/h to m/s, divide by 3.6. $36 \div 3.6 = 10$.
+    - question: An object moves according to $x(t) = 4 + 3t$ (in metres and seconds). Where is it at $t = 2$ s?
+      options: [6 m, 7 m, 10 m, 14 m]
+      answer: 10 m
+      explanation: $x(2) = 4 + 3 \cdot 2 = 10$ m.
+    - question: For uniform motion, what does the position–time graph look like?
+      options: [A horizontal line, A straight sloped line, A curve that gets steeper, A vertical line]
+      answer: A straight sloped line
+      explanation: Position changes by the same amount every second, so the graph is a straight line whose slope is the velocity.
+    - question: What does a negative velocity tell you?
+      options: [The object is slowing down, The object moves in the negative direction, The object is at rest, The object is speeding up]
+      answer: The object moves in the negative direction
+      explanation: The sign of the velocity shows direction. A negative velocity means the position is decreasing.
 ---
 
-In **uniform linear motion** an object moves in a straight line at a constant velocity. Full lesson text arrives in Stage 2.
+A train gliding along a straight track at a steady speed, a cyclist cruising on a flat road,
+a lift moving between floors: these are examples of **uniform linear motion**. *Linear*
+means in a straight line, and *uniform* means the velocity stays the same. It's the
+simplest kind of motion, and the foundation for everything else in mechanics.
+
+## Position and displacement
+
+To describe where something is, we first choose an **origin** (a zero point) and a
+**positive direction**, just like a number line. The **position** $x$ of an object is its
+place on that line, measured in **metres (m)**. Positions to the left of the origin are
+negative.
+
+The **displacement** $\Delta x$ ("delta x") is the *change* in position:
+
+$$
+\Delta x = x_{\text{end}} - x_{\text{start}}
+$$
+
+If a runner goes from $x = 20$ m to $x = 50$ m, the displacement is $\Delta x = 30$ m. If they
+go back from $50$ m to $20$ m, it is $\Delta x = -30$ m: the minus sign shows the direction.
+
+<Callout type="note" title="Distance vs displacement">
+**Distance** is how far you travelled in total, and it is never negative. **Displacement**
+only compares the start and the end. Walk 10 m forward and 10 m back: the distance is 20 m,
+but the displacement is 0 m.
+</Callout>
+
+## Velocity
+
+**Velocity** tells you how quickly the position changes, and in which direction:
+
+$$
+v = \frac{\Delta x}{\Delta t}
+$$
+
+where $\Delta t$ is the time taken, in seconds. Velocity is measured in **metres per second
+(m/s)**. A velocity of $5$ m/s means the position grows by 5 m every second; $-5$ m/s means
+it shrinks by 5 m every second.
+
+**Speed** is the size of the velocity without its sign. A car driving at $-20$ m/s has a
+speed of $20$ m/s.
+
+In **uniform** motion the velocity is constant: the object covers **equal distances in equal
+times**, no matter which time interval you look at.
+
+### Converting km/h and m/s
+
+Everyday speeds are usually given in kilometres per hour. Since $1 \text{ km} = 1000 \text{ m}$
+and $1 \text{ h} = 3600 \text{ s}$:
+
+$$
+1 \ \tfrac{\text{km}}{\text{h}} = \frac{1000 \text{ m}}{3600 \text{ s}} = \frac{1}{3.6} \ \tfrac{\text{m}}{\text{s}}
+$$
+
+<Callout type="tip">
+**km/h → m/s:** divide by 3.6. **m/s → km/h:** multiply by 3.6. For example, 72 km/h is
+$72 \div 3.6 = 20$ m/s.
+</Callout>
+
+## The position formula
+
+If the velocity is constant, the position after a time $t$ is the starting position plus
+the displacement $v \cdot t$:
+
+$$
+x(t) = x_0 + v \, t
+$$
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $x(t)$ | position at time $t$ | m |
+| $x_0$ | starting position (at $t = 0$) | m |
+| $v$ | velocity (constant) | m/s |
+| $t$ | time since the start | s |
+
+For an object that starts at $x_0 = 5$ m and moves at $v = 2$ m/s, the formula gives
+$x(t) = 5 + 2t$:
+
+| $t$ (s) | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| $x$ (m) | 5 | 7 | 9 | 11 | 13 |
+
+Every second the position grows by exactly 2 m. That steady pattern is what "uniform" means.
+
+Try it yourself: change the starting position and the velocity, then press **Play**. Watch
+how the formula and both graphs change. What happens to the position–time graph when the
+velocity is negative, or zero?
+
+<Simulation name="uniform-motion" />
+
+## Reading motion graphs
+
+Graphs let you see a whole motion at a glance.
+
+### Position–time graph
+
+Plot the position $x$ on the vertical axis and time $t$ on the horizontal axis. For uniform
+motion you get a **straight line**:
+
+- it crosses the vertical axis at the starting position $x_0$;
+- its **slope** (steepness) equals the velocity $v$. A steeper line means a faster object;
+- a line going **down** means a negative velocity;
+- a **horizontal** line means the object is at rest ($v = 0$).
+
+### Velocity–time graph
+
+Plot the velocity $v$ against time $t$. Because the velocity never changes, the graph is a
+**horizontal line** at height $v$. The **area** of the rectangle under the line, between two
+times, equals the displacement:
+
+$$
+\Delta x = v \cdot \Delta t
+$$
+
+## Worked examples
+
+### Example 1: where will the cyclist be?
+
+A cyclist passes a signpost 100 m from the start of a road, riding at a constant 5 m/s. Where
+are they 30 seconds later?
+
+Take the start of the road as the origin, so $x_0 = 100$ m and $v = 5$ m/s:
+
+$$
+x(30) = 100 + 5 \cdot 30 = 250 \text{ m}
+$$
+
+### Example 2: how long does it take?
+
+A train travels at a constant 72 km/h. How long does it take to cover 1.2 km?
+
+First convert to SI units: $v = 72 \div 3.6 = 20$ m/s and $\Delta x = 1200$ m. Then rearrange
+$\Delta x = v \cdot \Delta t$:
+
+$$
+\Delta t = \frac{\Delta x}{v} = \frac{1200 \text{ m}}{20 \text{ m/s}} = 60 \text{ s}
+$$
+
+### Example 3: moving backwards
+
+A ball rolls towards the origin from $x_0 = 8$ m at $v = -2$ m/s. When does it reach the
+origin? Set $x(t) = 0$ and solve the linear equation:
+
+$$
+0 = 8 - 2t \quad\Longrightarrow\quad 2t = 8 \quad\Longrightarrow\quad t = 4 \text{ s}
+$$
+
+## Common mistakes
+
+- **Mixing units.** Don't multiply km/h by seconds. Convert everything to m and s first.
+- **Forgetting the starting position.** $v \cdot t$ is how far the object *moved*; add $x_0$
+  to get where it *is*.
+- **Confusing distance and displacement.** Displacement can be negative or zero even when
+  the object has travelled a long way.
+- **Thinking a negative velocity means slowing down.** It only means moving in the negative
+  direction. The speed can still be large.
+
+## Summary
+
+- **Position** $x$ says where an object is; **displacement** $\Delta x$ is how its position
+  changed.
+- **Velocity** $v = \frac{\Delta x}{\Delta t}$ includes direction; in uniform motion it is
+  constant.
+- The position formula is $x(t) = x_0 + v \, t$.
+- Position–time graph: a straight line with slope $v$. Velocity–time graph: a horizontal
+  line, and the area under it is the displacement.
+- Convert km/h to m/s by dividing by 3.6.

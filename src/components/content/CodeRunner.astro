@@ -1,0 +1,20 @@
+---
+/**
+ * Interactive code block, produced from ```js run / ```python exercise fences by
+ * src/lib/remark/remark-runnable-code.ts. Loads its JavaScript when scrolled into view.
+ */
+import CodeRunnerIsland from '../code/CodeRunner';
+import type { RunnableLanguage } from '../../lib/runner/code-meta';
+
+interface Props {
+  language: RunnableLanguage;
+  code: string;
+  mode: 'run' | 'exercise';
+  expected?: string;
+  hint?: string;
+}
+
+const props = Astro.props;
+---
+
+<CodeRunnerIsland client:visible {...props} />
