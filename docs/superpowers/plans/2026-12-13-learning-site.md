@@ -203,11 +203,49 @@ Review Focus additions for Stage 3:
 - [ ] Step 1: E2E — all correct → 100%, "Lesson completed!", subject page shows Completed; one wrong answer shows "Not quite." + explanation and reveals the correct option; 2 of 5 → fail message, lesson stays In progress, Try again returns to question 1; retake after pass with 0% keeps Completed (RF 9); keyboard-only run (RF 10); math in the Mathematics quiz renders `.katex`.
 - [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
 
-## Stage 4 — Code editor (outline)
-- `remark-runnable-code` turns `run` / `exercise expected="…" hint="…"` fences into `<CodeRunner>`.
-- CodeMirror editor island; `run-code.ts` worker orchestration with 5 s timeout; JS worker; Python worker loading self-hosted Pyodide (`scripts/copy-pyodide.mjs`).
-- `check-output.ts` (trim, normalise line endings).
-- Tests: unit for check-output and remark plugin; e2e run JS, exercise pass/fail, infinite loop times out, Python run (one test).
+## Stage 4 — Code editor
+
+Review Focus additions for Stage 4:
+11. Infinite loop or endless printing → stopped after 5 s with "Your code took too long — is there an infinite loop?"; output is capped (first 1,000 lines) so the page stays responsive. (Task 10 unit for the cap; Task 11 e2e for the timeout)
+12. Code that throws → the error is shown in red, never a blank panel; Python tracebacks are trimmed to the lines from the student's code, with the last line (the error itself) emphasised. (Task 10 unit, Task 11 e2e)
+13. Python can't load (offline, blocked) → a friendly "Python couldn't be loaded. Check your connection and press Run to try again." and Run works again afterwards. (Task 11)
+14. Exercise output with a trailing newline, trailing spaces or Windows line endings → still counts as correct. (Task 10)
+15. Keyboard users can always leave the editor: Esc then Tab moves focus out (CodeMirror tab-focus mode), and a hint under the editor says so. Ctrl/Cmd+Enter runs. (Task 11)
+
+### Task 10: Code block parsing, output checking and Pyodide hosting
+
+**Files:**
+- Create: `src/lib/runner/code-meta.ts`, `src/lib/remark/remark-runnable-code.ts`, `src/lib/runner/check-output.ts`, `src/lib/runner/format.ts`, `scripts/copy-pyodide.mjs`
+- Modify: `astro.config.mjs` (add remark plugin), `package.json` (`predev`/`prebuild`: `node scripts/copy-pyodide.mjs`)
+- Test: `tests/unit/code-meta.test.ts`, `tests/unit/remark-runnable-code.test.ts`, `tests/unit/check-output.test.ts`, `tests/unit/format.test.ts`
+
+**Interfaces:**
+- `type RunnableLanguage = 'javascript' | 'python'`
+- `parseCodeMeta(lang: string | null, meta: string | null): null | { language: RunnableLanguage; mode: 'run' | 'exercise'; expected?: string; hint?: string }` — `null` when the meta has neither `run` nor `exercise`. Accepts `js`/`javascript`/`py`/`python`. `expected="…"` and `hint="…"` support `\n` and `\"`. Throws `Error` for `exercise` without `expected`, and for `run`/`exercise` on any other language (message names the language and the allowed ones).
+- `remarkRunnableCode()` — replaces matching `code` nodes with an MDX JSX element `<CodeRunner language code mode expected? hint? />`.
+- `checkOutput(actual: string, expected: string): boolean` — compares after normalising `\r\n` → `\n`, trimming trailing spaces on each line and trailing blank lines.
+- `formatConsoleArgs(args: unknown[]): string` — like the browser console: strings raw, numbers/booleans/null/undefined as written, arrays/objects as compact JSON-like text (`[1, 2]`, `{ a: 1 }`), errors as `Name: message`.
+- `trimPythonTraceback(text: string): string` — keeps the `Traceback` header, the frames from `File "<exec>"` and the final error line; drops Pyodide-internal frames.
+- `capOutput(lines: string[], max = 1000): string[]` — appends `… output truncated after 1000 lines` when exceeded.
+
+- [ ] Step 1: unit tests for all of the above (incl. RF 12, 14 and the cap in RF 11).
+- [ ] Step 2: FAIL. Step 3: implement; copy script copies `pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.wasm`, `python_stdlib.zip`, `pyodide-lock.json` into `public/pyodide/` (git-ignored). Step 4: PASS; `npm run build` shows code blocks with `run`/`exercise` no longer as plain `pre.astro-code`. Step 5: commit.
+
+### Task 11: Running code in the browser (workers, editor, runner UI)
+
+**Files:**
+- Create: `src/lib/runner/js.worker.ts`, `src/lib/runner/py.worker.ts`, `src/lib/runner/run-code.ts`, `src/components/code/CodeEditor.tsx`, `src/components/code/CodeRunner.tsx`, `src/components/content/CodeRunner.astro` (wrapper, `client:visible`)
+- Modify: `src/pages/[subject]/[chapter]/[lesson].astro` (add `CodeRunner` to MDX components)
+- Test: `tests/e2e/code-runner.spec.ts`
+
+**Interfaces:**
+- `type RunResult = { output: string; error?: string; timedOut: boolean }`
+- `runCode(language: RunnableLanguage, code: string, options?: { timeoutMs?: number; onStatus?: (s: 'loading-python' | 'running') => void }): Promise<RunResult>` — JS: fresh module worker per run, terminated afterwards. Python: one shared worker, Pyodide loaded on first use from `url('/pyodide/')`; the 5 s timeout starts when the worker reports it has started executing (loading time excluded); on timeout the worker is terminated and recreated next run. Loading failure → `error` with the RF 13 message.
+- `CodeEditor` props `{ value: string; language: RunnableLanguage; onChange(v): void; onRun(): void; label: string }` — CodeMirror 6 with line numbers, history, bracket matching, `indentWithTab`, Ctrl/Cmd+Enter → `onRun`, light theme / One Dark following `html.dark` live.
+- `CodeRunner` props `{ language; code; mode; expected?; hint? }` — toolbar (language label, "Exercise" badge, Reset, Run), editor, output panel (`aria-live`), exercise result, optional "Show hint". Before hydration the starter code is shown in a `<pre>` and Run is disabled.
+
+- [ ] Step 1: E2E — JS playground Run shows `Ada` and `16`; JS exercise as given → "Not yet" with expected and actual; after editing the code (`"10"` → `10`) → "Correct!"; Reset restores the starter code; `while (true) {}` → timeout message within 8 s and the next Run still works; a thrown error shows in red; Ctrl+Enter runs; Python `print` run shows output (one test, 60 s timeout); Python exercise fixed → Correct.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
 
 ## Stage 5 — Physics simulation (outline)
 - `lib/physics/uniform-motion.ts` (pure), `sims/registry.ts`, `UniformMotionSim.tsx`, `SimSlider`, `LineChart` (SVG).
