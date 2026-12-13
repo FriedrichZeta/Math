@@ -1,0 +1,55 @@
+---
+/**
+ * Page shell shared by every page: <head>, theme bootstrap, header, main and footer.
+ */
+import '../styles/global.css';
+import { url } from '../lib/url';
+import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Subject being viewed, highlighted in the header. */
+  currentSubject?: string;
+}
+
+const { title, description = SITE_DESCRIPTION, currentSubject } = Astro.props;
+const fullTitle = title === 'Home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{fullTitle}</title>
+    <!--
+      Applies the saved theme before the first paint so the page never flashes
+      the wrong colours. Keep in sync with src/lib/theme.ts.
+    -->
+    <script is:inline>
+      (function () {
+        var pref = 'system';
+        try {
+          var stored = localStorage.getItem('learn:theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') pref = stored;
+        } catch (e) {}
+        var dark =
+          pref === 'dark' ||
+          (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <Header currentSubject={currentSubject} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

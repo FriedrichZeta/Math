@@ -1,0 +1,154 @@
+# Interactive Learning Site Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** A static Astro site where high school students learn Programming, Mathematics and Physics through MDX lessons with formulas, runnable code, simulations and quizzes, with progress in localStorage.
+
+**Architecture:** Astro 7 static output; content collections (YAML subjects/chapters, MDX lessons) validated by Zod; pure TypeScript logic in `src/lib/` (unit-tested with Vitest); React islands only for interactive parts; Playwright smoke tests per stage.
+
+**Tech Stack:** Astro 7, TypeScript (strict), Tailwind CSS 4 (+ typography), React 19, MDX, KaTeX, CodeMirror 6, Pyodide, Vitest, Playwright.
+
+**Spec:** `docs/superpowers/specs/2026-12-13-learning-site-design.md`
+
+## Global Constraints
+
+- All content, UI text, code, comments and file names in English.
+- Static output only; deployable to any static host; all internal links built with `import.meta.env.BASE_URL` (via `url()` helper).
+- No third-party runtime CDNs (Pyodide self-hosted, system font stack).
+- Main colour calm blue `#2563EB` (light) / `#60A5FA` (dark accents); slate neutrals; no gradients/glassmorphism.
+- Works from 375 px to 1280 px+ with no horizontal page scroll.
+- Keyboard accessible, visible focus rings, `prefers-reduced-motion` honored.
+- localStorage keys: `learn:progress:v1`, `learn:theme`.
+- Lesson counts as completed when quiz score ≥ `passScore` (default 0.7); "in-progress" on open; never downgrade completed.
+- Node 22, npm; dev server at http://localhost:4321.
+
+## Review Focus
+
+1. Corrupt or foreign JSON in `learn:progress:v1` → treated as empty progress, page works, no console crash. (Task 3)
+2. localStorage throws (Safari private mode, blocked storage) → site still renders and navigation works; progress kept in memory for the session. (Task 3)
+3. A lesson file placed in a chapter folder whose chapter YAML doesn't exist → build fails naming the file and the missing chapter. (Task 2)
+4. Prev/Next at the edges: first lesson of a subject has no "Previous", last has no "Next", and Next crosses chapter boundaries inside a subject but never into another subject. (Task 2)
+5. 375 px viewport: header, subject page and lesson page have no horizontal scroll; sidebar collapses above content. (Task 5)
+
+---
+
+## Stage 1 — Skeleton & navigation
+
+### Task 1: Project scaffold, styling and base layout
+
+**Files:**
+- Create: `package.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`
+- Create: `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/lib/url.ts`, `public/favicon.svg`
+- Test: `tests/unit/url.test.ts`
+
+**Interfaces:**
+- Produces: `url(path: string): string` — prefixes `import.meta.env.BASE_URL`, collapses duplicate slashes, keeps trailing slash for page paths.
+- Produces: `BaseLayout` props `{ title: string; description?: string }`, renders `<slot />` inside `<main>`.
+- Produces: npm scripts `dev`, `build`, `preview`, `test` (vitest run), `test:e2e` (playwright), `check` (astro check).
+
+- [ ] **Step 1:** Write `tests/unit/url.test.ts`: `url('/programming/')` → `'/programming/'` with base `/`; with base `/Math/` → `'/Math/programming/'`; `url('')` → base. (Make base injectable: `url(path, base = import.meta.env.BASE_URL)`.)
+- [ ] **Step 2:** `npm test` → FAIL (module missing).
+- [ ] **Step 3:** Install deps, add configs (`trailingSlash: 'always'`, React + MDX integrations, Tailwind via `@tailwindcss/vite`), implement `url()`, `global.css` (Tailwind import, `@custom-variant dark`, theme tokens), `BaseLayout` with inline no-flash theme script.
+- [ ] **Step 4:** `npm test` → PASS; `npm run build` → succeeds.
+- [ ] **Step 5:** Commit.
+
+### Task 2: Content schema, sample content and content queries
+
+**Files:**
+- Create: `src/content.config.ts`, `src/content/subjects/{programming,mathematics,physics}.yaml`, `src/content/chapters/{programming/basics,mathematics/algebra,physics/kinematics}.yaml`, `src/content/lessons/…/{variables-and-data-types,linear-equations,uniform-linear-motion}.mdx` (placeholder body + valid frontmatter incl. one quiz question)
+- Create: `src/lib/content-model.ts` (pure), `src/lib/content.ts` (astro:content wrapper)
+- Test: `tests/unit/content-model.test.ts`
+
+**Interfaces:**
+- Produces (`content-model.ts`):
+  - `type SubjectInfo = { id: string; title: string; description: string; icon: 'code'|'sigma'|'atom'; order: number }`
+  - `type ChapterInfo = { id: string /* "subject/chapter" */; subject: string; slug: string; title: string; description: string; order: number }`
+  - `type LessonInfo = { id: string /* "subject/chapter/lesson" */; subject: string; chapter: string; slug: string; title: string; description: string; order: number; duration: number; level: 'basic'|'intermediate'; href: string }`
+  - `type SubjectTree = { subject: SubjectInfo; chapters: { chapter: ChapterInfo; lessons: LessonInfo[] }[] }`
+  - `buildSubjectTree(subject, chapters, lessons): SubjectTree` (sorted by `order`, then title)
+  - `orderedLessons(tree): LessonInfo[]`
+  - `findNeighbors(tree, lessonId): { prev?: LessonInfo; next?: LessonInfo }`
+  - `validateContent(subjects, chapters, lessons): void` — throws `Error` listing every lesson whose subject or chapter is missing and every chapter whose subject is missing.
+- Produces (`content.ts`): `getSubjects(): Promise<SubjectInfo[]>`, `getSubjectTree(subjectId): Promise<SubjectTree>`, `getAllLessons(): Promise<LessonInfo[]>`, `getLessonEntry(id)` (raw collection entry for rendering). Lesson `href = url('/{subject}/{chapter}/{lesson}/')`.
+- Lesson frontmatter Zod schema exactly per spec §8 (quiz optional; `answer ∈ options` refine; 2–6 options).
+
+- [ ] **Step 1:** Tests: tree sorting; `orderedLessons` crosses chapters in chapter order; `findNeighbors` first/last/middle/cross-chapter (Review Focus 4); `validateContent` throws with message containing the lesson id and missing chapter id (Review Focus 3); quiz schema rejects `answer` not in options.
+- [ ] **Step 2:** `npm test` → FAIL.
+- [ ] **Step 3:** Implement model, schema and content files; call `validateContent` from `content.ts` so the build fails.
+- [ ] **Step 4:** `npm test` → PASS; `npm run build` → succeeds.
+- [ ] **Step 5:** Commit.
+
+### Task 3: Progress store
+
+**Files:**
+- Create: `src/lib/progress.ts`, `src/lib/use-progress.ts` (React hook)
+- Test: `tests/unit/progress.test.ts`
+
+**Interfaces:**
+- Produces:
+  - `type LessonStatus = 'not-started'|'in-progress'|'completed'`
+  - `type LessonProgress = { status: Exclude<LessonStatus,'not-started'>; bestScore?: number; updatedAt: string }`
+  - `type ProgressData = { lessons: Record<string, LessonProgress> }`
+  - Pure: `parseProgress(raw: string|null): ProgressData`, `markOpened(d, id, now: Date)`, `recordQuizResult(d, id, score: number, passScore: number, now: Date)`, `markCompleted(d, id, now)`, `getStatus(d, id): LessonStatus`, `countCompleted(d, ids: string[]): number`
+  - Store (side effects, storage injectable): `createProgressStore(storage: Pick<Storage,'getItem'|'setItem'|'removeItem'> | null)` → `{ get(): ProgressData; update(fn: (d) => ProgressData): void; reset(): void; subscribe(fn): () => void }`; singleton `progressStore` using `window.localStorage` guarded by try/catch; listens to `storage` events.
+  - Hook: `useProgress(): ProgressData` (via `useSyncExternalStore`, server snapshot = empty).
+
+- [ ] **Step 1:** Tests: parse null/invalid JSON/wrong shape → empty (RF 1); `markOpened` sets in-progress but keeps completed; `recordQuizResult` 0.6 vs pass 0.7 → in-progress with bestScore 0.6; 0.8 → completed; later 0.5 keeps completed & bestScore 0.8; store with a storage whose methods throw still updates in memory and notifies subscribers (RF 2); `reset` clears.
+- [ ] **Step 2:** FAIL. **Step 3:** implement. **Step 4:** PASS. **Step 5:** commit.
+
+### Task 4: Theme preference and header/footer chrome
+
+**Files:**
+- Create: `src/lib/theme.ts`, `src/components/layout/{ThemeToggle.tsx,Header.astro,Footer.astro,ResetProgressButton.tsx}`
+- Modify: `src/layouts/BaseLayout.astro`
+- Test: `tests/unit/theme.test.ts`
+
+**Interfaces:**
+- Produces: `type ThemePreference = 'light'|'dark'|'system'`; `THEME_KEY = 'learn:theme'`; `nextPreference(p): ThemePreference` (light → dark → system → light); `resolveTheme(p, systemPrefersDark: boolean): 'light'|'dark'`; `readPreference(storage): ThemePreference` (invalid → 'system'); `applyTheme(p)` toggles `dark` class on `<html>`.
+- Header: logo "Learnly"-style wordmark → home, subject links (desktop), menu button with disclosure panel (< md), ThemeToggle (icon button with `aria-label` naming current mode). Footer: short text + ResetProgressButton (confirm dialog via `window.confirm`, names what is erased).
+
+- [ ] **Step 1:** Tests for `nextPreference`, `resolveTheme`, `readPreference` (invalid/throwing storage → 'system').
+- [ ] **Step 2:** FAIL. **Step 3:** implement + components. **Step 4:** PASS, build OK. **Step 5:** commit.
+
+### Task 5: Pages, navigation and progress UI
+
+**Files:**
+- Create: `src/pages/index.astro`, `src/pages/[subject]/index.astro`, `src/pages/[subject]/[chapter]/[lesson].astro`, `src/pages/404.astro`
+- Create: `src/layouts/LessonLayout.astro`, `src/components/layout/{Breadcrumbs.astro,LessonSidebar.astro,PrevNext.astro}`, `src/components/progress/{SubjectProgress.tsx,LessonStatusBadge.tsx,MarkLessonOpened.tsx}`, `src/components/SubjectIcon.astro`
+- Test: `tests/e2e/navigation.spec.ts`
+
+**Interfaces:**
+- Consumes: Task 2 `getSubjects/getSubjectTree/findNeighbors`, Task 3 `useProgress/progressStore/markOpened/getStatus/countCompleted`, Task 1 `url`.
+- `SubjectProgress` props `{ lessonIds: string[] }` → "x / n lessons completed" + bar (space reserved before hydration).
+- `LessonStatusBadge` props `{ lessonId: string }`.
+- `MarkLessonOpened` props `{ lessonId: string }` → on mount `progressStore.update(d => markOpened(d, id, new Date()))`, renders nothing.
+- Lesson page in Stage 1 renders the MDX body as-is (styling comes in Stage 2).
+
+- [ ] **Step 1:** E2E tests: home shows 3 subject cards in order Programming, Mathematics, Physics; click Programming → subject page lists chapter + lesson; open lesson → breadcrumbs show Programming › Programming Basics › Variables & Data Types; back on subject page the lesson shows "In progress"; theme toggle switches `html.dark` and persists after reload; 375 px viewport: `document.documentElement.scrollWidth <= 375` on home, subject and lesson pages (RF 5); unknown URL shows 404 with link home.
+- [ ] **Step 2:** FAIL. **Step 3:** implement. **Step 4:** `npm run build && npm run test:e2e` → PASS. **Step 5:** commit; push.
+
+---
+
+## Stage 2 — Lesson page (outline; detailed before starting)
+- Prose styling (`@tailwindcss/typography`, 70ch), objectives box, duration/level meta.
+- `remark-math` + `rehype-katex`, KaTeX CSS; display math scrolls horizontally inside its box.
+- `Callout` component passed via `<Content components={…} />`.
+- Shiki dual themes for static code.
+- Full text of the 3 sample lessons; `docs/authoring-guide.md`.
+- Tests: math renders `.katex` elements; callout renders; no page overflow with long formulas.
+
+## Stage 3 — Quiz (outline)
+- `src/lib/quiz.ts` (pure scoring), `components/quiz/Quiz.tsx`; inline Markdown/math in questions rendered at build time and passed as HTML.
+- Completion → `recordQuizResult`; "Mark as complete" for lessons without quiz.
+- Tests: unit scoring/pass; e2e answer-all → completed status on subject page; keyboard operation.
+
+## Stage 4 — Code editor (outline)
+- `remark-runnable-code` turns `run` / `exercise expected="…" hint="…"` fences into `<CodeRunner>`.
+- CodeMirror editor island; `run-code.ts` worker orchestration with 5 s timeout; JS worker; Python worker loading self-hosted Pyodide (`scripts/copy-pyodide.mjs`).
+- `check-output.ts` (trim, normalise line endings).
+- Tests: unit for check-output and remark plugin; e2e run JS, exercise pass/fail, infinite loop times out, Python run (one test).
+
+## Stage 5 — Physics simulation (outline)
+- `lib/physics/uniform-motion.ts` (pure), `sims/registry.ts`, `UniformMotionSim.tsx`, `SimSlider`, `LineChart` (SVG).
+- Reduced motion: time scrubber instead of autoplay.
+- Tests: unit physics; e2e slider changes readout/graph; ux-audit.

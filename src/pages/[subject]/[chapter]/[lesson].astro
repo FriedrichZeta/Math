@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import { getAllLessons, getLessonEntry, getSubjectTree } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const lessons = await getAllLessons();
+  return lessons.map((l) => ({
+    params: { subject: l.subject, chapter: l.chapter, lesson: l.slug },
+    props: { lessonId: l.id },
+  }));
+}
+
+const { lessonId } = Astro.props;
+const entry = await getLessonEntry(lessonId);
+const tree = await getSubjectTree(Astro.params.subject!);
+const lesson = tree.chapters.flatMap((c) => c.lessons).find((l) => l.id === lessonId)!;
+const { Content } = await render(entry);
+---
+
+<LessonLayout tree={tree} lesson={lesson} objectives={entry.data.objectives}>
+  <Content />
+</LessonLayout>
