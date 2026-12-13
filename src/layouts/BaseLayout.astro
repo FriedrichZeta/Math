@@ -5,13 +5,17 @@
 import '../styles/global.css';
 import { url } from '../lib/url';
 import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
+  /** Subject being viewed, highlighted in the header. */
+  currentSubject?: string;
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, currentSubject } = Astro.props;
 const fullTitle = title === 'Home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
 ---
 
@@ -42,10 +46,10 @@ const fullTitle = title === 'Home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <slot name="header" />
+    <Header currentSubject={currentSubject} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <slot name="footer" />
+    <Footer />
   </body>
 </html>

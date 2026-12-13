@@ -1,0 +1,102 @@
+---
+/**
+ * Sticky site header: wordmark, subject links (a menu on small screens) and theme toggle.
+ */
+import { getSubjects } from '../../lib/content';
+import { SITE_NAME } from '../../lib/site';
+import { url } from '../../lib/url';
+import ThemeToggle from './ThemeToggle';
+
+interface Props {
+  /** Id of the subject being viewed, to highlight its link. */
+  currentSubject?: string;
+}
+
+const { currentSubject } = Astro.props;
+const subjects = await getSubjects();
+const linkClass = (active: boolean) =>
+  [
+    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+    active
+      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
+  ].join(' ');
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95"
+>
+  <a
+    href="#main"
+    class="sr-only rounded-md bg-brand-600 px-3 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >Skip to content</a
+  >
+  <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
+    <a href={url('/')} class="mr-auto flex items-center gap-2 rounded-lg py-1 font-semibold text-slate-900 dark:text-white">
+      <img src={url('/favicon.svg')} alt="" width="28" height="28" />
+      <span>{SITE_NAME}</span>
+    </a>
+
+    <nav aria-label="Subjects" class="hidden items-center gap-1 md:flex">
+      {
+        subjects.map((s) => (
+          <a
+            href={url(`/${s.id}/`)}
+            class={linkClass(s.id === currentSubject)}
+            aria-current={s.id === currentSubject ? 'page' : undefined}
+          >
+            {s.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <ThemeToggle client:load />
+
+    <!-- Small screens: subjects in a disclosure menu (works without JavaScript). -->
+    <details class="group relative md:hidden" data-subject-menu>
+      <summary
+        class="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 [&::-webkit-details-marker]:hidden"
+        aria-label="Subjects menu"
+        title="Subjects menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="group-open:hidden" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </summary>
+      <nav
+        aria-label="Subjects"
+        class="absolute right-0 mt-2 flex w-56 flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      >
+        {
+          subjects.map((s) => (
+            <a
+              href={url(`/${s.id}/`)}
+              class={linkClass(s.id === currentSubject)}
+              aria-current={s.id === currentSubject ? 'page' : undefined}
+            >
+              {s.title}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Close the small-screen menu on Escape or when clicking outside it.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-subject-menu]');
+  if (menu) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
