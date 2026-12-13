@@ -5,7 +5,9 @@
   "private": true,
   "description": "Interactive learning website for Programming, Mathematics and Physics.",
   "scripts": {
+    "predev": "node scripts/copy-pyodide.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/copy-pyodide.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

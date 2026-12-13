@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import remarkRunnableCode from './src/lib/remark/remark-runnable-code.ts';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -14,7 +15,8 @@ export default defineConfig({
   integrations: [mdx(), react()],
   markdown: {
     // $inline$ and $$block$$ math, rendered to HTML at build time (no JavaScript needed).
-    remarkPlugins: [remarkMath],
+    // Code blocks marked `run` / `exercise` become interactive editors (<CodeRunner>).
+    remarkPlugins: [remarkMath, remarkRunnableCode],
     rehypePlugins: [rehypeKatex],
     // Code highlighting with separate light and dark colours (switched in global.css).
     shikiConfig: {
