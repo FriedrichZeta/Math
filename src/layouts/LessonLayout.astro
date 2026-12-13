@@ -3,6 +3,7 @@
  * Lesson page frame: breadcrumbs, chapter sidebar, lesson header, the lesson body
  * (default slot) and previous/next links.
  */
+import 'katex/dist/katex.min.css';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import LessonSidebar from '../components/layout/LessonSidebar.astro';
@@ -58,7 +59,7 @@ const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
           }
         </header>
 
-        <div class="lesson-body mt-8">
+        <div class="lesson-body prose prose-slate mt-8 max-w-none dark:prose-invert">
           <slot />
         </div>
 

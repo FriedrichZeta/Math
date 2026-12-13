@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Callout from '../../../components/content/Callout.astro';
+import ScrollTable from '../../../components/content/ScrollTable.astro';
 import { getAllLessons, getLessonEntry, getSubjectTree } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -19,5 +21,6 @@ const { Content } = await render(entry);
 ---
 
 <LessonLayout tree={tree} lesson={lesson} objectives={entry.data.objectives}>
-  <Content />
+  <!-- Components lessons can use without importing them. -->
+  <Content components={{ Callout, table: ScrollTable }} />
 </LessonLayout>

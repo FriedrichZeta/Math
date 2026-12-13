@@ -50,3 +50,57 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Lesson content ---------- */
+
+/* Readable prose tuned for lessons: brand links, no fake backticks around inline code. */
+.prose {
+  --tw-prose-links: var(--color-brand-700);
+  --tw-prose-invert-links: var(--color-brand-300);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose :where(a) {
+  text-underline-offset: 3px;
+}
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre code)) {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-normal text-slate-800 dark:bg-slate-800 dark:text-slate-200;
+  font-size: 0.9em;
+}
+
+/* Code blocks: Shiki writes light colours inline and dark colours as CSS variables. */
+.prose pre.astro-code {
+  @apply rounded-xl border border-slate-200 text-sm leading-relaxed dark:border-slate-800;
+  overflow-x: auto;
+}
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Wide formulas and tables scroll inside their own box instead of the page. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.table-scroll > table {
+  margin: 0;
+}
+
+/* Paragraph spacing inside callouts is tighter than in the main text. */
+.callout-body > :first-child {
+  margin-top: 0;
+}
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
