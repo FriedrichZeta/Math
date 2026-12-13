@@ -1,6 +1,6 @@
 ---
 /**
- * Sticky site header: wordmark, subject links (a menu on small screens) and theme toggle.
+ * Sticky site header: wordmark, subject links (a menu on small screens) and Settings.
  */
 import { getSubjects } from '../../lib/content';
 import { SITE_NAME } from '../../lib/site';
@@ -8,7 +8,7 @@ import { url } from '../../lib/url';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/locales';
 import { href } from '../../i18n/paths';
-import ThemeToggle from './ThemeToggle';
+import SettingsMenu from './SettingsMenu';
 
 interface Props {
   /** Id of the subject being viewed, to highlight its link. */
@@ -18,7 +18,7 @@ interface Props {
   path: string;
 }
 
-const { currentSubject, lang } = Astro.props;
+const { currentSubject, lang, path } = Astro.props;
 const text = t(lang).nav;
 const subjects = await getSubjects(lang);
 const linkClass = (active: boolean) =>
@@ -58,7 +58,7 @@ const linkClass = (active: boolean) =>
       }
     </nav>
 
-    <ThemeToggle client:load />
+    <SettingsMenu client:load lang={lang} path={path} />
 
     <!-- Small screens: subjects in a disclosure menu (works without JavaScript). -->
     <details class="group relative md:hidden" data-subject-menu>

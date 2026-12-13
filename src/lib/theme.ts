@@ -8,12 +8,6 @@ export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'learn:theme';
 
-const ORDER: ThemePreference[] = ['light', 'dark', 'system'];
-
-export function nextPreference(preference: ThemePreference): ThemePreference {
-  return ORDER[(ORDER.indexOf(preference) + 1) % ORDER.length];
-}
-
 export function resolveTheme(preference: ThemePreference, systemPrefersDark: boolean): Theme {
   if (preference === 'system') return systemPrefersDark ? 'dark' : 'light';
   return preference;

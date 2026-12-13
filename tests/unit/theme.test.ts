@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { THEME_KEY, nextPreference, readPreference, resolveTheme } from '../../src/lib/theme';
-
-describe('nextPreference', () => {
-  it('cycles light → dark → system → light', () => {
-    expect(nextPreference('light')).toBe('dark');
-    expect(nextPreference('dark')).toBe('system');
-    expect(nextPreference('system')).toBe('light');
-  });
-});
+import { THEME_KEY, readPreference, resolveTheme } from '../../src/lib/theme';
 
 describe('resolveTheme', () => {
   it('uses an explicit choice regardless of the system setting', () => {
