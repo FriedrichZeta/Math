@@ -84,3 +84,36 @@ test.describe('on a 375px phone', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test('changing a setting while playing keeps the animation going with the new value', async ({ page }) => {
+  const sim = await openSim(page);
+  await sim.getByRole('button', { name: 'Play' }).click();
+  await expect(readout(sim)).not.toHaveText(/· 0\.0 =/);
+  await press(sim.getByLabel('Velocity v'), 'ArrowRight', 2); // 2.0 → 3.0
+  await expect(sim.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await expect(readout(sim)).toContainText('+ 3.0 ·');
+  // The clock keeps running after the change.
+  const timeOf = async () => Number(/· (\d+\.\d) =/.exec((await readout(sim).textContent()) ?? '')![1]);
+  const t1 = await timeOf();
+  await expect.poll(timeOf).toBeGreaterThan(t1);
+});
+
+test('time is clamped when a setting shortens the motion, and does not jump back later', async ({ page }) => {
+  const sim = await openSim(page);
+  await press(sim.getByLabel('Time t'), 'End'); // 10 s with v = 2 (car at 20 m)
+  await press(sim.getByLabel('Starting position x₀'), 'End'); // 20 m
+  await press(sim.getByLabel('Velocity v'), 'End'); // 10 m/s → edge at 3 s
+  await expect(readout(sim)).toHaveText('x = x₀ + v·t = 20 + 10.0 · 3.0 = 50.0 m');
+  await press(sim.getByLabel('Velocity v'), 'Home'); // −10 m/s → edge at 7 s, time stays 3 s
+  await expect(readout(sim)).toHaveText('x = x₀ + v·t = 20 + (−10.0) · 3.0 = −10.0 m');
+});
+
+test('the formula is not announced to screen readers on every frame while playing', async ({ page }) => {
+  const sim = await openSim(page);
+  const region = sim.locator('[aria-live]:has([data-readout])');
+  await expect(region).toHaveAttribute('aria-live', 'polite');
+  await sim.getByRole('button', { name: 'Play' }).click();
+  await expect(region).toHaveAttribute('aria-live', 'off');
+  await sim.getByRole('button', { name: 'Pause' }).click();
+  await expect(region).toHaveAttribute('aria-live', 'polite');
+});

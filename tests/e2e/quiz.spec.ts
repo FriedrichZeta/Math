@@ -61,6 +61,9 @@ test('retaking a passed quiz with a lower score keeps the lesson completed', asy
   await quiz(page).getByRole('button', { name: 'Try again' }).click();
   for (const option of WRONG) await answer(page, option);
   await expect(quiz(page).getByText('You got 0 of 5 right (0%)')).toBeVisible();
+  // Tell the student the lesson stays completed, rather than "You need 70%…".
+  await expect(quiz(page).getByText('This lesson stays completed')).toBeVisible();
+  await expect(quiz(page).getByText(/You need \d+% to complete/)).toHaveCount(0);
   const link = await lessonStatusOnSubjectPage(page);
   await expect(link.getByText('Completed')).toBeVisible();
 });

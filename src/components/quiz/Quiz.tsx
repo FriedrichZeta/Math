@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, type KeyboardEvent } from 'react';
 import type { RenderedQuestion } from '../../lib/inline-markdown';
-import { progressStore, recordQuizResult } from '../../lib/progress';
+import { getStatus, progressStore, recordQuizResult } from '../../lib/progress';
+import { useProgress } from '../../lib/use-progress';
 import { initialQuizState, quizReducer, scoreQuiz } from '../../lib/quiz';
 
 interface Props {
@@ -35,6 +36,8 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
     questions.map((q) => q.answer),
   );
   const passed = score >= passScore;
+  // A lesson passed earlier stays completed even if a later attempt scores lower.
+  const lessonCompleted = getStatus(useProgress(), lessonId) === 'completed';
   const percent = (value: number) => Math.round(value * 100);
 
   // Move keyboard focus to where the student needs to be next.
@@ -68,7 +71,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
         </p>
         <div
           className={`mt-4 rounded-xl border px-4 py-3 ${
-            passed
+            passed || lessonCompleted
               ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200'
               : 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200'
           }`}
@@ -77,6 +80,11 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
             <>
               <p className="font-semibold">Lesson completed!</p>
               <p className="mt-1 text-sm">Great work. Your progress has been saved.</p>
+            </>
+          ) : lessonCompleted ? (
+            <>
+              <p className="font-semibold">This lesson stays completed.</p>
+              <p className="mt-1 text-sm">Your best score is kept. Review the lesson and try again any time.</p>
             </>
           ) : (
             <>

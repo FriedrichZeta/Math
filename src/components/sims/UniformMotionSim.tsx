@@ -179,7 +179,8 @@ export default function UniformMotionSim() {
       </div>
 
       {/* Formula readout */}
-      <div className="mt-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-900" aria-live="polite">
+      {/* Announced when the student changes a value, but not on every animation frame. */}
+      <div className="mt-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-900" aria-live={playing ? 'off' : 'polite'}>
         <p data-readout className="font-mono text-sm text-slate-800 tabular-nums sm:text-base dark:text-slate-100">
           x = x₀ + v·t = {q(x0, 0)} + {vText} · {q(time)} = {q(x)} m
         </p>

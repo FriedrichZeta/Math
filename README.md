@@ -4,6 +4,14 @@ An interactive learning website for high school students: **Programming**, **Mat
 and **Physics**, from basic to intermediate level. Built with Astro, TypeScript, Tailwind
 CSS and React islands. Lessons are MDX files, so new content needs no code changes.
 
+## What's inside
+
+- Subject → chapter → lesson pages, with formulas (KaTeX) and highlighted code
+- Multiple-choice quizzes with instant feedback; passing (70%) completes a lesson
+- Editable JavaScript and Python code that runs in the browser, with auto-checked exercises
+- An interactive uniform-motion simulation with live position–time and velocity–time graphs
+- Progress saved in the browser (no login), light/dark mode, works from 375 px phones up
+
 ## Run it locally
 
 Requirements: **Node.js 22.12+** and npm.
@@ -29,7 +37,7 @@ Other commands:
 ## Adding content
 
 See the [authoring guide](docs/authoring-guide.md) for how to add subjects, chapters,
-lessons, quizzes, formulas, callouts and code exercises.
+lessons, quizzes, formulas, callouts, code exercises and simulations.
 
 ## Project layout
 
@@ -38,8 +46,8 @@ src/content/subjects/{subject}.yaml                    # a subject
 src/content/chapters/{subject}/{chapter}.yaml          # a chapter
 src/content/lessons/{subject}/{chapter}/{lesson}.mdx   # a lesson (text + quiz)
 src/pages/                                             # routes
-src/components/                                        # UI components
-src/lib/                                               # logic (content, progress, theme)
+src/components/                                        # UI components (quiz, code, sims, …)
+src/lib/                                               # logic (content, progress, theme, runner, physics)
 tests/unit, tests/e2e                                  # tests
 docs/superpowers/                                      # design doc and build plan
 ```
