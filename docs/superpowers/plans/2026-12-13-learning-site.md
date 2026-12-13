@@ -166,10 +166,42 @@ Content requirements (high school level, plain English, short paragraphs, worked
 - [ ] Step 1: E2E: each lesson shows its section headings (e.g. Programming "Data types", Mathematics "Worked examples", Physics "The position formula"), at least one `.katex` in Math and Physics, and no page overflow at 375 px for all three.
 - [ ] Step 2: FAIL. Step 3: write content + guide. Step 4: build + all tests PASS; screenshots reviewed light/dark/mobile. Step 5: commit; push.
 
-## Stage 3 — Quiz (outline)
-- `src/lib/quiz.ts` (pure scoring), `components/quiz/Quiz.tsx`; inline Markdown/math in questions rendered at build time and passed as HTML.
-- Completion → `recordQuizResult`; "Mark as complete" for lessons without quiz.
-- Tests: unit scoring/pass; e2e answer-all → completed status on subject page; keyboard operation.
+## Stage 3 — Quiz
+
+Review Focus additions for Stage 3:
+8. A student double-clicks an option, or clicks a second option after answering → the first answer stands and is counted once. (Task 8)
+9. A student who already passed retakes the quiz and scores lower → the lesson stays Completed and the best score is kept. (Task 3 tests cover the store; Task 9 e2e confirms through the UI)
+10. Keyboard only: Tab reaches the options, arrow keys move between them, Enter/Space answers, focus moves to "Next question" so the student never loses their place. (Task 9)
+
+### Task 8: Quiz logic and build-time rendering of quiz text
+
+**Files:**
+- Create: `src/lib/quiz.ts`, `src/lib/inline-markdown.ts`
+- Test: `tests/unit/quiz.test.ts`, `tests/unit/inline-markdown.test.ts`
+
+**Interfaces:**
+- `type QuizState = { index: number; answers: (string | null)[]; finished: boolean }`
+- `type QuizAction = { type: 'select'; option: string } | { type: 'next' } | { type: 'restart' }`
+- `initialQuizState(questionCount: number): QuizState`
+- `quizReducer(state: QuizState, action: QuizAction): QuizState` — `select` only records when the current question is unanswered; `next` only advances when answered; after the last question `next` sets `finished`; `restart` resets.
+- `scoreQuiz(answers: (string | null)[], correctAnswers: string[]): { correct: number; total: number; score: number }` (score 0–1; unanswered = wrong).
+- `renderInlineMarkdown(text: string): Promise<string>` — Markdown + `$math$` → HTML (KaTeX), without a wrapping `<p>` when the text is a single paragraph.
+- `type RenderedQuestion = { questionHtml: string; options: { value: string; html: string }[]; answer: string; explanationHtml?: string }`; `renderQuiz(quiz: Quiz): Promise<{ passScore: number; questions: RenderedQuestion[] }>` in `inline-markdown.ts`.
+
+- [ ] Step 1: Tests — reducer: select records answer; second select ignored (RF 8); next before answering ignored; next advances; next on last → finished; restart. scoreQuiz: 4/5 → 0.8; nulls count wrong. renderInlineMarkdown: `**bold**` → `<strong>`; `` `x` `` → `<code>`; `$x^2$` → contains `class="katex"`; no `<p>` wrapper; plain text unchanged.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: PASS. Step 5: commit.
+
+### Task 9: Quiz UI and completion
+
+**Files:**
+- Create: `src/components/quiz/Quiz.tsx`, `src/components/quiz/MarkCompleteButton.tsx`
+- Modify: `src/layouts/LessonLayout.astro` (section "Check your understanding" between content and prev/next), `src/pages/[subject]/[chapter]/[lesson].astro` (pass rendered quiz)
+- Test: `tests/e2e/quiz.spec.ts`
+
+**Behaviour (spec §9):** one question at a time; header "Question n of N" + progress bar; options as large buttons; choosing locks the question, marks the choice ✓/✗, reveals the correct option, shows "Correct!" / "Not quite." + explanation in an `aria-live` region and moves focus to "Next question" ("See results" on the last). Results: "You got c of N right (p%)"; pass (≥ passScore) → "Lesson completed!" and a "Next lesson" link when one exists; fail → "You need p% to complete this lesson." Both offer "Try again". Finishing calls `recordQuizResult`. Lessons without a quiz show `MarkCompleteButton` ("Mark as complete" → "Completed").
+
+- [ ] Step 1: E2E — all correct → 100%, "Lesson completed!", subject page shows Completed; one wrong answer shows "Not quite." + explanation and reveals the correct option; 2 of 5 → fail message, lesson stays In progress, Try again returns to question 1; retake after pass with 0% keeps Completed (RF 9); keyboard-only run (RF 10); math in the Mathematics quiz renders `.katex`.
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
 
 ## Stage 4 — Code editor (outline)
 - `remark-runnable-code` turns `run` / `exercise expected="…" hint="…"` fences into `<CodeRunner>`.
