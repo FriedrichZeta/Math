@@ -181,6 +181,24 @@ so an accidental infinite loop is safe. Python loads the first time a student pr
 on a Python block (a one-time download of about 13 MB). Only Python's standard library is
 available, and `input()` is not supported.
 
+### Simulations
+
+Put an interactive simulation on its own line, with a blank line before and after:
+
+```md
+<Simulation name="uniform-motion" />
+```
+
+Available simulations:
+
+| Name             | What it shows                                                                  |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `uniform-motion` | A car at constant velocity, with sliders, the position formula and x–t / v–t graphs |
+
+A misspelled name stops the build with a message listing the available names. Adding a
+new simulation needs code: build it in `src/components/sims/`, add its name to
+`src/components/sims/registry.ts` and render it in `src/components/content/Simulation.astro`.
+
 ### Things to avoid in MDX
 
 MDX treats `<` and `{` as code. In normal text:
