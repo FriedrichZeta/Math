@@ -1,36 +1,195 @@
 ---
 title: Linear Equations
-description: Solve equations of the form ax + b = c step by step.
+description: Solve equations of the form ax + b = c step by step, and check your answer.
 order: 1
 duration: 20
 level: basic
 objectives:
   - Recognise a linear equation
-  - Solve linear equations with one unknown
+  - Solve linear equations using the balance principle
+  - Handle brackets, fractions and unknowns on both sides
+  - Check a solution and spot equations with no or infinitely many solutions
 quiz:
   questions:
-    - question: What is x if 2x + 3 = 11?
+    - question: What is $x$ if $2x + 3 = 11$?
       options: [3, 4, 7, 8]
       answer: 4
-      explanation: Subtract 3 from both sides (2x = 8), then divide by 2.
+      explanation: Subtract 3 from both sides to get $2x = 8$, then divide both sides by 2.
+    - question: Which of these is a linear equation?
+      options: ['$x^2 = 9$', '$3x - 7 = 2$', '$\frac{1}{x} = 4$', '$\sqrt{x} = 5$']
+      answer: '$3x - 7 = 2$'
+      explanation: In a linear equation the unknown appears only to the first power, never squared, under a root or in a denominator.
+    - question: Solve $5x - 4 = 2x + 11$.
+      options: [3, 5, 7, 15]
+      answer: 5
+      explanation: Subtract $2x$ from both sides ($3x - 4 = 11$), add 4 ($3x = 15$), divide by 3.
+    - question: How many solutions does $x + 3 = x + 5$ have?
+      options: [None, Exactly one, Exactly two, Infinitely many]
+      answer: None
+      explanation: Subtracting $x$ from both sides leaves $3 = 5$, which is never true, so no value of $x$ works.
+    - question: To solve $\frac{x}{4} = 3$, you should…
+      options: [Multiply both sides by 4, Divide both sides by 4, Subtract 4 from both sides, Add 4 to both sides]
+      answer: Multiply both sides by 4
+      explanation: Multiplying undoes dividing. $\frac{x}{4} \cdot 4 = 3 \cdot 4$, so $x = 12$.
 ---
 
-A **linear equation** has an unknown raised only to the first power. Full lesson text arrives in Stage 2.
+An **equation** is a statement that two expressions are equal, like $2x + 3 = 11$. The
+letter $x$ is the **unknown**: a number we don't know yet. **Solving** the equation means
+finding the value of $x$ that makes the statement true.
 
-The general form is $ax + b = c$, and its solution is
+## What is a linear equation?
+
+A **linear equation** is one where the unknown appears only to the **first power**: no
+$x^2$, no $\sqrt{x}$, no $x$ in a denominator. Every linear equation can be rearranged into
+the form
 
 $$
-x = \frac{c - b}{a}
+ax + b = c \qquad (a \neq 0)
 $$
 
-Checking a solution step by step:
+where $a$, $b$ and $c$ are known numbers. A linear equation in one unknown has **exactly one
+solution**, except in a couple of special cases you'll meet at the end of this lesson.
+
+| Equation | Linear? | Why |
+|---|---|---|
+| $3x + 5 = 20$ | Yes | $x$ to the first power |
+| $\frac{x}{2} - 1 = 4$ | Yes | Dividing by a number is fine |
+| $x^2 = 9$ | No | $x$ is squared |
+| $\frac{1}{x} = 4$ | No | $x$ is in the denominator |
+
+## The balance principle
+
+Imagine an equation as a **balanced scale**: the left side and the right side weigh the
+same. The scale stays balanced as long as you do **the same thing to both sides**. You may:
+
+- **add** the same number to both sides,
+- **subtract** the same number from both sides,
+- **multiply** both sides by the same number (not zero),
+- **divide** both sides by the same number (not zero).
+
+The goal is to get $x$ alone on one side. Each step "undoes" something that was done to $x$:
+subtraction undoes addition, and division undoes multiplication.
+
+<Callout type="warning">
+Never multiply or divide both sides by zero. Multiplying by zero turns every equation into
+$0 = 0$, and dividing by zero is undefined.
+</Callout>
+
+### A step-by-step method
+
+1. **Expand brackets**, if there are any.
+2. **Clear fractions** by multiplying both sides by the common denominator.
+3. **Collect** the terms with $x$ on one side and plain numbers on the other.
+4. **Simplify** each side.
+5. **Divide** by the number in front of $x$.
+6. **Check** your answer in the original equation.
+
+## Worked examples
+
+### Example 1: a two-step equation
+
+Solve $3x + 5 = 20$.
 
 $$
-3 \cdot 5 + 5 = 15 + 5 = 20 \quad\Longrightarrow\quad \text{left side} = \text{right side} = 20 \quad\Longrightarrow\quad x = 5 \text{ is correct}
+\begin{aligned}
+3x + 5 &= 20 \\
+3x &= 15 && \text{subtract 5 from both sides} \\
+x &= 5 && \text{divide both sides by 3}
+\end{aligned}
 $$
 
-<Callout type="tip">Whatever you do to one side, do to the other.</Callout>
+### Example 2: the unknown on both sides
 
-| Equation | Solution |
-|---|---|
-| $2x = 6$ | $x = 3$ |
+Solve $5x - 4 = 2x + 11$. First move all the $x$ terms to one side.
+
+$$
+\begin{aligned}
+5x - 4 &= 2x + 11 \\
+3x - 4 &= 11 && \text{subtract } 2x \text{ from both sides} \\
+3x &= 15 && \text{add 4 to both sides} \\
+x &= 5 && \text{divide both sides by 3}
+\end{aligned}
+$$
+
+### Example 3: brackets
+
+Solve $2(x - 3) = x + 4$. Expand the bracket first: multiply **both** terms inside by 2.
+
+$$
+\begin{aligned}
+2(x - 3) &= x + 4 \\
+2x - 6 &= x + 4 && \text{expand the bracket} \\
+x - 6 &= 4 && \text{subtract } x \\
+x &= 10 && \text{add 6}
+\end{aligned}
+$$
+
+### Example 4: fractions
+
+Solve $\frac{x}{2} + \frac{x}{3} = 10$. The common denominator of 2 and 3 is 6, so multiply
+**every term** by 6.
+
+$$
+\begin{aligned}
+\frac{x}{2} + \frac{x}{3} &= 10 \\
+3x + 2x &= 60 && \text{multiply every term by 6} \\
+5x &= 60 \\
+x &= 12 && \text{divide by 5}
+\end{aligned}
+$$
+
+## Checking your answer
+
+You can always check a solution: put it back into the **original** equation and see whether
+both sides are equal. Checking Example 2 with $x = 5$:
+
+$$
+\text{Left: } 5 \cdot 5 - 4 = 25 - 4 = 21 \qquad \text{Right: } 2 \cdot 5 + 11 = 10 + 11 = 21 \qquad \Longrightarrow \qquad 21 = 21 \;\checkmark
+$$
+
+<Callout type="tip">
+Checking takes ten seconds and catches most sign mistakes. Make it a habit, especially in
+tests.
+</Callout>
+
+## Special cases
+
+Sometimes the $x$ terms cancel out completely. What's left tells you what happened.
+
+**No solution.** Solve $x + 3 = x + 5$. Subtracting $x$ from both sides gives $3 = 5$,
+which is false. No value of $x$ can make the equation true, so there is **no solution**.
+
+**Infinitely many solutions.** Solve $2(x + 1) = 2x + 2$. Expanding gives
+$2x + 2 = 2x + 2$, and subtracting $2x$ leaves $2 = 2$, which is always true. **Every**
+number is a solution.
+
+## A word problem
+
+A phone plan costs €10 per month plus €0.50 for every gigabyte (GB) of data. Last month's
+bill was €17. How many gigabytes were used?
+
+1. **Name the unknown.** Let $g$ be the number of gigabytes.
+2. **Write the equation.** Fixed cost plus cost of data equals the bill: $10 + 0.5g = 17$.
+3. **Solve it.** Subtract 10: $0.5g = 7$. Divide by 0.5: $g = 14$.
+4. **Answer in words.** 14 GB of data were used. (Check: $10 + 0.5 \cdot 14 = 17$ ✓)
+
+## Common mistakes
+
+- **Changing only one side.** Every operation must be applied to both sides.
+- **Sign errors when moving a term.** Moving $+5$ across the equals sign means subtracting 5
+  from both sides, so it becomes $-5$ on the other side.
+- **Forgetting part of a bracket.** $2(x - 3)$ is $2x - 6$, not $2x - 3$.
+- **A minus in front of a bracket.** $-(x - 3) = -x + 3$: the minus changes **every** sign
+  inside.
+- **Clearing fractions in only one term.** When you multiply by the common denominator,
+  multiply **every** term, including the ones without fractions.
+
+## Summary
+
+- A linear equation has the unknown only to the first power; it can be written as
+  $ax + b = c$.
+- Keep the equation balanced: do the same operation to both sides.
+- Expand brackets, clear fractions, collect terms, then divide.
+- Always check your answer in the original equation.
+- If $x$ disappears, a false statement means **no solution**, a true one means **infinitely
+  many**.

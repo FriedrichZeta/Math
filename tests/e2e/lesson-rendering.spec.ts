@@ -11,6 +11,20 @@ test('math renders as KaTeX, both inline and as a block', async ({ page }) => {
   await expect(page.locator('.lesson-body')).not.toContainText('$$');
 });
 
+test('KaTeX styles match the renderer: subscripts are smaller than the base letter', async ({ page }) => {
+  await page.goto('/physics/kinematics/uniform-linear-motion/');
+  // x_0 in the position formula
+  const sizes = await page.locator('.lesson-body .katex-html .msupsub').first().evaluate((sub) => {
+    const base = sub.previousElementSibling as HTMLElement;
+    const script = sub.querySelector('.vlist span span span') as HTMLElement;
+    return {
+      base: parseFloat(getComputedStyle(base).fontSize),
+      script: parseFloat(getComputedStyle(script).fontSize),
+    };
+  });
+  expect(sizes.script).toBeLessThan(sizes.base * 0.8);
+});
+
 test('callouts render with their label', async ({ page }) => {
   await page.goto(MATH);
   const tip = page.locator('[data-callout="tip"]').first();

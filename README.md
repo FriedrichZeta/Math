@@ -26,6 +26,11 @@ Other commands:
 > First time running end-to-end tests on your machine? Install the browser with
 > `npx playwright install chromium`.
 
+## Adding content
+
+See the [authoring guide](docs/authoring-guide.md) for how to add subjects, chapters,
+lessons, quizzes, formulas, callouts and code exercises.
+
 ## Project layout
 
 ```
