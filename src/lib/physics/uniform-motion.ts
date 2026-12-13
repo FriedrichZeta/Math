@@ -1,4 +1,5 @@
 /** Uniform linear motion: x(t) = x0 + v·t on a straight track. */
+import type { Lang } from '../../i18n/locales';
 
 /** The simulated track, in metres. */
 export const TRACK = { min: -50, max: 50 } as const;
@@ -21,9 +22,13 @@ export function endTime(
   return Math.max(0, Math.min(limits.tMax, timeToEdge));
 }
 
-/** Fixed-decimal number for readouts, with a real minus sign and no "-0.0". */
-export function formatQuantity(value: number, decimals = 1): string {
-  const text = value.toFixed(decimals);
-  if (Number(text) === 0) return (0).toFixed(decimals);
-  return text.replace('-', '−');
+/**
+ * Fixed-decimal number for readouts, with a real minus sign and no "-0.0".
+ * Indonesian uses a decimal comma (2,0).
+ */
+export function formatQuantity(value: number, decimals = 1, lang: Lang = 'en'): string {
+  let text = value.toFixed(decimals);
+  if (Number(text) === 0) text = (0).toFixed(decimals);
+  text = text.replace('-', '−');
+  return lang === 'id' ? text.replace('.', ',') : text;
 }
