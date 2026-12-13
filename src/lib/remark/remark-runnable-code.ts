@@ -2,6 +2,7 @@
  * Remark plugin: turns code blocks marked `run` or `exercise` into <CodeRunner />
  * elements, which lesson pages render as an interactive editor.
  */
+import type { Root } from 'mdast';
 import { parseCodeMeta } from '../runner/code-meta';
 
 interface MdNode {
@@ -39,5 +40,5 @@ function walk(node: MdNode): void {
 }
 
 export default function remarkRunnableCode() {
-  return (tree: MdNode) => walk(tree);
+  return (tree: Root) => walk(tree as unknown as MdNode);
 }
