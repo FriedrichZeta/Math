@@ -1,0 +1,14 @@
+---
+import LessonView from '../../../../views/LessonView.astro';
+import { getAllLessons } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const lessons = await getAllLessons('id');
+  return lessons.map((l) => ({
+    params: { subject: l.subject, chapter: l.chapter, lesson: l.slug },
+    props: { lessonId: l.id },
+  }));
+}
+---
+
+<LessonView lang="id" lessonId={Astro.props.lessonId} />

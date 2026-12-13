@@ -128,6 +128,11 @@ export const id: Dictionary = {
     velocityGraphDescription: (v, tEnd, t, dx) =>
       `Grafik kecepatan–waktu: garis mendatar di ${v} m/s sampai t = ${tEnd} s. Luas daerah berarsir sampai t = ${t} s adalah perpindahan, ${dx} m.`,
   },
+  callout: {
+    tip: 'Tips',
+    note: 'Catatan',
+    warning: 'Hati-hati',
+  },
   notFound: {
     title: 'Halaman tidak ditemukan',
     text: 'Halaman ini tidak ada atau sudah dipindahkan. Pilih mata pelajaran dari beranda untuk lanjut belajar.',

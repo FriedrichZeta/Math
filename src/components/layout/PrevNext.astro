@@ -1,30 +1,34 @@
 ---
 import type { LessonInfo } from '../../lib/content-model';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
 
 interface Props {
   prev?: LessonInfo;
   next?: LessonInfo;
+  lang: Lang;
 }
 
-const { prev, next } = Astro.props;
+const { prev, next, lang } = Astro.props;
+const text = t(lang).lesson;
 const cardClass =
   'flex flex-1 flex-col gap-1 rounded-xl border border-slate-200 p-4 transition-colors hover:border-brand-400 hover:bg-brand-50/50 dark:border-slate-800 dark:hover:border-brand-600 dark:hover:bg-brand-950/40';
 ---
 
 {
   (prev || next) && (
-    <nav aria-label="Lesson navigation" class="mt-12 flex flex-col gap-3 sm:flex-row">
+    <nav aria-label={text.navigation} class="mt-12 flex flex-col gap-3 sm:flex-row">
       {prev ? (
-        <a href={prev.href} class={cardClass} aria-label={`Previous lesson: ${prev.title}`}>
-          <span class="text-xs text-slate-500 dark:text-slate-400">← Previous lesson</span>
+        <a href={prev.href} class={cardClass} aria-label={text.previousLabel(prev.title)}>
+          <span class="text-xs text-slate-500 dark:text-slate-400">{text.previous}</span>
           <span class="font-medium">{prev.title}</span>
         </a>
       ) : (
         <span class="hidden flex-1 sm:block" />
       )}
       {next && (
-        <a href={next.href} class={`${cardClass} sm:text-right`} aria-label={`Next lesson: ${next.title}`}>
-          <span class="text-xs text-slate-500 dark:text-slate-400">Next lesson →</span>
+        <a href={next.href} class={`${cardClass} sm:text-right`} aria-label={text.nextLabel(next.title)}>
+          <span class="text-xs text-slate-500 dark:text-slate-400">{text.next}</span>
           <span class="font-medium">{next.title}</span>
         </a>
       )}

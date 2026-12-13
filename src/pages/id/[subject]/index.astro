@@ -1,0 +1,11 @@
+---
+import SubjectView from '../../../views/SubjectView.astro';
+import { getSubjects } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const subjects = await getSubjects('id');
+  return subjects.map((s) => ({ params: { subject: s.id } }));
+}
+---
+
+<SubjectView lang="id" subjectId={Astro.params.subject!} />

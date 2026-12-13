@@ -1,13 +1,17 @@
 ---
 import { SITE_NAME } from '../../lib/site';
 import ResetProgressButton from './ResetProgressButton';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
+
+const { lang } = Astro.props as { lang: Lang };
 ---
 
 <footer class="mt-16 border-t border-slate-200 dark:border-slate-800">
   <div
     class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-slate-400"
   >
-    <p>{SITE_NAME} · Your progress is saved in this browser only.</p>
-    <ResetProgressButton client:idle />
+    <p>{SITE_NAME} · {t(lang).footer.saved}</p>
+    <ResetProgressButton client:idle lang={lang} />
   </div>
 </footer>

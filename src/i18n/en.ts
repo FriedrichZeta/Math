@@ -135,6 +135,11 @@ export const en = {
     velocityGraphDescription: (v: string, tEnd: string, t: string, dx: string) =>
       `Velocity–time graph: a horizontal line at ${v} m/s until t = ${tEnd} s. The shaded area up to t = ${t} s is the displacement, ${dx} m.`,
   },
+  callout: {
+    tip: 'Tip',
+    note: 'Note',
+    warning: 'Watch out',
+  },
   notFound: {
     title: 'Page not found',
     text: 'This page doesn’t exist or may have moved. Pick a subject from the home page to keep learning.',

@@ -5,19 +5,23 @@
  */
 import type { ChapterInfo, LessonInfo } from '../../lib/content-model';
 import LessonStatusBadge from '../progress/LessonStatusBadge';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
 
 interface Props {
   chapter: ChapterInfo;
   lessons: LessonInfo[];
   currentId: string;
+  lang: Lang;
 }
 
-const { chapter, lessons, currentId } = Astro.props;
+const { chapter, lessons, currentId, lang } = Astro.props;
+const text = t(lang).lesson;
 ---
 
 <details class="group rounded-xl border border-slate-200 lg:hidden dark:border-slate-800">
   <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
-    <span>In this chapter: {chapter.title}</span>
+    <span>{text.inChapter(chapter.title)}</span>
     <svg class="size-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="m6 9 6 6 6-6"></path>
     </svg>
@@ -44,7 +48,7 @@ const { chapter, lessons, currentId } = Astro.props;
   </ol>
 </details>
 
-<nav aria-label="Lessons in this chapter" class="hidden lg:block">
+<nav aria-label={text.chapterLessons} class="hidden lg:block">
   <p class="px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
     {chapter.title}
   </p>
@@ -63,7 +67,7 @@ const { chapter, lessons, currentId } = Astro.props;
             ]}
           >
             <span>{i + 1}. {l.title}</span>
-            <LessonStatusBadge lessonId={l.id} client:idle />
+            <LessonStatusBadge lessonId={l.id} lang={lang} client:idle />
           </a>
         </li>
       ))

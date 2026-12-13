@@ -1,13 +1,16 @@
 import { countCompleted } from '../../lib/progress';
 import { useProgress } from '../../lib/use-progress';
 import { useMounted } from './useMounted';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
 
 interface Props {
   lessonIds: string[];
+  lang: Lang;
 }
 
 /** "x of n lessons completed" (singular for one lesson) with a progress bar. */
-export default function SubjectProgress({ lessonIds }: Props) {
+export default function SubjectProgress({ lessonIds, lang }: Props) {
   const progress = useProgress();
   const mounted = useMounted();
   const total = lessonIds.length;
@@ -17,7 +20,7 @@ export default function SubjectProgress({ lessonIds }: Props) {
   return (
     <div className={mounted ? '' : 'invisible'}>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        {done} of {total} {total === 1 ? 'lesson' : 'lessons'} completed
+        {t(lang).progress.completedCount(done, total)}
       </p>
       <div
         className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"

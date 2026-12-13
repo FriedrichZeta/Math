@@ -5,15 +5,22 @@
 import { getSubjects } from '../../lib/content';
 import { SITE_NAME } from '../../lib/site';
 import { url } from '../../lib/url';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
+import { href } from '../../i18n/paths';
 import ThemeToggle from './ThemeToggle';
 
 interface Props {
   /** Id of the subject being viewed, to highlight its link. */
   currentSubject?: string;
+  lang: Lang;
+  /** The current page's English path, for switching language. */
+  path: string;
 }
 
-const { currentSubject } = Astro.props;
-const subjects = await getSubjects();
+const { currentSubject, lang } = Astro.props;
+const text = t(lang).nav;
+const subjects = await getSubjects(lang);
 const linkClass = (active: boolean) =>
   [
     'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
@@ -29,19 +36,19 @@ const linkClass = (active: boolean) =>
   <a
     href="#main"
     class="sr-only rounded-md bg-brand-600 px-3 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
-    >Skip to content</a
+    >{text.skip}</a
   >
   <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
-    <a href={url('/')} class="mr-auto flex items-center gap-2 rounded-lg py-1 font-semibold text-slate-900 dark:text-white">
+    <a href={href('/', lang)} class="mr-auto flex items-center gap-2 rounded-lg py-1 font-semibold text-slate-900 dark:text-white">
       <img src={url('/favicon.svg')} alt="" width="28" height="28" />
       <span>{SITE_NAME}</span>
     </a>
 
-    <nav aria-label="Subjects" class="hidden items-center gap-1 md:flex">
+    <nav aria-label={text.subjects} class="hidden items-center gap-1 md:flex">
       {
         subjects.map((s) => (
           <a
-            href={url(`/${s.id}/`)}
+            href={href(`/${s.id}/`, lang)}
             class={linkClass(s.id === currentSubject)}
             aria-current={s.id === currentSubject ? 'page' : undefined}
           >
@@ -57,8 +64,8 @@ const linkClass = (active: boolean) =>
     <details class="group relative md:hidden" data-subject-menu>
       <summary
         class="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 [&::-webkit-details-marker]:hidden"
-        aria-label="Subjects menu"
-        title="Subjects menu"
+        aria-label={text.subjectsMenu}
+        title={text.subjectsMenu}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path class="group-open:hidden" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -66,13 +73,13 @@ const linkClass = (active: boolean) =>
         </svg>
       </summary>
       <nav
-        aria-label="Subjects"
+        aria-label={text.subjects}
         class="absolute right-0 mt-2 flex w-56 flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900"
       >
         {
           subjects.map((s) => (
             <a
-              href={url(`/${s.id}/`)}
+              href={href(`/${s.id}/`, lang)}
               class={linkClass(s.id === currentSubject)}
               aria-current={s.id === currentSubject ? 'page' : undefined}
             >
