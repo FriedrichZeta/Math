@@ -4,6 +4,7 @@ import LessonLayout from '../../../layouts/LessonLayout.astro';
 import Callout from '../../../components/content/Callout.astro';
 import ScrollTable from '../../../components/content/ScrollTable.astro';
 import { getAllLessons, getLessonEntry, getSubjectTree } from '../../../lib/content';
+import { renderQuiz } from '../../../lib/inline-markdown';
 
 export async function getStaticPaths() {
   const lessons = await getAllLessons();
@@ -18,9 +19,10 @@ const entry = await getLessonEntry(lessonId);
 const tree = await getSubjectTree(Astro.params.subject!);
 const lesson = tree.chapters.flatMap((c) => c.lessons).find((l) => l.id === lessonId)!;
 const { Content } = await render(entry);
+const quiz = entry.data.quiz ? await renderQuiz(entry.data.quiz) : undefined;
 ---
 
-<LessonLayout tree={tree} lesson={lesson} objectives={entry.data.objectives}>
+<LessonLayout tree={tree} lesson={lesson} objectives={entry.data.objectives} quiz={quiz}>
   <!-- Components lessons can use without importing them. -->
   <Content components={{ Callout, table: ScrollTable }} />
 </LessonLayout>
