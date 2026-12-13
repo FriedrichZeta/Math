@@ -1,16 +1,20 @@
 ---
-/** Interactive code block. Placeholder rendering until the editor island is added. */
+/**
+ * Interactive code block, produced from ```js run / ```python exercise fences by
+ * src/lib/remark/remark-runnable-code.ts. Loads its JavaScript when scrolled into view.
+ */
+import CodeRunnerIsland from '../code/CodeRunner';
+import type { RunnableLanguage } from '../../lib/runner/code-meta';
+
 interface Props {
-  language: 'javascript' | 'python';
+  language: RunnableLanguage;
   code: string;
   mode: 'run' | 'exercise';
   expected?: string;
   hint?: string;
 }
 
-const { language, code, mode } = Astro.props;
+const props = Astro.props;
 ---
 
-<div class="not-prose my-6" data-code-runner={mode} data-language={language}>
-  <pre class="overflow-x-auto rounded-xl border border-slate-200 p-4 text-sm dark:border-slate-800"><code>{code}</code></pre>
-</div>
+<CodeRunnerIsland client:visible {...props} />

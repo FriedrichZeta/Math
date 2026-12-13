@@ -176,9 +176,10 @@ print(f"Hello, {name}!")
 ````
 
 For output with several lines, write `\n` between them: `expected="1\n2\n3"`.
-
-> Running code and checking exercises arrive with the code editor (Stage 4). Until then,
-> these blocks are shown as normal code.
+Trailing spaces and a final newline are ignored when checking. Runs stop after 5 seconds,
+so an accidental infinite loop is safe. Python loads the first time a student presses Run
+on a Python block (a one-time download of about 13 MB). Only Python's standard library is
+available, and `input()` is not supported.
 
 ### Things to avoid in MDX
 
