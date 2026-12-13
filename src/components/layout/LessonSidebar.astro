@@ -1,0 +1,72 @@
+---
+/**
+ * Lessons of the current chapter. Desktop: sticky side column. Small screens: a
+ * collapsible "In this chapter" panel above the lesson.
+ */
+import type { ChapterInfo, LessonInfo } from '../../lib/content-model';
+import LessonStatusBadge from '../progress/LessonStatusBadge';
+
+interface Props {
+  chapter: ChapterInfo;
+  lessons: LessonInfo[];
+  currentId: string;
+}
+
+const { chapter, lessons, currentId } = Astro.props;
+---
+
+<details class="group rounded-xl border border-slate-200 lg:hidden dark:border-slate-800">
+  <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+    <span>In this chapter: {chapter.title}</span>
+    <svg class="size-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </summary>
+  <ol class="space-y-1 border-t border-slate-200 p-2 dark:border-slate-800">
+    {
+      lessons.map((l, i) => (
+        <li>
+          <a
+            href={l.href}
+            aria-current={l.id === currentId ? 'page' : undefined}
+            class:list={[
+              'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm',
+              l.id === currentId
+                ? 'bg-brand-50 font-medium text-brand-800 dark:bg-brand-950 dark:text-brand-200'
+                : 'hover:bg-slate-100 dark:hover:bg-slate-800',
+            ]}
+          >
+            <span>{i + 1}. {l.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</details>
+
+<nav aria-label="Lessons in this chapter" class="hidden lg:block">
+  <p class="px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+    {chapter.title}
+  </p>
+  <ol class="mt-2 space-y-1">
+    {
+      lessons.map((l, i) => (
+        <li>
+          <a
+            href={l.href}
+            aria-current={l.id === currentId ? 'page' : undefined}
+            class:list={[
+              'flex flex-col gap-1 rounded-lg px-3 py-2 text-sm',
+              l.id === currentId
+                ? 'bg-brand-50 font-medium text-brand-800 dark:bg-brand-950 dark:text-brand-200'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+            ]}
+          >
+            <span>{i + 1}. {l.title}</span>
+            <LessonStatusBadge lessonId={l.id} client:idle />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
