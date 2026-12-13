@@ -129,13 +129,42 @@
 
 ---
 
-## Stage 2 — Lesson page (outline; detailed before starting)
-- Prose styling (`@tailwindcss/typography`, 70ch), objectives box, duration/level meta.
-- `remark-math` + `rehype-katex`, KaTeX CSS; display math scrolls horizontally inside its box.
-- `Callout` component passed via `<Content components={…} />`.
-- Shiki dual themes for static code.
-- Full text of the 3 sample lessons; `docs/authoring-guide.md`.
-- Tests: math renders `.katex` elements; callout renders; no page overflow with long formulas.
+## Stage 2 — Lesson page
+
+Review Focus additions for Stage 2:
+6. A very long display formula or wide table on a 375 px phone → scrolls inside its own box; the page itself never scrolls sideways. (Task 6)
+7. An author misspells a callout type (`<Callout type="tipp">`) → the build fails naming the allowed types, instead of rendering an unstyled box. (Task 6)
+
+### Task 6: Lesson rendering pipeline (math, code, prose, callouts)
+
+**Files:**
+- Modify: `astro.config.mjs` (remark-math, rehype-katex, Shiki dual themes `github-light`/`github-dark`), `src/layouts/LessonLayout.astro` (prose wrapper, KaTeX CSS), `src/styles/global.css` (prose tweaks, dark Shiki, `.katex-display` horizontal scroll, table scroll)
+- Modify: `src/pages/[subject]/[chapter]/[lesson].astro` (pass `components={{ Callout, table: ScrollTable }}` to `<Content />`)
+- Create: `src/components/content/Callout.astro`, `src/components/content/ScrollTable.astro`, `src/lib/callout.ts`
+- Test: `tests/unit/callout.test.ts`, `tests/e2e/lesson-rendering.spec.ts`
+
+**Interfaces:**
+- Produces: `CALLOUT_TYPES = ['tip','note','warning'] as const`; `type CalloutType`; `calloutConfig(type: string): { label: string; tone: CalloutType }` — throws `Error` "Unknown callout type "tipp". Use one of: tip, note, warning." (RF 7).
+- `Callout` props `{ type?: CalloutType = 'note'; title?: string }`, renders `<aside role="note" data-callout={type}>` with a visible label (title or default "Tip"/"Note"/"Watch out").
+- `ScrollTable` wraps `<table>` in `<div class="table-scroll">` (overflow-x auto).
+
+- [ ] Step 1: Unit tests for `calloutConfig` (labels, unknown type error). E2E (using the sample lessons, which gain a formula, a table, a callout and a code block in this task): lesson page contains `.katex` (inline) and `.katex-display` (block); `[data-callout="tip"]` visible with its label; code block `pre.astro-code` present; dark mode switches code colours (computed color differs between light/dark); 375 px: no page overflow with a deliberately long display formula (RF 6).
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: `npm test`, build, e2e → PASS. Step 5: commit.
+
+### Task 7: Full sample lessons and authoring guide
+
+**Files:**
+- Modify: the three lesson `.mdx` files (full text; quizzes with 4–5 questions each)
+- Create: `docs/authoring-guide.md`; Modify: `README.md` (link to guide)
+- Test: `tests/e2e/lesson-content.spec.ts`
+
+Content requirements (high school level, plain English, short paragraphs, worked examples):
+- Programming — variables (box analogy), `let`/`const` in JS and assignment in Python, naming rules, types (number/int/float, string, boolean, null/None), checking types (`typeof`, `type()`), common mistakes (`"5" + 3`). Code fences use `js`/`python` with `run` or `exercise expected="…"` meta (become runnable in Stage 4; render as static code until then).
+- Mathematics — what a linear equation is, the balance principle, step-by-step method, 4 worked examples (incl. brackets, fractions, unknown on both sides), checking the solution, special cases (no solution / infinitely many), a word problem, common mistakes.
+- Physics — position, displacement, velocity, `v = Δx/Δt`, `x(t) = x₀ + v·t`, table of values, reading x–t and v–t graphs (slope / area), unit conversion km/h ↔ m/s, 2 worked examples, common mistakes. The `<Simulation>` tag is added in Stage 5.
+
+- [ ] Step 1: E2E: each lesson shows its section headings (e.g. Programming "Data types", Mathematics "Worked examples", Physics "The position formula"), at least one `.katex` in Math and Physics, and no page overflow at 375 px for all three.
+- [ ] Step 2: FAIL. Step 3: write content + guide. Step 4: build + all tests PASS; screenshots reviewed light/dark/mobile. Step 5: commit; push.
 
 ## Stage 3 — Quiz (outline)
 - `src/lib/quiz.ts` (pure scoring), `components/quiz/Quiz.tsx`; inline Markdown/math in questions rendered at build time and passed as HTML.
