@@ -54,6 +54,19 @@ export const chapterSchema = z.object({
   order: z.number().int(),
 });
 
+/** Translations hold only text; structure (order, icon, duration, level) comes from English. */
+export const textTranslationSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+});
+
+export const lessonTranslationSchema = lessonSchema.pick({
+  title: true,
+  description: true,
+  objectives: true,
+  quiz: true,
+});
+
 export type LessonFrontmatter = z.infer<typeof lessonSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
