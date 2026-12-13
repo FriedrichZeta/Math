@@ -102,6 +102,7 @@ const levelLabel = lesson.level === 'basic' ? text.basic : text.intermediate;
                 lessonId={lesson.id}
                 passScore={quiz.passScore}
                 questions={quiz.questions}
+                lang={lang}
                 nextLesson={next ? { href: next.href, title: next.title } : undefined}
               />
             </section>

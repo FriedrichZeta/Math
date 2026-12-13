@@ -2,6 +2,8 @@ import { useEffect, useReducer, useRef, type KeyboardEvent } from 'react';
 import type { RenderedQuestion } from '../../lib/inline-markdown';
 import { getStatus, progressStore, recordQuizResult } from '../../lib/progress';
 import { useProgress } from '../../lib/use-progress';
+import { t } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
 import { initialQuizState, quizReducer, scoreQuiz } from '../../lib/quiz';
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
   questions: RenderedQuestion[];
   /** Offered after passing, when the lesson has a next lesson. */
   nextLesson?: { href: string; title: string };
+  lang: Lang;
 }
 
 type OptionState = 'idle' | 'correct' | 'wrong';
@@ -21,7 +24,8 @@ const LETTERS = 'ABCDEF';
  * Multiple-choice quiz with instant feedback, one question at a time. Question text
  * is pre-rendered HTML (Markdown + math) produced at build time from the lesson file.
  */
-export default function Quiz({ lessonId, passScore, questions, nextLesson }: Props) {
+export default function Quiz({ lessonId, passScore, questions, nextLesson, lang }: Props) {
+  const text = t(lang).quiz;
   const [state, dispatch] = useReducer(quizReducer, questions.length, initialQuizState);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -64,10 +68,10 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
           tabIndex={-1}
           className="text-lg font-semibold text-slate-900 outline-none dark:text-white"
         >
-          Your result
+          {text.resultTitle}
         </h3>
         <p className="mt-2 text-slate-700 dark:text-slate-300">
-          You got {correct} of {total} right ({percent(score)}%)
+          {text.result(correct, total, percent(score))}
         </p>
         <div
           className={`mt-4 rounded-xl border px-4 py-3 ${
@@ -78,18 +82,18 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
         >
           {passed ? (
             <>
-              <p className="font-semibold">Lesson completed!</p>
-              <p className="mt-1 text-sm">Great work. Your progress has been saved.</p>
+              <p className="font-semibold">{text.passedTitle}</p>
+              <p className="mt-1 text-sm">{text.passedText}</p>
             </>
           ) : lessonCompleted ? (
             <>
-              <p className="font-semibold">This lesson stays completed.</p>
-              <p className="mt-1 text-sm">Your best score is kept. Review the lesson and try again any time.</p>
+              <p className="font-semibold">{text.keptTitle}</p>
+              <p className="mt-1 text-sm">{text.keptText}</p>
             </>
           ) : (
             <>
-              <p className="font-semibold">You need {percent(passScore)}% to complete this lesson.</p>
-              <p className="mt-1 text-sm">Read the explanations, review the lesson and try again.</p>
+              <p className="font-semibold">{text.failedTitle(percent(passScore))}</p>
+              <p className="mt-1 text-sm">{text.failedText}</p>
             </>
           )}
         </div>
@@ -102,11 +106,11 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
             }}
             className={passed ? secondaryButton : primaryButton}
           >
-            Try again
+            {text.retry}
           </button>
           {passed && nextLesson && (
             <a href={nextLesson.href} className={primaryButton}>
-              Next lesson: {nextLesson.title} →
+              {text.nextLesson(nextLesson.title)}
             </a>
           )}
         </div>
@@ -137,7 +141,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
     <div className="rounded-2xl border border-slate-200 p-5 sm:p-6 dark:border-slate-800">
       <div className="flex items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
         <span>
-          Question {state.index + 1} of {questions.length}
+          {text.progress(state.index + 1, questions.length)}
         </span>
       </div>
       <div className="mt-2 flex gap-1" aria-hidden="true">
@@ -202,7 +206,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
                 : 'bg-red-50 text-red-900 dark:bg-red-950/40 dark:text-red-200'
             }`}
           >
-            <p className="font-semibold">{wasCorrect ? 'Correct!' : 'Not quite.'}</p>
+            <p className="font-semibold">{wasCorrect ? text.correct : text.wrong}</p>
             {question.explanationHtml && (
               <p className="mt-1 text-sm" dangerouslySetInnerHTML={{ __html: question.explanationHtml }} />
             )}
@@ -221,7 +225,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson }: Pro
             }}
             className={primaryButton}
           >
-            {isLast ? 'See results' : 'Next question'}
+            {isLast ? text.seeResults : text.next}
           </button>
         </div>
       )}

@@ -5,6 +5,7 @@
  */
 import CodeRunnerIsland from '../code/CodeRunner';
 import type { RunnableLanguage } from '../../lib/runner/code-meta';
+import { langFromPath } from '../../i18n/paths';
 
 interface Props {
   language: RunnableLanguage;
@@ -17,4 +18,4 @@ interface Props {
 const props = Astro.props;
 ---
 
-<CodeRunnerIsland client:visible {...props} />
+<CodeRunnerIsland client:visible {...props} lang={langFromPath(Astro.url.pathname)} />
