@@ -247,7 +247,34 @@ Review Focus additions for Stage 4:
 - [ ] Step 1: E2E — JS playground Run shows `Ada` and `16`; JS exercise as given → "Not yet" with expected and actual; after editing the code (`"10"` → `10`) → "Correct!"; Reset restores the starter code; `while (true) {}` → timeout message within 8 s and the next Run still works; a thrown error shows in red; Ctrl+Enter runs; Python `print` run shows output (one test, 60 s timeout); Python exercise fixed → Correct.
 - [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push.
 
-## Stage 5 — Physics simulation (outline)
-- `lib/physics/uniform-motion.ts` (pure), `sims/registry.ts`, `UniformMotionSim.tsx`, `SimSlider`, `LineChart` (SVG).
-- Reduced motion: time scrubber instead of autoplay.
-- Tests: unit physics; e2e slider changes readout/graph; ux-audit.
+## Stage 5 — Physics simulation
+
+Review Focus additions for Stage 5:
+16. Settings that send the car off the track (e.g. x₀ = 20 m, v = 10 m/s) → the motion stops at the track edge (±50 m) with a note "The car reached the end of the track", the graphs end there too, and the time slider's maximum shrinks to match. (Task 12 unit, Task 13 e2e)
+17. v = 0 → the car stays put, the x–t line is horizontal, Play still runs the clock to 10 s. (Task 12)
+18. Changing a slider while playing → the animation continues from the same time with the new settings; t is clamped if it is now past the end. (Task 13)
+19. Reduced motion or no animation wanted → nothing moves on its own; the time slider lets students scrub through the motion. (Task 13)
+20. Readouts never show "-0.0". (Task 12)
+
+### Task 12: Uniform motion maths and chart scales
+
+**Files:** Create `src/lib/physics/uniform-motion.ts`, `src/lib/chart/scale.ts`, `src/components/sims/registry.ts`. Test `tests/unit/uniform-motion.test.ts`, `tests/unit/scale.test.ts`, `tests/unit/sim-registry.test.ts`.
+
+**Interfaces:**
+- `TRACK = { min: -50, max: 50 }`, `T_MAX = 10`
+- `positionAt(x0: number, v: number, t: number): number`
+- `endTime(x0: number, v: number, limits = { tMax: T_MAX, xMin: TRACK.min, xMax: TRACK.max }): number` — time when the car reaches a track edge, or `tMax`; 0 if it starts at the edge moving outwards.
+- `formatQuantity(value: number, decimals = 1): string` — fixed decimals, never `-0.0`, minus sign `−` (U+2212).
+- `linearScale(domain: [number, number], range: [number, number]): (value: number) => number` and `.invert` via a returned object `{ (v) , invert(px) }` → define as `createScale(domain, range): { map(v: number): number; invert(px: number): number }`.
+- `SIMULATIONS = ['uniform-motion'] as const`; `assertSimulation(name: string): SimulationName` — throws `Unknown simulation "x". Available: uniform-motion.`
+
+- [ ] Step 1: tests (positions; endTime for right/left exits, v = 0, already at edge; formatQuantity -0.04 → "0.0", -2.5 → "−2.5"; scale map/invert incl. inverted y range; registry error). Step 2: FAIL. Step 3: implement. Step 4: PASS. Step 5: commit.
+
+### Task 13: Uniform motion simulation UI
+
+**Files:** Create `src/components/sims/UniformMotionSim.tsx`, `src/components/sims/SimSlider.tsx`, `src/components/sims/LineChart.tsx`, `src/components/content/Simulation.astro` (validates name, renders the island `client:visible`). Modify the lesson page components map (`Simulation`) and the physics lesson (insert `<Simulation name="uniform-motion" />` after "The position formula" table). Test `tests/e2e/simulation.spec.ts`.
+
+**Behaviour:** sliders x₀ (−20…20 m, step 1), v (−10…10 m/s, step 0.5), t (0…endTime, step 0.1) — native range inputs with visible labels and values; Play/Pause (rAF at real time; Play at the end restarts from 0), Reset (t = 0, defaults x₀ = 0, v = 2). Track SVG −50…50 m with ticks every 10 m, origin label, start marker, car. Readout: `x = x₀ + v·t = 5 + 2 · 3.0 = 11.0 m` and `Δx = v·t = 6.0 m`. Charts (single series, no legend, 2 px line, brand-600 light / brand-500 dark, recessive grid, ≥8 px current-point marker with 2 px surface ring): x–t (fixed axes t 0–10 s, x −50…50 m) and v–t (v −10…10 m/s) with the area 0…t shaded = displacement. Hover/touch on a chart shows a crosshair and a tooltip with t and the value. Each chart has `role="img"` and an `aria-label` describing the line.
+
+- [ ] Step 1: E2E — defaults readout; moving v slider (keyboard arrows) updates readout and the x–t line slope label; time slider updates x and car position; Play advances t, Pause stops it; Reset restores; off-track settings stop at the edge with the note; hovering the x–t chart shows a tooltip; 375 px no page overflow; `<Simulation name="nope">` fails the build (manual check).
+- [ ] Step 2: FAIL. Step 3: implement. Step 4: all tests PASS; screenshots light/dark/mobile. Step 5: commit; push. Then the final whole-branch review.
