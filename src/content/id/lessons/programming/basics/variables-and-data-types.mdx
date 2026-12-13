@@ -1,0 +1,278 @@
+---
+title: Variabel dan Tipe Data
+description: Simpan nilai di dalam variabel dan kenali tipe data dasar di JavaScript dan Python.
+objectives:
+  - Membuat dan mengubah variabel di JavaScript dan Python
+  - Memilih nama variabel yang baik
+  - Mengenali bilangan, string, boolean, dan nilai "kosong"
+  - Memeriksa dan mengubah tipe sebuah nilai
+quiz:
+  questions:
+    - question: Kata kunci mana yang membuat variabel yang **tidak bisa** diberi nilai baru di JavaScript?
+      options: [var, let, const, static]
+      answer: const
+      explanation: "`const` membuat variabel yang tidak bisa diberi nilai baru. Gunakan `let` jika nilainya perlu berubah."
+    - question: Apa hasil `typeof "42"` di JavaScript?
+      options: ['"number"', '"string"', '"boolean"', '"undefined"']
+      answer: '"string"'
+      explanation: Tanda kutip membuat `"42"` menjadi teks (string), walaupun kelihatannya seperti bilangan.
+    - question: Di Python, apa tipe dari `3.5`?
+      options: [int, float, str, bool]
+      answer: float
+      explanation: Bilangan yang memakai titik desimal bertipe `float`. Bilangan bulat seperti `3` bertipe `int`.
+    - question: Apa hasil `"5" + 3` di JavaScript?
+      options: ['8', '"53"', 'Error', '15']
+      answer: '"53"'
+      explanation: Jika salah satu sisi `+` adalah string, JavaScript menggabungkan keduanya sebagai teks, sehingga hasilnya `"53"`.
+    - question: Manakah nama variabel yang sah?
+      options: [2ndPlace, my-score, totalScore, let]
+      answer: totalScore
+      explanation: Nama tidak boleh diawali angka, tidak boleh mengandung `-`, dan tidak boleh berupa kata khusus seperti `let`.
+---
+
+Setiap program bekerja dengan informasi: skor seorang pemain, nama pengguna, atau apakah
+lampu sedang menyala. Agar bisa mengolah informasi itu, program membutuhkan tempat untuk
+menyimpannya. Tempat itu disebut **variabel**.
+
+## Apa itu variabel?
+
+Bayangkan variabel sebagai **kotak berlabel**. Labelnya adalah *nama* variabel, dan isinya
+adalah *nilai*-nya. Kamu bisa melihat isi kotak itu, dan kamu bisa mengganti isinya.
+
+Berikut cara membuat dua variabel lalu menampilkannya. Pertama di JavaScript:
+
+```js run
+let name = "Ada";
+let age = 16;
+
+console.log(name);
+console.log(age);
+```
+
+Dan program yang sama di Python:
+
+```python run
+name = "Ada"
+age = 16
+
+print(name)
+print(age)
+```
+
+Tanda `=` berarti **"simpan nilai di sebelah kanan ke dalam variabel di sebelah kiri"**. Ini
+tidak sama dengan `=` di matematika: ini adalah perintah, bukan pernyataan bahwa dua hal sama.
+
+<Callout type="note">
+Di JavaScript, kamu membuat variabel baru dengan `let` (atau `const`, lihat di bawah). Di Python
+kamu cukup memberi nilai, dan variabelnya dibuat secara otomatis.
+</Callout>
+
+### Mengubah variabel
+
+Karena variabel adalah kotak, kamu bisa memasukkan nilai baru ke dalamnya. Nilai lama akan
+diganti.
+
+```js run
+let score = 10;
+score = score + 5; // ambil skor sekarang, tambah 5, simpan hasilnya
+console.log(score); // 15
+```
+
+Baca `score = score + 5` dari kanan ke kiri: pertama hitung `score + 5` (hasilnya `15`), lalu
+simpan `15` ke dalam `score`.
+
+### Variabel yang tidak pernah berubah: `const`
+
+Beberapa nilai tidak boleh berubah, misalnya jumlah hari dalam seminggu. Di JavaScript,
+buat nilai seperti itu dengan `const`:
+
+```js
+const daysInWeek = 7;
+daysInWeek = 8; // ❌ TypeError: Assignment to constant variable.
+```
+
+<Callout type="tip">
+Di JavaScript, gunakan `const` sebagai pilihan utama dan ganti ke `let` hanya jika nilainya
+memang perlu berubah. Kamu mungkin juga melihat `var` di kode lama. Hindari `var`: aturannya
+membingungkan.
+</Callout>
+
+Python tidak punya `const`. Sebagai kebiasaan, programmer menulis nama konstanta dengan huruf
+kapital, seperti `DAYS_IN_WEEK = 7`, untuk memberi tanda "tolong jangan ubah nilai ini".
+
+## Memberi nama variabel
+
+Nama yang baik memberi tahu pembaca apa isi kotaknya. Aturannya hampir sama di kedua bahasa:
+
+- Gunakan huruf, angka, dan garis bawah (`_`). JavaScript juga membolehkan `$`.
+- Nama **tidak boleh diawali angka**.
+- Tidak boleh ada spasi atau tanda hubung (`-`).
+- Kamu tidak boleh memakai kata khusus seperti `let`, `if`, atau `class`.
+- Huruf besar dan kecil dibedakan: `score` dan `Score` adalah dua variabel yang berbeda.
+
+| Nama yang baik | Nama yang kurang baik | Alasannya |
+|---|---|---|
+| `totalPrice` | `tp` | Menjelaskan apa yang disimpan |
+| `isLoggedIn` | `flag` | Arti ya/tidaknya jelas |
+| `studentCount` | `x` | `x` bisa berarti apa saja |
+
+Programmer JavaScript biasanya menulis nama dengan gaya **camelCase** (`totalPrice`).
+Programmer Python biasanya memakai **snake_case** (`total_price`).
+
+<Callout type="note">
+Nama variabel dalam contoh kode tetap memakai bahasa Inggris, karena begitulah kebiasaan
+programmer di seluruh dunia. Kamu boleh memakai nama berbahasa Indonesia di programmu sendiri,
+asalkan mengikuti aturan di atas.
+</Callout>
+
+## Tipe data
+
+Setiap nilai punya **tipe**, yang memberi tahu komputer jenis nilai itu dan apa yang bisa
+dilakukan dengannya. Kamu bisa mengalikan dua bilangan, tetapi tidak bisa mengalikan dua nama.
+
+| Jenis nilai | JavaScript | Python | Contoh |
+|---|---|---|---|
+| Bilangan bulat | `number` | `int` | `16`, `-3`, `2026` |
+| Bilangan desimal | `number` | `float` | `3.14`, `-0.5` |
+| Teks | `string` | `str` | `"halo"`, `'Ada'` |
+| Benar atau salah | `boolean` | `bool` | `true` / `True` |
+| "Tidak ada nilai" | `null`, `undefined` | `None` | |
+
+Perhatikan bahwa di dalam kode, bilangan desimal selalu ditulis dengan **titik**, bukan koma:
+`3.14`, bukan `3,14`.
+
+### Bilangan
+
+JavaScript hanya punya satu tipe `number` untuk semua bilangan. Python memisahkan bilangan bulat
+(`int`) dan bilangan desimal (`float`).
+
+```python run
+apples = 12        # int
+price = 0.75       # float
+print(apples * price)
+```
+
+### String
+
+**String** adalah teks di dalam tanda kutip. Kamu bisa menggabungkan string dengan `+`, dan kamu
+bisa menyisipkan nilai ke dalam string. JavaScript memakai tanda petik terbalik (backtick) dan
+`${ }`, sedangkan Python memakai huruf `f` sebelum tanda kutip:
+
+```js run
+const name = "Ada";
+console.log("Halo, " + name + "!");
+console.log(`Halo, ${name}! Namamu terdiri dari ${name.length} huruf.`);
+```
+
+```python run
+name = "Ada"
+print("Halo, " + name + "!")
+print(f"Halo, {name}! Namamu terdiri dari {len(name)} huruf.")
+```
+
+### Boolean
+
+**Boolean** bernilai benar atau salah. Boolean menjawab pertanyaan ya/tidak, seperti "apakah
+pemain masih hidup?". Perhatikan huruf kapital di Python:
+
+```js run
+const isRaining = false;
+console.log(isRaining);
+console.log(10 > 3); // perbandingan menghasilkan boolean
+```
+
+```python run
+is_raining = False
+print(is_raining)
+print(10 > 3)
+```
+
+### "Tidak ada nilai"
+
+Kadang sebuah kotak sengaja dibiarkan kosong. Python memakai `None`. JavaScript punya `null`
+(sengaja kosong) dan `undefined` (variabel yang belum pernah diberi nilai).
+
+## Memeriksa tipe
+
+Kamu bisa menanyakan tipe dari nilai apa pun. Di JavaScript gunakan `typeof`, di Python gunakan
+`type()`:
+
+```js run
+console.log(typeof 42);       // "number"
+console.log(typeof "halo");   // "string"
+console.log(typeof true);     // "boolean"
+```
+
+```python run
+print(type(42))       # <class 'int'>
+print(type(4.2))      # <class 'float'>
+print(type("halo"))   # <class 'str'>
+print(type(True))     # <class 'bool'>
+```
+
+Kedua bahasa ini **bertipe dinamis**: tipe sebuah variabel ditentukan oleh nilai yang sedang
+disimpannya, dan variabel yang sama bisa berisi bilangan sekarang lalu string kemudian. Itu
+diperbolehkan, tetapi biasanya membuat program lebih sulit dipahami.
+
+## Mengubah tipe
+
+Nilai yang berasal dari pengguna, seperti teks yang diketik di formulir, datang sebagai string.
+Agar bisa dihitung, nilai itu harus **diubah** dulu:
+
+```js run
+const typed = "5";
+const number = Number(typed);
+console.log(number + 3);       // 8
+console.log(String(42) + "!"); // "42!"
+```
+
+```python run
+typed = "5"
+number = int(typed)
+print(number + 3)      # 8
+print(str(42) + "!")   # 42!
+```
+
+## Kesalahan yang sering terjadi
+
+<Callout type="warning" title="Mencampur string dan bilangan">
+Di JavaScript, `"5" + 3` menghasilkan `"53"`: bilangannya diubah menjadi teks lalu keduanya
+digabung. Di Python, `"5" + 3` menghasilkan error. Di kedua bahasa, ubah tipenya dulu:
+`Number("5") + 3` atau `int("5") + 3`.
+</Callout>
+
+- **Lupa tanda kutip.** `name = Ada` mencari *variabel* bernama `Ada`. Teks harus diberi tanda
+  kutip: `name = "Ada"`.
+- **Salah huruf kapital.** Boolean di Python adalah `True` dan `False`; di JavaScript `true`
+  dan `false`.
+- **Tertukar antara `=` dan `==`.** `=` menyimpan nilai. `==` (dan `===` di JavaScript)
+  *membandingkan* dua nilai.
+- **Memakai variabel sebelum dibuat.** Komputer membaca dari atas ke bawah, jadi buat kotaknya
+  dulu sebelum kamu memakainya.
+
+## Coba sendiri
+
+Perbaiki program ini agar menampilkan tepat `Ada berusia 16 tahun`:
+
+```python exercise expected="Ada berusia 16 tahun" hint="Hanya umurnya yang perlu diubah."
+name = "Ada"
+age = 15
+print(f"{name} berusia {age} tahun")
+```
+
+Nilai di bawah ini disimpan sebagai teks. Ubah baris pertama agar program menampilkan `number`:
+
+```js exercise expected="number" hint="Bilangan ditulis tanpa tanda kutip."
+let points = "10";
+console.log(typeof points);
+```
+
+## Ringkasan
+
+- **Variabel** adalah kotak bernama yang menyimpan nilai. `=` memasukkan nilai ke dalam kotak.
+- Di JavaScript, gunakan `const` untuk nilai yang tidak pernah berubah dan `let` untuk nilai
+  yang bisa berubah.
+- Tipe dasarnya adalah **bilangan**, **string**, **boolean**, dan "tidak ada nilai"
+  (`null`/`undefined`/`None`).
+- Gunakan `typeof` (JavaScript) atau `type()` (Python) untuk memeriksa tipe, dan
+  `Number()`/`String()` atau `int()`/`str()` untuk mengubahnya.

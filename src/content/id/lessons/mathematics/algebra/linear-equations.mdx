@@ -1,0 +1,201 @@
+---
+title: Persamaan Linear
+description: Selesaikan persamaan berbentuk ax + b = c langkah demi langkah, lalu periksa jawabanmu.
+objectives:
+  - Mengenali persamaan linear
+  - Menyelesaikan persamaan linear dengan prinsip keseimbangan
+  - Menangani tanda kurung, pecahan, dan variabel di kedua ruas
+  - Memeriksa penyelesaian dan mengenali persamaan yang tidak punya penyelesaian atau punya tak hingga banyaknya penyelesaian
+quiz:
+  questions:
+    - question: Berapakah $x$ jika $2x + 3 = 11$?
+      options: [3, 4, 7, 8]
+      answer: 4
+      explanation: Kurangi kedua ruas dengan 3 sehingga $2x = 8$, lalu bagi kedua ruas dengan 2.
+    - question: Manakah yang merupakan persamaan linear?
+      options: ['$x^2 = 9$', '$3x - 7 = 2$', '$\frac{1}{x} = 4$', '$\sqrt{x} = 5$']
+      answer: '$3x - 7 = 2$'
+      explanation: Dalam persamaan linear, variabelnya hanya berpangkat satu, tidak pernah dikuadratkan, berada di bawah akar, atau berada di penyebut.
+    - question: Selesaikan $5x - 4 = 2x + 11$.
+      options: [3, 5, 7, 15]
+      answer: 5
+      explanation: Kurangi kedua ruas dengan $2x$ ($3x - 4 = 11$), tambahkan 4 ($3x = 15$), lalu bagi dengan 3.
+    - question: Berapa banyak penyelesaian dari $x + 3 = x + 5$?
+      options: [Tidak ada, Tepat satu, Tepat dua, Tak hingga banyaknya]
+      answer: Tidak ada
+      explanation: Jika kedua ruas dikurangi $x$, tersisa $3 = 5$, yang tidak pernah benar. Jadi tidak ada nilai $x$ yang memenuhi.
+    - question: Untuk menyelesaikan $\frac{x}{4} = 3$, kamu sebaiknya…
+      options: [Mengalikan kedua ruas dengan 4, Membagi kedua ruas dengan 4, Mengurangi kedua ruas dengan 4, Menambahkan 4 ke kedua ruas]
+      answer: Mengalikan kedua ruas dengan 4
+      explanation: Perkalian membatalkan pembagian. $\frac{x}{4} \cdot 4 = 3 \cdot 4$, jadi $x = 12$.
+---
+
+**Persamaan** adalah pernyataan bahwa dua bentuk aljabar bernilai sama, misalnya
+$2x + 3 = 11$. Huruf $x$ adalah **variabel** (yang belum diketahui): sebuah bilangan yang
+belum kita ketahui nilainya. **Menyelesaikan** persamaan berarti mencari nilai $x$ yang
+membuat pernyataan itu benar.
+
+## Apa itu persamaan linear?
+
+**Persamaan linear** adalah persamaan yang variabelnya hanya berpangkat **satu**: tidak ada
+$x^2$, tidak ada $\sqrt{x}$, dan tidak ada $x$ di penyebut. Setiap persamaan linear dapat
+disusun ulang menjadi bentuk
+
+$$
+ax + b = c \qquad (a \neq 0)
+$$
+
+dengan $a$, $b$, dan $c$ bilangan yang sudah diketahui. Persamaan linear satu variabel
+mempunyai **tepat satu penyelesaian**, kecuali pada beberapa kasus khusus yang akan kamu
+temui di akhir pelajaran ini.
+
+| Persamaan | Linear? | Alasan |
+|---|---|---|
+| $3x + 5 = 20$ | Ya | $x$ berpangkat satu |
+| $\frac{x}{2} - 1 = 4$ | Ya | Dibagi dengan sebuah bilangan tidak masalah |
+| $x^2 = 9$ | Tidak | $x$ dikuadratkan |
+| $\frac{1}{x} = 4$ | Tidak | $x$ berada di penyebut |
+
+## Prinsip keseimbangan
+
+Bayangkan persamaan sebagai **timbangan yang seimbang**: ruas kiri dan ruas kanan sama
+beratnya. Timbangan tetap seimbang selama kamu melakukan **hal yang sama pada kedua ruas**.
+Kamu boleh:
+
+- **menambahkan** bilangan yang sama ke kedua ruas,
+- **mengurangi** kedua ruas dengan bilangan yang sama,
+- **mengalikan** kedua ruas dengan bilangan yang sama (bukan nol),
+- **membagi** kedua ruas dengan bilangan yang sama (bukan nol).
+
+Tujuannya adalah membuat $x$ sendirian di satu ruas. Setiap langkah "membatalkan" sesuatu
+yang dikenakan pada $x$: pengurangan membatalkan penjumlahan, dan pembagian membatalkan
+perkalian.
+
+<Callout type="warning">
+Jangan pernah mengalikan atau membagi kedua ruas dengan nol. Mengalikan dengan nol mengubah
+setiap persamaan menjadi $0 = 0$, dan pembagian dengan nol tidak terdefinisi.
+</Callout>
+
+### Cara langkah demi langkah
+
+1. **Jabarkan tanda kurung**, jika ada.
+2. **Hilangkan pecahan** dengan mengalikan kedua ruas dengan penyebut persekutuannya.
+3. **Kumpulkan** suku-suku yang memuat $x$ di satu ruas dan bilangan biasa di ruas lainnya.
+4. **Sederhanakan** setiap ruas.
+5. **Bagi** dengan bilangan di depan $x$.
+6. **Periksa** jawabanmu pada persamaan semula.
+
+## Contoh soal
+
+### Contoh 1: persamaan dua langkah
+
+Selesaikan $3x + 5 = 20$.
+
+$$
+\begin{aligned}
+3x + 5 &= 20 \\
+3x &= 15 && \text{kedua ruas dikurangi 5} \\
+x &= 5 && \text{kedua ruas dibagi 3}
+\end{aligned}
+$$
+
+### Contoh 2: variabel di kedua ruas
+
+Selesaikan $5x - 4 = 2x + 11$. Pertama, pindahkan semua suku $x$ ke satu ruas.
+
+$$
+\begin{aligned}
+5x - 4 &= 2x + 11 \\
+3x - 4 &= 11 && \text{kedua ruas dikurangi } 2x \\
+3x &= 15 && \text{kedua ruas ditambah 4} \\
+x &= 5 && \text{kedua ruas dibagi 3}
+\end{aligned}
+$$
+
+### Contoh 3: tanda kurung
+
+Selesaikan $2(x - 3) = x + 4$. Jabarkan tanda kurungnya terlebih dahulu: kalikan **kedua**
+suku di dalamnya dengan 2.
+
+$$
+\begin{aligned}
+2(x - 3) &= x + 4 \\
+2x - 6 &= x + 4 && \text{jabarkan tanda kurung} \\
+x - 6 &= 4 && \text{kurangi dengan } x \\
+x &= 10 && \text{tambah 6}
+\end{aligned}
+$$
+
+### Contoh 4: pecahan
+
+Selesaikan $\frac{x}{2} + \frac{x}{3} = 10$. Penyebut persekutuan dari 2 dan 3 adalah 6,
+jadi kalikan **setiap suku** dengan 6.
+
+$$
+\begin{aligned}
+\frac{x}{2} + \frac{x}{3} &= 10 \\
+3x + 2x &= 60 && \text{setiap suku dikali 6} \\
+5x &= 60 \\
+x &= 12 && \text{bagi dengan 5}
+\end{aligned}
+$$
+
+## Memeriksa jawaban
+
+Kamu selalu bisa memeriksa sebuah penyelesaian: masukkan kembali ke persamaan **semula**
+dan lihat apakah kedua ruas bernilai sama. Memeriksa Contoh 2 dengan $x = 5$:
+
+$$
+\text{Kiri: } 5 \cdot 5 - 4 = 25 - 4 = 21 \qquad \text{Kanan: } 2 \cdot 5 + 11 = 10 + 11 = 21 \qquad \Longrightarrow \qquad 21 = 21 \;\checkmark
+$$
+
+<Callout type="tip">
+Memeriksa jawaban hanya butuh sepuluh detik dan bisa menangkap sebagian besar kesalahan
+tanda. Jadikan kebiasaan, terutama saat ujian.
+</Callout>
+
+## Kasus khusus
+
+Kadang-kadang suku-suku $x$ habis saling menghilangkan. Yang tersisa memberi tahu apa yang
+terjadi.
+
+**Tidak ada penyelesaian.** Selesaikan $x + 3 = x + 5$. Jika kedua ruas dikurangi $x$,
+diperoleh $3 = 5$, yang salah. Tidak ada nilai $x$ yang dapat membuat persamaan itu benar,
+jadi persamaan ini **tidak mempunyai penyelesaian**.
+
+**Tak hingga banyaknya penyelesaian.** Selesaikan $2(x + 1) = 2x + 2$. Setelah dijabarkan
+diperoleh $2x + 2 = 2x + 2$, dan setelah dikurangi $2x$ tersisa $2 = 2$, yang selalu benar.
+**Setiap** bilangan adalah penyelesaiannya.
+
+## Soal cerita
+
+Sebuah paket internet berbiaya Rp50.000 per bulan ditambah Rp2.500 untuk setiap gigabita
+(GB) data. Tagihan bulan lalu Rp85.000. Berapa gigabita data yang terpakai?
+
+1. **Beri nama variabelnya.** Misalkan $g$ adalah banyaknya gigabita.
+2. **Tulis persamaannya.** Biaya tetap ditambah biaya data sama dengan tagihan:
+   $50.000 + 2.500g = 85.000$.
+3. **Selesaikan.** Kurangi dengan 50.000: $2.500g = 35.000$. Bagi dengan 2.500: $g = 14$.
+4. **Jawab dengan kalimat.** Data yang terpakai sebanyak 14 GB.
+   (Periksa: $50.000 + 2.500 \cdot 14 = 85.000$ ✓)
+
+## Kesalahan yang sering terjadi
+
+- **Hanya mengubah satu ruas.** Setiap operasi harus dikenakan pada kedua ruas.
+- **Salah tanda saat memindahkan suku.** Memindahkan $+5$ ke seberang tanda sama dengan
+  berarti mengurangi kedua ruas dengan 5, sehingga di ruas lain menjadi $-5$.
+- **Lupa sebagian isi tanda kurung.** $2(x - 3)$ sama dengan $2x - 6$, bukan $2x - 3$.
+- **Tanda minus di depan tanda kurung.** $-(x - 3) = -x + 3$: tanda minus mengubah
+  **setiap** tanda di dalamnya.
+- **Menghilangkan pecahan hanya pada satu suku.** Saat mengalikan dengan penyebut
+  persekutuan, kalikan **setiap** suku, termasuk yang bukan pecahan.
+
+## Ringkasan
+
+- Persamaan linear memuat variabel yang hanya berpangkat satu; bentuknya dapat ditulis
+  sebagai $ax + b = c$.
+- Jaga keseimbangan persamaan: lakukan operasi yang sama pada kedua ruas.
+- Jabarkan tanda kurung, hilangkan pecahan, kumpulkan suku sejenis, lalu bagi.
+- Selalu periksa jawabanmu pada persamaan semula.
+- Jika $x$ menghilang, pernyataan yang salah berarti **tidak ada penyelesaian**, sedangkan
+  pernyataan yang benar berarti **tak hingga banyaknya** penyelesaian.

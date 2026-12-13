@@ -213,6 +213,67 @@ MDX treats `<` and `{` as code. In normal text:
 - End with **Common mistakes** and a **Summary**.
 - Aim for 3–5 quiz questions that test understanding, not memorisation.
 
+## Translating into Indonesian
+
+Every page also exists in Indonesian under `/id/` (for example `/id/physics/`). The English
+files set the structure: order, duration, level, prerequisites, code, simulations and links.
+An Indonesian file only supplies the words.
+
+**Where files go.** Mirror the English path under `src/content/id/`, with the same file name:
+
+| English | Indonesian |
+|---|---|
+| `src/content/subjects/physics.yaml` | `src/content/id/subjects/physics.yaml` |
+| `src/content/chapters/physics/kinematics.yaml` | `src/content/id/chapters/physics/kinematics.yaml` |
+| `src/content/lessons/physics/kinematics/uniform-linear-motion.mdx` | `src/content/id/lessons/physics/kinematics/uniform-linear-motion.mdx` |
+
+**What goes in the file.** A subject or chapter file has only `title` and `description`.
+A lesson's frontmatter has only `title`, `description`, `objectives` and, if the English
+lesson has one, `quiz`. Everything else (order, duration, level, prerequisites) comes from
+the English file. Then translate the whole lesson body.
+
+```mdx
+---
+title: Gerak Lurus Beraturan
+description: Jelaskan gerak pada lintasan lurus dengan kecepatan tetap.
+objectives:
+  - Membedakan posisi, perpindahan, dan jarak
+quiz:
+  questions:
+    - question: Berapakah 36 km/jam dalam m/s?
+      options: ['3,6 m/s', '10 m/s', '36 m/s', '129,6 m/s']
+      answer: '10 m/s'
+      explanation: Bagi dengan 3,6.
+---
+```
+
+**What stays English.**
+
+- Code: keywords, variable names and the decimal point (`3.5`). Comments, strings and an
+  exercise's `expected` output and `hint` may be translated, as long as the expected output
+  matches what the translated starter code prints once fixed.
+- Component names and their settings: `<Callout type="tip">`, `<Simulation name="uniform-motion" />`.
+  A callout's `title` is text, so translate it. Labels such as "Tip" and the simulation's
+  controls translate themselves.
+- URLs and lesson ids.
+
+**Numbers.** Indonesian uses a decimal comma: write `3,6` in text. Inside math write
+`3{,}6` (the braces stop an extra space appearing after the comma). In a quiz, put options
+that contain a comma in quotes, as above, or YAML splits them.
+
+**Not translated yet?** A lesson with no Indonesian file still appears at its `/id/` address,
+in English, with a short notice in Indonesian saying so. Subject and chapter names fall back
+to English the same way.
+
+**Build errors.** `npm run build` stops when:
+
+- an Indonesian file has no English original (usually a typo in the file name or folder):
+  `Indonesian file "<id>" has no English original.`;
+- only one version of a lesson has a quiz:
+  `Lesson "<id>": the English and Indonesian versions must both have a quiz, or both have none.`
+
+Progress is shared: finishing a lesson in one language marks it complete in both.
+
 ## Check your work
 
 ```bash

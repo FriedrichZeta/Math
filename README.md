@@ -11,6 +11,7 @@ CSS and React islands. Lessons are MDX files, so new content needs no code chang
 - Editable JavaScript and Python code that runs in the browser, with auto-checked exercises
 - An interactive uniform-motion simulation with live position–time and velocity–time graphs
 - Progress saved in the browser (no login), light/dark mode, works from 375 px phones up
+- English and Bahasa Indonesia (under `/id/`), switchable from the Settings button
 
 ## Run it locally
 
