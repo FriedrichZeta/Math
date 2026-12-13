@@ -9,8 +9,10 @@ import remarkRunnableCode from './src/lib/remark/remark-runnable-code.ts';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Change `base` (e.g. to '/Math') when hosting under a sub-path such as GitHub Pages.
-  base: '/',
+  // Hosting under a sub-path (GitHub Pages serves a project at /<repo>/)? Set SITE_BASE
+  // (and SITE_URL) when building; the deploy workflow does this. Defaults suit local use.
+  site: process.env.SITE_URL,
+  base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
   integrations: [mdx(), react()],
   markdown: {

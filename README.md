@@ -55,5 +55,23 @@ docs/superpowers/                                      # design doc and build pl
 ## Hosting
 
 `npm run build` produces a plain static site in `dist/` that works on any static host.
-If the site lives under a sub-path (for example GitHub Pages at `/Math/`), set `base`
-in `astro.config.mjs`.
+
+### GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` checks, tests, builds and publishes the site
+every time `main` changes.
+
+1. Merge into `main`.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions** (once).
+3. The first deploy starts by itself. The address appears in the workflow run and under
+   Settings → Pages: `https://<owner>.github.io/<repo>/`.
+
+Hosting under a sub-path needs `SITE_BASE` (and `SITE_URL`) at build time; the workflow sets
+them from the repository name. To build for a sub-path yourself:
+
+```bash
+SITE_URL=https://<owner>.github.io SITE_BASE=/<repo> npm run build
+```
+
+Without them the site is built for the root (`/`), which is right for local use and for a
+host that serves the site at its own address.
