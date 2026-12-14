@@ -12,20 +12,20 @@ const ARITHMETIC = [
 ];
 
 test.describe('Subject page', () => {
-  test('lists Arithmetic as chapter 1 and Algebra as chapter 2', async ({ page }) => {
+  test('lists Arithmetic as chapter 1 and Algebra as chapter 3', async ({ page }) => {
     await page.goto('/mathematics/');
     const arithmetic = page.locator('section#arithmetic');
     await expect(arithmetic.getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(arithmetic.getByRole('heading', { level: 2 })).toHaveText('Arithmetic');
     const algebra = page.locator('section#algebra');
-    await expect(algebra.getByText('Chapter 2', { exact: true })).toBeVisible();
+    await expect(algebra.getByText('Chapter 3', { exact: true })).toBeVisible();
     await expect(algebra.getByRole('heading', { level: 2 })).toHaveText('Algebra');
   });
 
-  test('sums up both chapters', async ({ page }) => {
+  test('sums up all chapters', async ({ page }) => {
     await page.goto('/mathematics/');
-    // 25 + 20 + 25 + 30 + 25 + 30 minutes of arithmetic, plus 20 of algebra.
-    await expect(page.getByText('2 chapters · 7 lessons · about 175 min')).toBeVisible();
+    // 155 min of arithmetic, 25 + 25 + 30 of ratio and proportion, and 20 of algebra.
+    await expect(page.getByText('3 chapters · 10 lessons · about 255 min')).toBeVisible();
   });
 
   test('lists the six arithmetic lessons in order', async ({ page }) => {
@@ -43,16 +43,16 @@ test.describe('Lesson navigation', () => {
     await expect(next).toHaveAttribute('href', '/mathematics/arithmetic/order-of-operations/');
   });
 
-  test('the last arithmetic lesson leads to Linear Equations', async ({ page }) => {
+  test('the last arithmetic lesson leads to Ratios', async ({ page }) => {
     await page.goto('/mathematics/arithmetic/percentages/');
-    const next = page.getByRole('link', { name: 'Next lesson: Linear Equations' });
-    await expect(next).toHaveAttribute('href', '/mathematics/algebra/linear-equations/');
+    const next = page.getByRole('link', { name: 'Next lesson: Ratios' });
+    await expect(next).toHaveAttribute('href', '/mathematics/ratio-and-proportion/ratios/');
   });
 
-  test('Linear Equations leads back to Percentages', async ({ page }) => {
+  test('Linear Equations leads back to Direct and Inverse Proportion', async ({ page }) => {
     await page.goto('/mathematics/algebra/linear-equations/');
-    const prev = page.getByRole('link', { name: 'Previous lesson: Percentages' });
-    await expect(prev).toHaveAttribute('href', '/mathematics/arithmetic/percentages/');
+    const prev = page.getByRole('link', { name: 'Previous lesson: Direct and Inverse Proportion' });
+    await expect(prev).toHaveAttribute('href', '/mathematics/ratio-and-proportion/direct-and-inverse-proportion/');
   });
 });
 

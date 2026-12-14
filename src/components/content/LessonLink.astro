@@ -1,0 +1,16 @@
+---
+/**
+ * Links in lesson text (mapped as `a` in LessonView). Root-relative paths such as
+ * `/mathematics/arithmetic/fractions/` follow the page language and the site base, so
+ * authors write English paths once. Other links are passed through unchanged.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { langFromPath, lessonHref } from '../../i18n/paths';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, ...rest } = Astro.props;
+const target = typeof href === 'string' ? lessonHref(href, langFromPath(Astro.url.pathname)) : href;
+---
+
+<a href={target} {...rest}><slot /></a>

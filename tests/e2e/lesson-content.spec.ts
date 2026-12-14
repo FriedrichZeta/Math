@@ -42,6 +42,21 @@ const LESSONS = [
     math: true,
   },
   {
+    path: '/mathematics/ratio-and-proportion/ratios/',
+    headings: ['What a ratio is', 'Simplifying ratios', 'Sharing in a ratio', 'Scales'],
+    math: true,
+  },
+  {
+    path: '/mathematics/ratio-and-proportion/rates-and-units/',
+    headings: ['Unit rates', 'Speed, distance and time', 'Compound units', 'Converting units'],
+    math: true,
+  },
+  {
+    path: '/mathematics/ratio-and-proportion/direct-and-inverse-proportion/',
+    headings: ['Direct proportion', 'Inverse proportion', 'The two graphs', 'Direct, inverse or neither?'],
+    math: true,
+  },
+  {
     path: '/physics/kinematics/uniform-linear-motion/',
     headings: ['Position and displacement', 'Velocity', 'The position formula', 'Reading motion graphs'],
     math: true,

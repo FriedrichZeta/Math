@@ -201,6 +201,26 @@ A misspelled name stops the build with a message listing the available names. Ad
 new simulation needs code: build it in `src/components/sims/`, add its name to
 `src/components/sims/registry.ts` and render it in `src/components/content/Simulation.astro`.
 
+### Links to other lessons
+
+Link to another page with a normal Markdown link and its **English, root-relative** path:
+
+```md
+[Fractions](/mathematics/arithmetic/fractions/)
+```
+
+Links like this are localised automatically: on an Indonesian page the link above goes to
+`/id/mathematics/arithmetic/fractions/`, and the site base (for example `/Math/` on GitHub
+Pages) is added too. Links to other websites and `#anchor` links are left as they are.
+
+Name a lesson's prerequisites in a callout right after the intro paragraph:
+
+```mdx
+<Callout type="note" title="Before you start">
+You should be able to simplify fractions ([Fractions](/mathematics/arithmetic/fractions/)).
+</Callout>
+```
+
 ### Things to avoid in MDX
 
 MDX treats `<` and `{` as code. In normal text:

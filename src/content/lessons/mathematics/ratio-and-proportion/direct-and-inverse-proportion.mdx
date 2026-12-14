@@ -1,0 +1,198 @@
+---
+title: Direct and Inverse Proportion
+description: Recognise direct and inverse proportion in tables, formulas and graphs, and use them to solve problems.
+order: 3
+duration: 30
+level: basic
+objectives:
+  - Recognise direct proportion from a table, a formula or a graph
+  - Find the constant of proportionality and use it
+  - Recognise inverse proportion and solve problems with it
+  - Decide whether a relationship is direct, inverse or neither
+quiz:
+  questions:
+    - question: $y$ is directly proportional to $x$, and $y = 12$ when $x = 3$. What is $y$ when $x = 5$?
+      options: ['15', '20', '14', '36']
+      answer: '20'
+      explanation: $k = 12 \div 3 = 4$, so $y = 4x$ and $y = 4 \times 5 = 20$.
+    - question: 6 workers take 10 days to build a wall. How long would 4 workers take, working at the same rate?
+      options: ['6.7 days', '12 days', '15 days', '40 days']
+      answer: '15 days'
+      explanation: The job takes $6 \times 10 = 60$ worker-days, so 4 workers need $60 \div 4 = 15$ days. Fewer workers means more days.
+    - question: Which table shows direct proportion?
+      options: ['$x = 1, 2, 3$ and $y = 4, 6, 8$', '$x = 1, 2, 3$ and $y = 12, 6, 4$', '$x = 1, 2, 3$ and $y = 4, 8, 12$', '$x = 1, 2, 3$ and $y = 4, 5, 6$']
+      answer: '$x = 1, 2, 3$ and $y = 4, 8, 12$'
+      explanation: Only there is $y \div x$ the same every time (4). The table with $y = 12, 6, 4$ is inverse proportion, because $x \times y = 12$ each time.
+    - question: What does the graph of $y = 5x$ look like?
+      options: ['A straight line that misses the origin', 'A straight line through the origin', 'A curve that gets closer and closer to the axes', 'A horizontal line']
+      answer: 'A straight line through the origin'
+      explanation: Direct proportion always gives a straight line through $(0, 0)$, because $y = 0$ when $x = 0$.
+    - question: $y$ is inversely proportional to $x$, and $y = 6$ when $x = 4$. What is $y$ when $x = 8$?
+      options: ['12', '24', '2', '3']
+      answer: '3'
+      explanation: $k = x \times y = 24$, so $y = 24 \div 8 = 3$. Doubling $x$ halves $y$.
+---
+
+Buy twice as much petrol and you pay twice as much. Send twice as many painters to paint a
+house and the job takes half as long. These are the two basic kinds of proportion:
+**direct** and **inverse**. In this lesson you learn to spot them in tables, formulas and
+graphs, and to use them to solve problems.
+
+<Callout type="note" title="Before you start">
+You should be able to work with rates
+([Rates and Unit Conversions](/mathematics/ratio-and-proportion/rates-and-units/)) and with
+multipliers ([Percentages](/mathematics/arithmetic/percentages/)).
+</Callout>
+
+## Direct proportion
+
+Two quantities are in **direct proportion** when doubling one doubles the other. Tripling
+one triples the other, halving one halves the other, and so on.
+
+Another way to say it: the ratio $y \div x$ is the same for every pair of values. This fixed
+number is called the **constant of proportionality**, $k$. We write
+
+$$
+y \propto x \qquad \text{or} \qquad y = kx
+$$
+
+The symbol $\propto$ means "is proportional to".
+
+**Example: petrol.** Petrol costs €1.80 per litre.
+
+| Litres | 1 | 2 | 5 | 10 |
+|---|---|---|---|---|
+| Cost (€) | 1.80 | 3.60 | 9.00 | 18.00 |
+
+Divide any cost by its number of litres and you get 1.80. So $k = 1.8$, and the cost is
+$y = 1.8x$ for $x$ litres.
+
+### Finding k
+
+When you know one pair of values, you can find $k$ and then any other value. Suppose $y$ is
+directly proportional to $x$, and $y = 15$ when $x = 6$.
+
+$$
+\begin{aligned}
+k &= \frac{y}{x} = \frac{15}{6} = 2.5 && \text{so } y = 2.5x \\
+x = 10: \quad y &= 2.5 \times 10 = 25 \\
+y = 40: \quad 40 &= 2.5x, \text{ so } x = 40 \div 2.5 = 16
+\end{aligned}
+$$
+
+### The unitary method
+
+You can also work through the value of **one** unit. 5 notebooks cost €8.50. How much do 12
+notebooks cost?
+
+One notebook costs $8.50 \div 5 = 1.70$, so €1.70. Then 12 notebooks cost
+$12 \times 1.70 = 20.40$, so €20.40.
+
+## Inverse proportion
+
+Two quantities are in **inverse proportion** when doubling one **halves** the other. Tripling
+one divides the other by 3, and so on. One goes up as the other goes down, in a fixed way.
+
+Another way to say it: the product $x \times y$ is the same for every pair of values. This
+product is the constant $k$, and we write
+
+$$
+y = \frac{k}{x}
+$$
+
+**Example: painters.** 4 painters take 6 days to paint a house. The whole job is
+$4 \times 6 = 24$ painter-days of work, so $k = 24$.
+
+- 8 painters take $24 \div 8 = 3$ days.
+- 3 painters take $24 \div 3 = 8$ days.
+
+**Example: a journey.** A journey is 120 km long. The faster you drive, the less time it
+takes, and speed × time is always 120:
+
+| Speed (km/h) | 40 | 60 | 80 |
+|---|---|---|---|
+| Time (h) | 3 | 2 | 1.5 |
+
+### Finding k
+
+Suppose $y$ is inversely proportional to $x$, and $y = 8$ when $x = 3$.
+
+$$
+\begin{aligned}
+k &= x \times y = 3 \times 8 = 24 && \text{so } y = \frac{24}{x} \\
+x = 6: \quad y &= 24 \div 6 = 4 \\
+x = 12: \quad y &= 24 \div 12 = 2
+\end{aligned}
+$$
+
+## The two graphs
+
+The two kinds of proportion have graphs with very different shapes.
+
+**Direct proportion** gives a **straight line through the origin**. When $x = 0$, $y = kx$
+is 0 too. The bigger $k$ is, the steeper the line: $k$ is its gradient.
+
+**Inverse proportion** gives a **curve** that falls steeply at first and then levels off.
+It gets closer and closer to both axes but never touches either of them. There is no point
+at $x = 0$, because you can't divide by zero.
+
+Try it:
+
+1. With **Direct** selected, change $k$. The line always passes through $(0, 0)$, and
+   $y \div x$ equals $k$ wherever you put the point.
+2. Switch to **Inverse** and move the point. Now $x \times y$ stays equal to $k$.
+3. Compare the table columns for $x = 2$ and $x = 4$ in both modes.
+
+{/* SIM: proportion-grapher */}
+
+## Direct, inverse or neither?
+
+To test a table of values, work out two things for every pair:
+
+- If $y \div x$ is the same every time, it is **direct** proportion.
+- If $x \times y$ is the same every time, it is **inverse** proportion.
+- If neither is the same every time, it is **neither**.
+
+Here are three tables, all with $x = 2, 4, 6$.
+
+- **Table A:** $y = 5, 10, 15$. Here $y \div x = 2.5$ every time, so it is **direct**.
+- **Table B:** $y = 30, 15, 10$. Here $x \times y = 60$ every time, so it is **inverse**.
+- **Table C:** $y = 7, 11, 15$. Here $y \div x$ is 3.5, 2.75 and 2.5, and $x \times y$ is
+  14, 44 and 90. Neither is constant, so it is **neither**. In fact $y = 2x + 3$.
+
+Not every relationship that grows is proportional. A taxi costs €3 to start plus €2 per km.
+A 1 km ride costs €5 and a 2 km ride costs €7. Doubling the distance does not double the
+cost, because of the fixed €3. Its graph is a straight line, but it misses the origin.
+
+Code can do the checking for you. This program tests table B. Change `ys` to table A or C
+and run it again.
+
+```js run
+const xs = [2, 4, 6];
+const ys = [30, 15, 10];
+console.log(xs.map((x, i) => ys[i] / x));
+console.log(xs.map((x, i) => x * ys[i]));
+```
+
+## Common mistakes
+
+- **Calling every increasing relationship "direct".** The taxi fare grows with the distance,
+  but it is not proportional to it.
+- **Using the direct method on an inverse problem.** More workers means **fewer** days, not
+  more.
+- **Drawing the inverse graph touching an axis.** The curve gets close to the axes but never
+  meets them.
+- **Mixing up the two constants.** For direct proportion $k = y \div x$; for inverse
+  proportion $k = x \times y$.
+- **Checking only one pair of values.** One pair always gives some $k$. Test at least two
+  pairs.
+
+## Summary
+
+- In direct proportion, $y = kx$: doubling $x$ doubles $y$, and $y \div x = k$ for every pair.
+- In inverse proportion, $y = \frac{k}{x}$: doubling $x$ halves $y$, and $x \times y = k$ for
+  every pair.
+- Find $k$ from one pair of values, then use it to find any other value.
+- Direct proportion is a straight line through the origin; inverse proportion is a falling
+  curve that never touches the axes.
+- To test a table, check whether $y \div x$ or $x \times y$ is constant.
