@@ -51,3 +51,15 @@ describe('formatQuantity', () => {
     expect(formatQuantity(1.25, 2)).toBe('1.25');
   });
 });
+
+describe('formatQuantity in Indonesian', () => {
+  it('uses a decimal comma', () => {
+    expect(formatQuantity(2, 1, 'id')).toBe('2,0');
+    expect(formatQuantity(-10, 1, 'id')).toBe('−10,0');
+    expect(formatQuantity(20, 0, 'id')).toBe('20');
+  });
+
+  it('never shows minus zero', () => {
+    expect(formatQuantity(-0.04, 1, 'id')).toBe('0,0');
+  });
+});

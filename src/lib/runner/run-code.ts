@@ -5,17 +5,18 @@
 import { url } from '../url';
 import type { RunnableLanguage } from './code-meta';
 
+/** Why a run failed: our own limits (shown in the page's language) or the student's code. */
+export type RunErrorKind = 'timeout' | 'python-load' | 'runtime';
+
 export interface RunResult {
   output: string;
+  /** The language's own error text (runtime errors only; may be empty). */
   error?: string;
+  errorKind?: RunErrorKind;
   timedOut: boolean;
 }
 
 export type RunStatus = 'loading-python' | 'running';
-
-export const TIMEOUT_MESSAGE = 'Your code took too long — is there an infinite loop?';
-export const PYTHON_LOAD_ERROR =
-  "Python couldn't be loaded. Check your connection and press Run to try again.";
 
 type WorkerMessage =
   | { type: 'loading' }
@@ -61,15 +62,18 @@ function execute(
       if (message.type === 'started') {
         onStatus?.('running');
         // The time limit covers running the code, not downloading Python.
-        timer = setTimeout(() => finish({ output: '', error: TIMEOUT_MESSAGE, timedOut: true }, true), timeoutMs);
+        timer = setTimeout(() => finish({ output: '', errorKind: 'timeout', timedOut: true }, true), timeoutMs);
       }
-      if (message.type === 'load-error') finish({ output: '', error: PYTHON_LOAD_ERROR, timedOut: false }, true);
-      if (message.type === 'done') finish({ output: message.output, error: message.error, timedOut: false }, false);
+      if (message.type === 'load-error') finish({ output: '', errorKind: 'python-load', timedOut: false }, true);
+      if (message.type === 'done') {
+        const failed = message.error !== undefined;
+        finish({ output: message.output, error: message.error, errorKind: failed ? 'runtime' : undefined, timedOut: false }, false);
+      }
     };
     worker.onerror = (event) => {
       event.preventDefault();
-      const error = isPython ? PYTHON_LOAD_ERROR : event.message || 'Something went wrong while running your code.';
-      finish({ output: '', error, timedOut: false }, true);
+      if (isPython) finish({ output: '', errorKind: 'python-load', timedOut: false }, true);
+      else finish({ output: '', error: event.message, errorKind: 'runtime', timedOut: false }, true);
     };
 
     const indexURL = new URL(url('/pyodide/'), location.href).href;

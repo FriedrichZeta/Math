@@ -5,6 +5,7 @@
  */
 import { assertSimulation } from '../sims/registry';
 import UniformMotionSim from '../sims/UniformMotionSim';
+import { langFromPath } from '../../i18n/paths';
 
 interface Props {
   name: string;
@@ -13,4 +14,4 @@ interface Props {
 const simulation = assertSimulation(Astro.props.name);
 ---
 
-{simulation === 'uniform-motion' && <UniformMotionSim client:visible />}
+{simulation === 'uniform-motion' && <UniformMotionSim client:visible lang={langFromPath(Astro.url.pathname)} />}

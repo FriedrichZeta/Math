@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyTranslations,
   buildSubjectTree,
+  validateTranslations,
+  type LessonTranslation,
+  type Translation,
   findNeighbors,
   orderedLessons,
   validateContent,
@@ -8,7 +12,7 @@ import {
   type LessonInfo,
   type SubjectInfo,
 } from '../../src/lib/content-model';
-import { lessonSchema } from '../../src/lib/content-schema';
+import { lessonSchema, lessonTranslationSchema } from '../../src/lib/content-schema';
 
 const subject: SubjectInfo = {
   id: 'math',
@@ -41,6 +45,7 @@ function lesson(chapterSlug: string, slug: string, order: number, subjectId = 'm
     duration: 10,
     level: 'basic',
     href: `/${subjectId}/${chapterSlug}/${slug}/`,
+    translated: true,
   };
 }
 
@@ -184,5 +189,107 @@ describe('lessonSchema', () => {
 
   it('rejects a quiz with no questions', () => {
     expect(lessonSchema.safeParse({ ...base, quiz: { questions: [] } }).success).toBe(false);
+  });
+});
+
+describe('applyTranslations', () => {
+  const base = {
+    subjects: [subject],
+    chapters: [chapter('algebra', 1)],
+    lessons: [lesson('algebra', 'linear', 1), lesson('algebra', 'quadratics', 2)],
+  };
+  const tr = {
+    subjects: new Map<string, Translation>([['math', { title: 'Matematika', description: 'Bilangan' }]]),
+    chapters: new Map<string, Translation>(),
+    lessons: new Map<string, LessonTranslation>([
+      ['math/algebra/linear', { title: 'Persamaan', description: 'Linear', objectives: [], hasQuiz: false }],
+    ]),
+  };
+
+  it('uses the translated text and links to the Indonesian page', () => {
+    const result = applyTranslations(base, tr, 'id');
+    const linear = result.lessons.find((l) => l.id === 'math/algebra/linear')!;
+    expect(linear.title).toBe('Persamaan');
+    expect(linear.description).toBe('Linear');
+    expect(linear.translated).toBe(true);
+    expect(linear.href).toBe('/id/math/algebra/linear/');
+    expect(result.subjects[0].title).toBe('Matematika');
+  });
+
+  it('falls back to English text where there is no translation', () => {
+    const result = applyTranslations(base, tr, 'id');
+    const quadratics = result.lessons.find((l) => l.id === 'math/algebra/quadratics')!;
+    expect(quadratics.title).toBe('quadratics');
+    expect(quadratics.translated).toBe(false);
+    expect(quadratics.href).toBe('/id/math/algebra/quadratics/');
+    expect(result.chapters[0].title).toBe('algebra');
+  });
+
+  it('keeps the English structure (order, duration, icon)', () => {
+    const result = applyTranslations(base, tr, 'id');
+    expect(result.lessons.map((l) => [l.order, l.duration])).toEqual([
+      [1, 10],
+      [2, 10],
+    ]);
+    expect(result.subjects[0].icon).toBe('sigma');
+    expect(result.subjects[0].order).toBe(2);
+  });
+
+  it('does not change the English input', () => {
+    applyTranslations(base, tr, 'id');
+    expect(base.lessons[0].title).toBe('linear');
+    expect(base.lessons[0].href).toBe('/math/algebra/linear/');
+  });
+});
+
+describe('validateTranslations', () => {
+  const base = { subjects: [subject], chapters: [chapter('algebra', 1)], lessons: [lesson('algebra', 'linear', 1)] };
+  const empty = () => ({
+    subjects: new Map<string, Translation>(),
+    chapters: new Map<string, Translation>(),
+    lessons: new Map<string, LessonTranslation>(),
+  });
+  const quizzes = new Map([['math/algebra/linear', true]]);
+
+  it('accepts translations that match English files', () => {
+    const tr = empty();
+    tr.lessons.set('math/algebra/linear', { title: 'a', description: 'b', objectives: [], hasQuiz: true });
+    expect(() => validateTranslations(base, tr, quizzes)).not.toThrow();
+  });
+
+  it('names a translation that has no English original', () => {
+    const tr = empty();
+    tr.lessons.set('math/algebra/missing', { title: 'a', description: 'b', objectives: [], hasQuiz: false });
+    tr.chapters.set('math/geometry', { title: 'a', description: 'b' });
+    tr.subjects.set('chemistry', { title: 'a', description: 'b' });
+    expect(() => validateTranslations(base, tr, quizzes)).toThrow(/Indonesian file "math\/algebra\/missing" has no English original/);
+    expect(() => validateTranslations(base, tr, quizzes)).toThrow(/"math\/geometry"/);
+    expect(() => validateTranslations(base, tr, quizzes)).toThrow(/"chemistry"/);
+  });
+
+  it('requires a quiz in both languages or in neither', () => {
+    const tr = empty();
+    tr.lessons.set('math/algebra/linear', { title: 'a', description: 'b', objectives: [], hasQuiz: false });
+    expect(() => validateTranslations(base, tr, quizzes)).toThrow(
+      'Lesson "math/algebra/linear": the English and Indonesian versions must both have a quiz, or both have none.',
+    );
+    tr.lessons.set('math/algebra/linear', { title: 'a', description: 'b', objectives: [], hasQuiz: true });
+    expect(() => validateTranslations(base, tr, new Map([['math/algebra/linear', false]]))).toThrow(/both have a quiz/);
+  });
+});
+
+describe('lessonTranslationSchema', () => {
+  it('needs only text, not structure', () => {
+    const parsed = lessonTranslationSchema.parse({ title: 'Judul', description: 'Deskripsi' });
+    expect(parsed).toEqual({ title: 'Judul', description: 'Deskripsi', objectives: [] });
+  });
+
+  it('checks quiz answers like the English schema', () => {
+    const result = lessonTranslationSchema.safeParse({
+      title: 'Judul',
+      description: 'Deskripsi',
+      quiz: { questions: [{ question: 'Q?', options: ['a', 'b'], answer: 'c' }] },
+    });
+    expect(result.success).toBe(false);
   });
 });

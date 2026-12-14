@@ -5,6 +5,7 @@
  * Types: tip, note, warning. A misspelled type fails the build.
  */
 import { calloutConfig } from '../../lib/callout';
+import { langFromPath } from '../../i18n/paths';
 
 interface Props {
   type?: string;
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { type = 'note', title } = Astro.props;
-const { label, tone } = calloutConfig(type);
+const { label, tone } = calloutConfig(type, langFromPath(Astro.url.pathname));
 
 const tones = {
   tip: 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/40',

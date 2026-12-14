@@ -1,0 +1,204 @@
+---
+title: Gerak Lurus Beraturan
+description: Jelaskan gerak pada lintasan lurus dengan kecepatan tetap, lengkap dengan rumus dan grafiknya.
+objectives:
+  - Membedakan posisi, perpindahan, dan jarak
+  - Menghitung kecepatan dan mengubah satuan km/jam ke m/s dan sebaliknya
+  - Memperkirakan letak sebuah benda dengan rumus posisi
+  - Membaca grafik posisi–waktu dan kecepatan–waktu
+quiz:
+  questions:
+    - question: Sebuah mobil bergerak dengan kecepatan tetap 10 m/s. Berapa jarak yang ditempuhnya dalam 3 s?
+      options: [3 m, 10 m, 13 m, 30 m]
+      answer: 30 m
+      explanation: Jarak = kecepatan × waktu = 10 m/s × 3 s = 30 m.
+    - question: Berapakah 36 km/jam dalam m/s?
+      options: ['3,6 m/s', '10 m/s', '36 m/s', '129,6 m/s']
+      answer: '10 m/s'
+      explanation: Untuk mengubah km/jam menjadi m/s, bagi dengan 3,6. $36 \div 3{,}6 = 10$.
+    - question: Sebuah benda bergerak menurut $x(t) = 4 + 3t$ (dalam meter dan sekon). Di mana benda itu pada $t = 2$ s?
+      options: [6 m, 7 m, 10 m, 14 m]
+      answer: 10 m
+      explanation: $x(2) = 4 + 3 \cdot 2 = 10$ m.
+    - question: Pada gerak lurus beraturan, seperti apa bentuk grafik posisi–waktunya?
+      options: [Garis mendatar, Garis lurus miring, Kurva yang makin curam, Garis tegak]
+      answer: Garis lurus miring
+      explanation: Posisinya berubah sebesar nilai yang sama setiap sekon, sehingga grafiknya berupa garis lurus dengan kemiringan sama dengan kecepatannya.
+    - question: Apa arti kecepatan yang bernilai negatif?
+      options: [Benda melambat, Benda bergerak ke arah negatif, Benda diam, Benda makin cepat]
+      answer: Benda bergerak ke arah negatif
+      explanation: Tanda kecepatan menunjukkan arah. Kecepatan negatif berarti posisinya berkurang.
+---
+
+Kereta yang melaju di rel lurus dengan kelajuan tetap, pesepeda yang meluncur di jalan datar,
+lift yang bergerak antarlantai: semuanya contoh **gerak lurus beraturan** (GLB). *Lurus*
+berarti lintasannya berupa garis lurus, dan *beraturan* berarti kecepatannya tidak berubah.
+Inilah jenis gerak yang paling sederhana, sekaligus dasar bagi semua materi mekanika
+berikutnya.
+
+## Posisi dan perpindahan
+
+Untuk menyatakan letak sebuah benda, kita terlebih dahulu memilih **titik acuan** (titik nol)
+dan **arah positif**, sama seperti pada garis bilangan. **Posisi** $x$ sebuah benda adalah
+letaknya pada garis itu, diukur dalam **meter (m)**. Posisi di sebelah kiri titik acuan
+bernilai negatif.
+
+**Perpindahan** $\Delta x$ ("delta x") adalah *perubahan* posisi:
+
+$$
+\Delta x = x_{\text{akhir}} - x_{\text{awal}}
+$$
+
+Jika seorang pelari bergerak dari $x = 20$ m ke $x = 50$ m, perpindahannya $\Delta x = 30$ m.
+Jika ia kembali dari $50$ m ke $20$ m, perpindahannya $\Delta x = -30$ m: tanda minus
+menunjukkan arahnya.
+
+<Callout type="note" title="Jarak dan perpindahan">
+**Jarak** adalah panjang seluruh lintasan yang kamu tempuh, dan nilainya tidak pernah
+negatif. **Perpindahan** hanya membandingkan posisi awal dan posisi akhir. Berjalanlah 10 m
+ke depan lalu 10 m kembali: jaraknya 20 m, tetapi perpindahannya 0 m.
+</Callout>
+
+## Kecepatan
+
+**Kecepatan** menyatakan seberapa cepat posisi berubah, dan ke arah mana:
+
+$$
+v = \frac{\Delta x}{\Delta t}
+$$
+
+dengan $\Delta t$ adalah selang waktu dalam sekon. Kecepatan diukur dalam **meter per sekon
+(m/s)**. Kecepatan $5$ m/s berarti posisinya bertambah 5 m setiap sekon; $-5$ m/s berarti
+posisinya berkurang 5 m setiap sekon.
+
+**Kelajuan** adalah besar kecepatan tanpa tandanya. Mobil yang bergerak dengan kecepatan
+$-20$ m/s memiliki kelajuan $20$ m/s.
+
+Pada gerak **beraturan**, kecepatannya tetap: benda menempuh **jarak yang sama dalam selang
+waktu yang sama**, selang waktu mana pun yang kamu amati.
+
+### Mengubah km/jam dan m/s
+
+Kelajuan sehari-hari biasanya dinyatakan dalam kilometer per jam. Karena
+$1 \text{ km} = 1000 \text{ m}$ dan $1 \text{ jam} = 3600 \text{ s}$:
+
+$$
+1 \ \tfrac{\text{km}}{\text{jam}} = \frac{1000 \text{ m}}{3600 \text{ s}} = \frac{1}{3{,}6} \ \tfrac{\text{m}}{\text{s}}
+$$
+
+<Callout type="tip">
+**km/jam → m/s:** bagi dengan 3,6. **m/s → km/jam:** kalikan dengan 3,6. Contohnya, 72 km/jam
+sama dengan $72 \div 3{,}6 = 20$ m/s.
+</Callout>
+
+## Rumus posisi
+
+Jika kecepatannya tetap, posisi setelah waktu $t$ sama dengan posisi awal ditambah
+perpindahan $v \cdot t$:
+
+$$
+x(t) = x_0 + v \, t
+$$
+
+| Simbol | Arti | Satuan |
+|---|---|---|
+| $x(t)$ | posisi pada saat $t$ | m |
+| $x_0$ | posisi awal (pada $t = 0$) | m |
+| $v$ | kecepatan (tetap) | m/s |
+| $t$ | waktu sejak awal | s |
+
+Untuk benda yang mula-mula berada di $x_0 = 5$ m dan bergerak dengan $v = 2$ m/s, rumusnya
+menjadi $x(t) = 5 + 2t$:
+
+| $t$ (s) | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| $x$ (m) | 5 | 7 | 9 | 11 | 13 |
+
+Setiap sekon posisinya bertambah tepat 2 m. Pola yang teratur itulah arti "beraturan".
+
+Cobalah sendiri: ubah posisi awal dan kecepatannya, lalu tekan **Putar**. Perhatikan
+bagaimana rumus dan kedua grafiknya berubah. Apa yang terjadi pada grafik posisi–waktu jika
+kecepatannya negatif, atau nol?
+
+<Simulation name="uniform-motion" />
+
+## Membaca grafik gerak
+
+Grafik membantumu melihat keseluruhan gerak dalam sekali pandang.
+
+### Grafik posisi–waktu
+
+Gambarkan posisi $x$ pada sumbu tegak dan waktu $t$ pada sumbu mendatar. Untuk gerak lurus
+beraturan, hasilnya berupa **garis lurus**:
+
+- garis itu memotong sumbu tegak di posisi awal $x_0$;
+- **kemiringannya** (kecuramannya) sama dengan kecepatan $v$. Garis yang lebih curam berarti
+  benda yang lebih cepat;
+- garis yang **menurun** berarti kecepatannya negatif;
+- garis **mendatar** berarti benda diam ($v = 0$).
+
+### Grafik kecepatan–waktu
+
+Gambarkan kecepatan $v$ terhadap waktu $t$. Karena kecepatannya tidak pernah berubah,
+grafiknya berupa **garis mendatar** setinggi $v$. **Luas** persegi panjang di bawah garis itu,
+di antara dua waktu, sama dengan perpindahannya:
+
+$$
+\Delta x = v \cdot \Delta t
+$$
+
+## Contoh soal
+
+### Contoh 1: di mana pesepeda itu?
+
+Seorang pesepeda melewati papan penunjuk yang berjarak 100 m dari ujung awal sebuah jalan,
+dengan kecepatan tetap 5 m/s. Di mana ia 30 sekon kemudian?
+
+Ambil ujung awal jalan sebagai titik acuan, sehingga $x_0 = 100$ m dan $v = 5$ m/s:
+
+$$
+x(30) = 100 + 5 \cdot 30 = 250 \text{ m}
+$$
+
+### Contoh 2: berapa lama waktunya?
+
+Sebuah kereta melaju dengan kecepatan tetap 72 km/jam. Berapa lama waktu yang dibutuhkannya
+untuk menempuh 1,2 km?
+
+Pertama, ubah ke satuan SI: $v = 72 \div 3{,}6 = 20$ m/s dan $\Delta x = 1200$ m. Lalu susun
+ulang $\Delta x = v \cdot \Delta t$:
+
+$$
+\Delta t = \frac{\Delta x}{v} = \frac{1200 \text{ m}}{20 \text{ m/s}} = 60 \text{ s}
+$$
+
+### Contoh 3: bergerak mundur
+
+Sebuah bola menggelinding menuju titik acuan dari $x_0 = 8$ m dengan $v = -2$ m/s. Kapan bola
+itu sampai di titik acuan? Tetapkan $x(t) = 0$ lalu selesaikan persamaan linearnya:
+
+$$
+0 = 8 - 2t \quad\Longrightarrow\quad 2t = 8 \quad\Longrightarrow\quad t = 4 \text{ s}
+$$
+
+## Kesalahan yang sering terjadi
+
+- **Mencampur satuan.** Jangan mengalikan km/jam dengan sekon. Ubah semuanya ke m dan s
+  terlebih dahulu.
+- **Melupakan posisi awal.** $v \cdot t$ adalah seberapa jauh benda *berpindah*; tambahkan
+  $x_0$ untuk mengetahui di mana benda itu *berada*.
+- **Tertukar antara jarak dan perpindahan.** Perpindahan bisa negatif atau nol walaupun
+  bendanya sudah menempuh lintasan yang panjang.
+- **Mengira kecepatan negatif berarti melambat.** Kecepatan negatif hanya berarti bergerak ke
+  arah negatif. Kelajuannya tetap bisa besar.
+
+## Ringkasan
+
+- **Posisi** $x$ menyatakan letak benda; **perpindahan** $\Delta x$ menyatakan perubahan
+  posisinya.
+- **Kecepatan** $v = \frac{\Delta x}{\Delta t}$ memuat arah; pada gerak lurus beraturan
+  nilainya tetap.
+- Rumus posisinya adalah $x(t) = x_0 + v \, t$.
+- Grafik posisi–waktu: garis lurus dengan kemiringan $v$. Grafik kecepatan–waktu: garis
+  mendatar, dan luas di bawahnya sama dengan perpindahan.
+- Ubah km/jam menjadi m/s dengan membagi 3,6.

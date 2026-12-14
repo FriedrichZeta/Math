@@ -3,6 +3,8 @@ import { createScale } from '../../lib/chart/scale';
 import { TRACK, T_MAX, endTime, formatQuantity, positionAt } from '../../lib/physics/uniform-motion';
 import LineChart from './LineChart';
 import SimSlider from './SimSlider';
+import { t as dictionary } from '../../i18n';
+import type { Lang } from '../../i18n/locales';
 
 const DEFAULTS = { x0: 0, v: 2 };
 const TRACK_W = 400;
@@ -15,7 +17,8 @@ const pct = (svgX: number) => `${(svgX / TRACK_W) * 100}%`;
  * filled in live and position–time / velocity–time graphs. Nothing moves until the
  * student presses Play; the time slider scrubs through the motion.
  */
-export default function UniformMotionSim() {
+export default function UniformMotionSim({ lang }: { lang: Lang }) {
+  const text = dictionary(lang).sim;
   const [mounted, setMounted] = useState(false);
   const [x0, setX0] = useState(DEFAULTS.x0);
   const [v, setV] = useState(DEFAULTS.v);
@@ -70,7 +73,7 @@ export default function UniformMotionSim() {
     setT(Math.min(time, endTime(x0, value)));
   };
 
-  const q = formatQuantity;
+  const q = (value: number, decimals = 1) => formatQuantity(value, decimals, lang);
   const vText = v < 0 ? `(${q(v)})` : q(v);
   const track = createScale([TRACK.min, TRACK.max], [TRACK_PAD, TRACK_W - TRACK_PAD]);
   const carX = track.map(x);
@@ -78,43 +81,43 @@ export default function UniformMotionSim() {
   return (
     <div data-simulation="uniform-motion" className="not-prose my-8 rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-800">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-semibold text-slate-900 dark:text-white">Simulation: uniform motion</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Change the values, then press Play.</p>
+        <p className="font-semibold text-slate-900 dark:text-white">{text.title}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{text.instructions}</p>
       </div>
 
       {/* Controls */}
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         <SimSlider
           id="um-x0"
-          label="Starting position x₀"
+          label={text.startPosition}
           min={-20}
           max={20}
           step={1}
           value={x0}
           display={`${q(x0, 0)} m`}
-          valueText={`${q(x0, 0)} metres`}
+          valueText={text.metres(q(x0, 0))}
           onChange={changeX0}
         />
         <SimSlider
           id="um-v"
-          label="Velocity v"
+          label={text.velocity}
           min={-10}
           max={10}
           step={0.5}
           value={v}
           display={`${q(v)} m/s`}
-          valueText={`${q(v)} metres per second`}
+          valueText={text.metresPerSecond(q(v))}
           onChange={changeV}
         />
         <SimSlider
           id="um-t"
-          label="Time t"
+          label={text.time}
           min={0}
           max={Math.max(tEnd, 0.1)}
           step={0.1}
           value={time}
           display={`${q(time)} s`}
-          valueText={`${q(time)} seconds`}
+          valueText={text.seconds(q(time))}
           onChange={(value) => {
             setPlaying(false);
             setT(Math.min(value, tEnd));
@@ -129,7 +132,7 @@ export default function UniformMotionSim() {
           onClick={() => (playing ? setPlaying(false) : play())}
           className="inline-flex min-w-24 items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-400"
         >
-          {playing ? 'Pause' : 'Play'}
+          {playing ? text.pause : text.play}
         </button>
         <button
           type="button"
@@ -137,7 +140,7 @@ export default function UniformMotionSim() {
           onClick={reset}
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          Reset
+          {text.reset}
         </button>
       </div>
 
@@ -148,9 +151,9 @@ export default function UniformMotionSim() {
           style={{ left: pct(track.map(x0)) }}
           aria-hidden="true"
         >
-          start
+          {text.start}
         </span>
-        <svg viewBox={`0 0 ${TRACK_W} 70`} className="h-auto w-full" role="img" aria-label={`Track from −50 m to 50 m. The car starts at ${q(x0, 0)} m and is now at ${q(x)} m.`}>
+        <svg viewBox={`0 0 ${TRACK_W} 70`} className="h-auto w-full" role="img" aria-label={text.track(q(x0, 0), q(x))}>
           <line x1={TRACK_PAD} x2={TRACK_W - TRACK_PAD} y1={56} y2={56} className="stroke-slate-400 dark:stroke-slate-600" strokeWidth={2} />
           {Array.from({ length: 11 }, (_, i) => TRACK.min + i * 10).map((m) => (
             <line key={m} x1={track.map(m)} x2={track.map(m)} y1={52} y2={m === 0 ? 64 : 60} className="stroke-slate-400 dark:stroke-slate-600" />
@@ -187,17 +190,17 @@ export default function UniformMotionSim() {
         <p className="mt-1 font-mono text-sm text-slate-600 tabular-nums dark:text-slate-300">
           Δx = v·t = {vText} · {q(time)} = {q(v * time)} m
         </p>
-        {reachedEdge && <p className="mt-2 text-sm text-amber-800 dark:text-amber-300">The car reached the end of the track.</p>}
+        {reachedEdge && <p className="mt-2 text-sm text-amber-800 dark:text-amber-300">{text.reachedEnd}</p>}
       </div>
 
       {/* Graphs */}
       <div className="mt-5 grid gap-6 sm:grid-cols-2">
         <figure>
           <figcaption className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-200">
-            Position–time graph <span className="font-normal text-slate-500 dark:text-slate-400">· slope = velocity</span>
+            {text.positionGraph} <span className="font-normal text-slate-500 dark:text-slate-400">· {text.positionGraphHint}</span>
           </figcaption>
           <LineChart
-            description={`Position–time graph: a straight line starting at ${q(x0, 0)} m with slope ${q(v)} m/s, until t = ${q(tEnd)} s.`}
+            description={text.positionGraphDescription(q(x0, 0), q(v), q(tEnd))}
             xLabel="t (s)"
             yLabel="x (m)"
             xDomain={[0, T_MAX]}
@@ -215,10 +218,10 @@ export default function UniformMotionSim() {
         </figure>
         <figure>
           <figcaption className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-200">
-            Velocity–time graph <span className="font-normal text-slate-500 dark:text-slate-400">· shaded area = Δx</span>
+            {text.velocityGraph} <span className="font-normal text-slate-500 dark:text-slate-400">· {text.velocityGraphHint}</span>
           </figcaption>
           <LineChart
-            description={`Velocity–time graph: a horizontal line at ${q(v)} m/s until t = ${q(tEnd)} s. The shaded area up to t = ${q(time)} s is the displacement, ${q(v * time)} m.`}
+            description={text.velocityGraphDescription(q(v), q(tEnd), q(time), q(v * time))}
             xLabel="t (s)"
             yLabel="v (m/s)"
             xDomain={[0, T_MAX]}

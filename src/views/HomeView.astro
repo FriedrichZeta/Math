@@ -1,0 +1,64 @@
+---
+/** Home page: hero and one card per subject. Rendered at `/` and `/id/`. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubjectIcon from '../components/SubjectIcon.astro';
+import SubjectProgress from '../components/progress/SubjectProgress';
+import { getSubjects, getSubjectTree } from '../lib/content';
+import { orderedLessons } from '../lib/content-model';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/locales';
+import { href } from '../i18n/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = t(lang);
+const subjects = await getSubjects(lang);
+const cards = await Promise.all(
+  subjects.map(async (subject) => {
+    const lessons = orderedLessons(await getSubjectTree(subject.id, lang));
+    return { subject, lessonIds: lessons.map((l) => l.id) };
+  }),
+);
+---
+
+<BaseLayout title={text.nav.home} lang={lang} path="/" isHome>
+  <section class="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-20">
+    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+      {text.home.heading}
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+      {text.home.intro}
+    </p>
+  </section>
+
+  <section aria-label={text.nav.subjects} class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        cards.map(({ subject, lessonIds }) => (
+          <li>
+            <a
+              href={href(`/${subject.id}/`, lang)}
+              data-subject-card
+              class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-600"
+            >
+              <span class="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                <SubjectIcon icon={subject.icon} />
+              </span>
+              <h2 class="mt-4 text-xl font-semibold text-slate-900 dark:text-white">{subject.title}</h2>
+              <p class="mt-2 flex-1 text-slate-600 dark:text-slate-400">{subject.description}</p>
+              <div class="mt-6">
+                <SubjectProgress lessonIds={lessonIds} lang={lang} client:idle />
+              </div>
+              <span class="mt-4 text-sm font-medium text-brand-700 group-hover:underline dark:text-brand-300">
+                {text.home.start}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -4,7 +4,10 @@
  */
 import '../styles/global.css';
 import { url } from '../lib/url';
-import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import { SITE_NAME } from '../lib/site';
+import { t } from '../i18n';
+import { LANGS, type Lang } from '../i18n/locales';
+import { href } from '../i18n/paths';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 
@@ -13,20 +16,30 @@ interface Props {
   description?: string;
   /** Subject being viewed, highlighted in the header. */
   currentSubject?: string;
+  lang: Lang;
+  /** The page's English path (e.g. `/physics/`), used to link its other-language versions. */
+  path?: string;
+  /** The home page shows just the site name as its title. */
+  isHome?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, currentSubject } = Astro.props;
-const fullTitle = title === 'Home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
+const { title, currentSubject, lang, path, isHome = false } = Astro.props;
+const description = Astro.props.description ?? t(lang).siteDescription;
+const fullTitle = isHome ? SITE_NAME : `${title} · ${SITE_NAME}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{fullTitle}</title>
+    {
+      path &&
+        LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(path, l), Astro.url).href} />)
+    }
     <!--
       Applies the saved theme before the first paint so the page never flashes
       the wrong colours. Keep in sync with src/lib/theme.ts.
@@ -46,10 +59,10 @@ const fullTitle = title === 'Home' ? SITE_NAME : `${title} · ${SITE_NAME}`;
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <Header currentSubject={currentSubject} />
+    <Header currentSubject={currentSubject} lang={lang} path={path ?? '/'} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

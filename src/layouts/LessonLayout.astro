@@ -13,7 +13,9 @@ import MarkCompleteButton from '../components/quiz/MarkCompleteButton';
 import type { LessonInfo, SubjectTree } from '../lib/content-model';
 import type { RenderedQuiz } from '../lib/inline-markdown';
 import { findNeighbors } from '../lib/content-model';
-import { url } from '../lib/url';
+import { t } from '../i18n';
+import type { Lang } from '../i18n/locales';
+import { href } from '../i18n/paths';
 
 interface Props {
   tree: SubjectTree;
@@ -21,41 +23,59 @@ interface Props {
   objectives: string[];
   /** The lesson's quiz, with text already rendered to HTML. */
   quiz?: RenderedQuiz;
+  lang: Lang;
+  /** False when the lesson has no translation and its English text is shown. */
+  translated: boolean;
 }
 
-const { tree, lesson, objectives, quiz } = Astro.props;
+const { tree, lesson, objectives, quiz, lang, translated } = Astro.props;
+const text = t(lang).lesson;
+const path = `/${lesson.subject}/${lesson.chapter}/${lesson.slug}/`;
+/** Language of the lesson's own text (English when there is no translation). */
+const contentLang = translated ? lang : 'en';
 const chapterGroup = tree.chapters.find((c) => c.chapter.slug === lesson.chapter)!;
 const { prev, next } = findNeighbors(tree, lesson.id);
-const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
+const levelLabel = lesson.level === 'basic' ? text.basic : text.intermediate;
 ---
 
-<BaseLayout title={lesson.title} description={lesson.description} currentSubject={tree.subject.id}>
+<BaseLayout title={lesson.title} description={lesson.description} currentSubject={tree.subject.id} lang={lang} path={path}>
   <div data-lesson-id={lesson.id} class="mx-auto grid max-w-6xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-10">
     <aside class="lg:sticky lg:top-20 lg:self-start">
-      <LessonSidebar chapter={chapterGroup.chapter} lessons={chapterGroup.lessons} currentId={lesson.id} />
+      <LessonSidebar chapter={chapterGroup.chapter} lessons={chapterGroup.lessons} currentId={lesson.id} lang={lang} />
     </aside>
 
     <article class="min-w-0">
       <div class="mx-auto max-w-[70ch]">
         <Breadcrumbs
+          label={text.breadcrumb}
           items={[
-            { label: tree.subject.title, href: url(`/${tree.subject.id}/`) },
-            { label: chapterGroup.chapter.title, href: url(`/${tree.subject.id}/#${lesson.chapter}`) },
+            { label: tree.subject.title, href: href(`/${tree.subject.id}/`, lang) },
+            { label: chapterGroup.chapter.title, href: href(`/${tree.subject.id}/#${lesson.chapter}`, lang) },
             { label: lesson.title },
           ]}
         />
-        <header class="mt-4 border-b border-slate-200 pb-6 dark:border-slate-800">
+        {
+          !translated && (
+            <p
+              data-translation-notice
+              class="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+            >
+              {text.notTranslated}
+            </p>
+          )
+        }
+        <header lang={contentLang} class="mt-4 border-b border-slate-200 pb-6 dark:border-slate-800">
           <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             {lesson.title}
           </h1>
           <p class="mt-2 text-lg text-slate-600 dark:text-slate-400">{lesson.description}</p>
           <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
-            {lesson.duration} min · {levelLabel}
+            <span lang={lang}>{t(lang).subject.minutes(lesson.duration)} · {levelLabel}</span>
           </p>
           {
             objectives.length > 0 && (
               <div class="mt-5 rounded-xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-900 dark:bg-brand-950/40">
-                <h2 class="text-sm font-semibold text-brand-800 dark:text-brand-200">What you’ll learn</h2>
+                <h2 lang={lang} class="text-sm font-semibold text-brand-800 dark:text-brand-200">{text.objectives}</h2>
                 <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
                   {objectives.map((o) => <li>{o}</li>)}
                 </ul>
@@ -64,7 +84,7 @@ const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
           }
         </header>
 
-        <div class="lesson-body prose prose-slate mt-8 max-w-none dark:prose-invert">
+        <div lang={contentLang} class="lesson-body prose prose-slate mt-8 max-w-none dark:prose-invert">
           <slot />
         </div>
 
@@ -72,29 +92,30 @@ const levelLabel = lesson.level === 'basic' ? 'Basic' : 'Intermediate';
           quiz ? (
             <section aria-labelledby="quiz-title" class="mt-12">
               <h2 id="quiz-title" class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                Check your understanding
+                {text.quizTitle}
               </h2>
               <p class="mt-1 mb-5 text-slate-600 dark:text-slate-400">
-                Answer the questions to complete this lesson. You need {Math.round(quiz.passScore * 100)}% to pass.
+                {text.quizIntro(Math.round(quiz.passScore * 100))}
               </p>
               <Quiz
                 client:load
                 lessonId={lesson.id}
                 passScore={quiz.passScore}
                 questions={quiz.questions}
+                lang={lang}
                 nextLesson={next ? { href: next.href, title: next.title } : undefined}
               />
             </section>
           ) : (
             <section aria-labelledby="complete-title" class="mt-12 rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
-              <h2 id="complete-title" class="text-lg font-semibold text-slate-900 dark:text-white">Finished this lesson?</h2>
-              <p class="mt-1 mb-4 text-slate-600 dark:text-slate-400">Mark it as complete to track your progress.</p>
-              <MarkCompleteButton client:idle lessonId={lesson.id} />
+              <h2 id="complete-title" class="text-lg font-semibold text-slate-900 dark:text-white">{text.finishedTitle}</h2>
+              <p class="mt-1 mb-4 text-slate-600 dark:text-slate-400">{text.finishedText}</p>
+              <MarkCompleteButton client:idle lessonId={lesson.id} lang={lang} />
             </section>
           )
         }
 
-        <PrevNext prev={prev} next={next} />
+        <PrevNext prev={prev} next={next} lang={lang} />
       </div>
     </article>
   </div>

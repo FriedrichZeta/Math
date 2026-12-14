@@ -46,15 +46,13 @@ test('lesson page has no previous/next when it is the only lesson in its subject
   await expect(page.getByRole('link', { name: /Next lesson/ })).toHaveCount(0);
 });
 
-test('theme toggle switches to dark mode and remembers it after reload', async ({ page }) => {
+test('choosing Dark in Settings switches to dark mode and remembers it after reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const html = page.locator('html');
   await expect(html).not.toHaveClass(/dark/);
-  const toggle = page.getByRole('button', { name: /^Theme:/ });
-  // System → Light → Dark
-  await toggle.click();
-  await toggle.click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('radio', { name: 'Dark' }).check();
   await expect(html).toHaveClass(/dark/);
   await page.reload();
   await expect(html).toHaveClass(/dark/);
