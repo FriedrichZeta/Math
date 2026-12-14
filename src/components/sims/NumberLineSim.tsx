@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Fragment, useId, useState, type ReactNode } from 'react';
 import { createScale } from '../../lib/chart/scale';
 import {
   applyMove,
@@ -15,6 +15,18 @@ import {
   type Operation,
 } from '../../lib/math/number-line';
 import SimSlider from './SimSlider';
+import {
+  AXIS,
+  BRAND_STROKE,
+  CAPTION,
+  POINT,
+  READOUT,
+  ResetButton,
+  SegmentedControl,
+  SimCard,
+  useFigureSize,
+  useMounted,
+} from './shared';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/locales';
 
@@ -32,43 +44,7 @@ const INTEGER_DEFAULTS = { a: -3, op: '+' as Operation, b: 5 };
 const FRACTION_DEFAULTS = { d: 4, n: 3 };
 /** Space between the axis ends and the SVG edges, in pixels. */
 const PAD = 16;
-/** Drawing width before the figure has been measured (server render, first client render). */
-const DEFAULT_WIDTH = 640;
-const MIN_WIDTH = 280;
-
-const AXIS = 'stroke-slate-500 dark:stroke-slate-400';
-const BRAND_STROKE = 'stroke-brand-600 dark:stroke-brand-500';
-const POINT = 'fill-brand-600 stroke-white dark:fill-brand-500 dark:stroke-slate-950';
 const TICK_LABEL = 'absolute top-0 -translate-x-1/2 whitespace-nowrap text-xs leading-5 text-slate-500 dark:text-slate-400';
-const SECONDARY_BUTTON =
-  'rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800';
-const READOUT = 'font-mono text-sm text-slate-800 tabular-nums sm:text-base dark:text-slate-100';
-const CAPTION = 'mt-1 text-sm text-slate-600 dark:text-slate-300';
-
-/**
- * Width of the figure in CSS pixels, so the SVG is drawn 1:1 and ticks stay crisp at
- * any width. The SVG height is fixed, so measuring causes no layout shift.
- */
-function useFigureWidth(): [RefObject<HTMLDivElement | null>, number] {
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(DEFAULT_WIDTH);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => {
-      setWidth(Math.max(MIN_WIDTH, Math.round(entry.contentRect.width)));
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, width];
-}
-
-function useMounted(): boolean {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
-}
 
 /** Card, header, controls, Reset, figure and readout: the layout both modes share. */
 function Card(props: {
@@ -85,26 +61,20 @@ function Card(props: {
   readout: ReactNode;
 }) {
   return (
-    <div
-      data-simulation={props.name}
+    <SimCard
+      name={props.name}
       lang={props.lang}
-      className="not-prose my-8 rounded-2xl border border-slate-200 p-4 sm:p-5 dark:border-slate-800"
+      title={props.title}
+      instructions={props.instructions}
+      gridClass={props.gridClass}
+      controls={props.controls}
+      actions={<ResetButton label={props.resetLabel} mounted={props.mounted} onReset={props.onReset} />}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-semibold text-slate-900 dark:text-white">{props.title}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{props.instructions}</p>
-      </div>
-      <div className={`mt-4 grid gap-4 ${props.gridClass}`}>{props.controls}</div>
-      <div className="mt-4 flex gap-2">
-        <button type="button" disabled={!props.mounted} onClick={props.onReset} className={SECONDARY_BUTTON}>
-          {props.resetLabel}
-        </button>
-      </div>
       {props.figure}
       <div aria-live="polite" className="mt-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-900">
         {props.readout}
       </div>
-    </div>
+    </SimCard>
   );
 }
 
@@ -118,7 +88,7 @@ function IntegerLine({ lang }: { lang: Lang }) {
   const [a, setA] = useState(INTEGER_DEFAULTS.a);
   const [op, setOp] = useState<Operation>(INTEGER_DEFAULTS.op);
   const [b, setB] = useState(INTEGER_DEFAULTS.b);
-  const [figureRef, width] = useFigureWidth();
+  const [figureRef, { width }] = useFigureSize();
 
   const reset = () => {
     setA(INTEGER_DEFAULTS.a);
@@ -163,27 +133,7 @@ function IntegerLine({ lang }: { lang: Lang }) {
             valueText={formatInteger(a)}
             onChange={setA}
           />
-          <fieldset className="m-0 min-w-0 border-0 p-0">
-            <legend className="p-0 text-sm font-medium text-slate-700 dark:text-slate-200">{text.operation}</legend>
-            <div className="mt-2 inline-flex rounded-lg border border-slate-300 p-0.5 dark:border-slate-700">
-              {options.map((option) => (
-                <label key={option.value} className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name={ids.group}
-                    value={option.value}
-                    checked={op === option.value}
-                    onChange={() => setOp(option.value)}
-                    className="peer sr-only"
-                  />
-                  {/* The visible text is the accessible name, so speech input can say what it sees. */}
-                  <span className="flex h-11 items-center justify-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-slate-700 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 hover:bg-slate-50 dark:text-slate-200 dark:peer-checked:bg-brand-500 dark:peer-checked:text-slate-950 dark:peer-focus-visible:outline-brand-400 dark:hover:bg-slate-800">
-                    {option.label}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <SegmentedControl legend={text.operation} name={ids.group} options={options} value={op} onChange={setOp} />
           <SimSlider
             id={ids.b}
             label={text.secondNumber}
@@ -273,7 +223,7 @@ function FractionLine({ lang }: { lang: Lang }) {
   const ids = { d: useId(), n: useId() };
   const [d, setD] = useState(FRACTION_DEFAULTS.d);
   const [n, setN] = useState(FRACTION_DEFAULTS.n);
-  const [figureRef, width] = useFigureWidth();
+  const [figureRef, { width }] = useFigureSize();
 
   // Keep n, clamped to the new maximum: simple to predict.
   const changeD = (value: number) => {

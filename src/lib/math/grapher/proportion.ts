@@ -2,46 +2,13 @@
  * The `proportion-grapher` preset: direct proportion y = kx and inverse proportion y = k/x,
  * with a trace point whose readout shows that y ÷ x (direct) or x × y (inverse) equals k.
  */
+import { t } from '../../../i18n';
 import type { Lang } from '../../../i18n/locales';
 import { simplify } from '../number-line';
 import { formatNumber } from './format';
 import type { GrapherPreset, Param, Values } from './types';
 
 type Relationship = 'direct' | 'inverse';
-
-/**
- * Sentences of this preset. TEMPORARY: phase 2 moves them to the i18n
- * `grapher.proportion` section with the Designer's final wording.
- */
-const WORDS: Record<
-  Lang,
-  { caption: Record<Relationship, string>; description: Record<Relationship, (formula: string, point: string) => string> }
-> = {
-  en: {
-    caption: {
-      direct: 'Direct proportion: y ÷ x is the same at every point.',
-      inverse: 'Inverse proportion: x × y is the same at every point.',
-    },
-    description: {
-      direct: (formula, point) =>
-        `Graph of ${formula} for x from 0 to 10: a straight line through the origin. The point is at ${point}.`,
-      inverse: (formula, point) =>
-        `Graph of ${formula} for x from 0 to 10: a curve that falls steeply and then levels off, never touching the axes. The point is at ${point}.`,
-    },
-  },
-  id: {
-    caption: {
-      direct: 'Perbandingan senilai: y ÷ x sama di setiap titik.',
-      inverse: 'Perbandingan berbalik nilai: x × y sama di setiap titik.',
-    },
-    description: {
-      direct: (formula, point) =>
-        `Grafik ${formula} untuk x dari 0 sampai 10: garis lurus melalui titik asal. Titiknya di ${point}.`,
-      inverse: (formula, point) =>
-        `Grafik ${formula} untuk x dari 0 sampai 10: kurva yang turun tajam lalu melandai, tanpa pernah menyentuh sumbu. Titiknya di ${point}.`,
-    },
-  },
-};
 
 const K_DIRECT = { kind: 'slider', id: 'kDirect', min: 0.5, max: 2.5, step: 0.5, default: 2 } as const;
 const K_INVERSE = { kind: 'slider', id: 'kInverse', min: 1, max: 25, step: 1, default: 12 } as const;
@@ -106,7 +73,8 @@ export const proportion: GrapherPreset = {
       trace: point(xText, y.long, lang),
       invariant:
         relationship === 'direct' ? `y ÷ x = ${y.short} ÷ ${xText} = ${kText}` : `x × y = ${xText} × ${y.short} = ${kText}`,
-      caption: WORDS[lang].caption[relationship],
+      caption:
+        relationship === 'direct' ? t(lang).grapher.proportion.captionDirect : t(lang).grapher.proportion.captionInverse,
     };
   },
 
@@ -124,6 +92,23 @@ export const proportion: GrapherPreset = {
   description(values, lang) {
     const { relationship } = state(values);
     const readout = proportion.readout(values, lang);
-    return WORDS[lang].description[relationship](readout.formula, readout.trace);
+    const words = t(lang).grapher.proportion;
+    const describe = relationship === 'direct' ? words.descriptionDirect : words.descriptionInverse;
+    return describe(readout.formula, readout.trace);
+  },
+
+  text(lang) {
+    const words = t(lang).grapher.proportion;
+    return {
+      title: words.title,
+      instructions: words.instructions,
+      labels: {
+        relationship: words.relationship,
+        'relationship.direct': words.direct,
+        'relationship.inverse': words.inverse,
+        kDirect: words.constant,
+        kInverse: words.constant,
+      },
+    };
   },
 };

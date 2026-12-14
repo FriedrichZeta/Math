@@ -174,6 +174,28 @@ export const en = {
     fractionDescriptionWholes: (n: string, value: string) =>
       `Number line from 0 to 3, marked at every whole number. The point is at ${n}/1, which is ${value}.`,
   },
+  grapher: {
+    reset: 'Reset',
+    traceLabel: 'Point x',
+    tracePrefix: 'Point:',
+    tableCaption: (formula: string) => `Table of values for ${formula}`,
+    axisX: 'x',
+    axisY: 'y',
+    proportion: {
+      title: 'Simulation: direct and inverse proportion',
+      instructions: 'Choose a relationship and a constant, then move the point.',
+      relationship: 'Relationship',
+      direct: 'Direct: y = kx',
+      inverse: 'Inverse: y = k/x',
+      constant: 'Constant k',
+      captionDirect: 'Direct proportion: y ÷ x is the same at every point.',
+      captionInverse: 'Inverse proportion: x × y is the same at every point.',
+      descriptionDirect: (formula: string, point: string) =>
+        `Graph of ${formula} for x from 0 to 10: a straight line through the origin. The point is at ${point}.`,
+      descriptionInverse: (formula: string, point: string) =>
+        `Graph of ${formula} for x from 0 to 10: a curve that falls steeply and then levels off, never touching the axes. The point is at ${point}.`,
+    },
+  },
   callout: {
     tip: 'Tip',
     note: 'Note',

@@ -39,6 +39,37 @@ describe('sampleSegments', () => {
     expectPoint(segments[1].at(-1)!, 10, 0.2);
   });
 
+  it('extends a segment that ends inside the plot next to a dropped sample to the edge', () => {
+    // y = 1/x at 375 px: 127 samples, the first kept one is (0.079, 12.6), mid-plot.
+    const [segment] = sampleSegments((x) => 1 / x, [0, 10], [0, 25], 127);
+    const [x0, y0] = segment[0];
+    expect(Number.isFinite(y0)).toBe(true);
+    expect(y0).toBeGreaterThan(25); // it leaves through the top edge
+    expect(y0).toBeLessThan(26);
+    expect(x0).toBeGreaterThan(0.038);
+    expect(x0).toBeLessThan(0.0401);
+    expect(segment[1][0]).toBeCloseTo(10 / 126, 6); // then the first regular sample
+  });
+
+  it('extends both ends of a segment that is cut off on both sides', () => {
+    // Undefined outside 2…8, and the values there are inside the plot.
+    const f = (x: number) => (x > 2 && x < 8 ? 1 / ((x - 2) * (8 - x)) : NaN);
+    const segments = sampleSegments(f, [0, 10], [0, 1], 11);
+    expect(segments).toHaveLength(1);
+    const segment = segments[0];
+    // Samples 3…7 are kept; 3 and 7 give 0.2, inside the plot, next to dropped samples.
+    expect(segment[0][1]).toBeGreaterThan(1);
+    expect(segment.at(-1)![1]).toBeGreaterThan(1);
+    expect(segment[0][0]).toBeGreaterThan(2);
+    expect(segment.at(-1)![0]).toBeLessThan(8);
+    expect(segment).toHaveLength(7);
+  });
+
+  it('does not extend a segment whose end is at the edge of the array', () => {
+    const [segment] = sampleSegments((x) => x, [0, 10], [-5, 15], 11);
+    expect(segment).toHaveLength(11);
+  });
+
   it('never returns empty segments', () => {
     expect(sampleSegments(() => NaN, [0, 10], [0, 10], 50)).toEqual([]);
     const segments = sampleSegments((x) => (x === 5 ? NaN : 1), [0, 10], [0, 10], 11);

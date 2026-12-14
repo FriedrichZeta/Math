@@ -196,10 +196,19 @@ Available simulations:
 | `uniform-motion` | A car at constant velocity, with sliders, the position formula and x–t / v–t graphs |
 | `number-line`    | A jump on the number line from −20 to 20: a start number plus or minus a second number, with the equation |
 | `fraction-line`  | A fraction n/d as n steps of 1/d on a number line from 0 to 3, with its simplest form, mixed number and decimal |
+| `proportion-grapher` | The function grapher: direct (y = kx) or inverse (y = k/x) proportion with a k slider, a point to move along the graph, the readout y ÷ x or x × y, and a table of values |
 
 A misspelled name stops the build with a message listing the available names. Adding a
 new simulation needs code: build it in `src/components/sims/`, add its name to
 `src/components/sims/registry.ts` and render it in `src/components/content/Simulation.astro`.
+
+A new graph of functions (a *grapher preset*) needs no new component: the function grapher
+draws any preset from its description. Write the preset in its own file in
+`src/lib/math/grapher/` (its axes, controls, curves, readout, optional table, description
+and `text(lang)` labels, following `proportion.ts` and the contract in `types.ts`), put its
+words in the `grapher` section of `src/i18n/en.ts` and `id.ts`, add its name to
+`GRAPHER_PRESETS` in `src/lib/math/grapher/names.ts` and map the name to the preset in
+`presets.ts`. The name is then valid in `<Simulation name="…" />`.
 
 ### Links to other lessons
 

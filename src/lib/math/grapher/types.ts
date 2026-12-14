@@ -36,6 +36,12 @@ export interface Readout {
   caption?: string;
 }
 
+export interface GrapherText {
+  title: string;
+  instructions: string;
+  labels: Record<string, string>;
+}
+
 export interface GrapherPreset {
   x: Axis;
   y: Axis;
@@ -50,6 +56,12 @@ export interface GrapherPreset {
   table?(values: Values, lang: Lang): { xs: number[]; ys: string[] };
   /** The plot's accessible description. */
   description(values: Values, lang: Lang): string;
+  /**
+   * The preset's own words: card title, instructions, and a label for every control,
+   * keyed by parameter id and, for a choice's options, by `${id}.${option}`.
+   * Shared words (Reset, Point x, axis names) come from the i18n `grapher` section.
+   */
+  text(lang: Lang): GrapherText;
   // Later presets add optional fields, drawn when present:
   // references?(values): …; points?(values): …; region?(values): …; equalScale?: boolean
 }

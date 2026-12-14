@@ -61,6 +61,14 @@ test.describe('Language marking', () => {
     expect(await langOf(sim.locator('xpath=..'))).toBe('en');
   });
 
+  test('the function grapher on /id/ is marked Indonesian inside English text', async ({ page }) => {
+    await page.goto('/id/mathematics/ratio-and-proportion/direct-and-inverse-proportion/');
+    const sim = page.locator('[data-simulation="proportion-grapher"]');
+    await sim.scrollIntoViewIfNeeded();
+    await expect(sim).toHaveAttribute('lang', 'id');
+    expect(await langOf(sim.locator('xpath=..'))).toBe('en');
+  });
+
   test('a ratio-and-proportion lesson on /id/ marks its quiz as English', async ({ page }) => {
     await page.goto('/id/mathematics/ratio-and-proportion/direct-and-inverse-proportion/');
     await expect(page.locator('[data-translation-notice]')).toBeVisible();

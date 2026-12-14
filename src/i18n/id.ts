@@ -166,6 +166,28 @@ export const id: Dictionary = {
     fractionDescriptionWholes: (n, value) =>
       `Garis bilangan dari 0 sampai 3, ditandai di setiap bilangan bulat. Titiknya di ${n}/1, yaitu ${value}.`,
   },
+  grapher: {
+    reset: 'Atur ulang',
+    traceLabel: 'Titik x',
+    tracePrefix: 'Titik:',
+    tableCaption: (formula) => `Tabel nilai untuk ${formula}`,
+    axisX: 'x',
+    axisY: 'y',
+    proportion: {
+      title: 'Simulasi: perbandingan senilai dan berbalik nilai',
+      instructions: 'Pilih jenis perbandingan dan konstantanya, lalu geser titiknya.',
+      relationship: 'Jenis perbandingan',
+      direct: 'Senilai: y = kx',
+      inverse: 'Berbalik: y = k/x',
+      constant: 'Konstanta k',
+      captionDirect: 'Perbandingan senilai: y ÷ x sama di setiap titik.',
+      captionInverse: 'Perbandingan berbalik nilai: x × y sama di setiap titik.',
+      descriptionDirect: (formula, point) =>
+        `Grafik ${formula} untuk x dari 0 sampai 10: garis lurus yang melalui titik asal. Titiknya di ${point}.`,
+      descriptionInverse: (formula, point) =>
+        `Grafik ${formula} untuk x dari 0 sampai 10: kurva yang turun tajam lalu melandai, tanpa pernah menyentuh sumbu. Titiknya di ${point}.`,
+    },
+  },
   callout: {
     tip: 'Tips',
     note: 'Catatan',

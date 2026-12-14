@@ -94,9 +94,61 @@ describe('proportion preset', () => {
     expect(proportion.curves(direct(2))[0].f(4)).toBe(8);
   });
 
-  it('describes the graph with the formula and the trace point', () => {
-    expect(proportion.description(direct(2), 'en')).toContain('y = 2x');
-    expect(proportion.description(direct(2), 'en')).toContain('(4, 8)');
-    expect(proportion.description(inverse(12), 'id')).toContain('(4; 3)');
+  it('describes the graph for screen readers', () => {
+    expect(proportion.description(direct(2), 'en')).toBe(
+      'Graph of y = 2x for x from 0 to 10: a straight line through the origin. The point is at (4, 8).',
+    );
+    expect(proportion.description(direct(2), 'id')).toBe(
+      'Grafik y = 2x untuk x dari 0 sampai 10: garis lurus yang melalui titik asal. Titiknya di (4; 8).',
+    );
+    expect(proportion.description(inverse(12, 7), 'id')).toBe(
+      'Grafik y = 12/x untuk x dari 0 sampai 10: kurva yang turun tajam lalu melandai, tanpa pernah menyentuh sumbu. Titiknya di (7; 12/7 ≈ 1,71).',
+    );
+  });
+
+  it('adds a caption for each relationship', () => {
+    expect(proportion.readout(direct(2), 'en').caption).toBe('Direct proportion: y ÷ x is the same at every point.');
+    expect(proportion.readout(inverse(12), 'en').caption).toBe('Inverse proportion: x × y is the same at every point.');
+    expect(proportion.readout(direct(2), 'id').caption).toBe('Perbandingan senilai: y ÷ x sama di setiap titik.');
+    expect(proportion.readout(inverse(12), 'id').caption).toBe('Perbandingan berbalik nilai: x × y sama di setiap titik.');
+  });
+
+  it('names its controls and its segments in both languages', () => {
+    const en = proportion.text('en');
+    expect(en.title).toBe('Simulation: direct and inverse proportion');
+    expect(en.instructions).toBe('Choose a relationship and a constant, then move the point.');
+    expect(en.labels).toMatchObject({
+      relationship: 'Relationship',
+      'relationship.direct': 'Direct: y = kx',
+      'relationship.inverse': 'Inverse: y = k/x',
+      kDirect: 'Constant k',
+      kInverse: 'Constant k',
+    });
+    const id = proportion.text('id');
+    expect(id.title).toBe('Simulasi: perbandingan senilai dan berbalik nilai');
+    expect(id.labels).toMatchObject({
+      relationship: 'Jenis perbandingan',
+      'relationship.direct': 'Senilai: y = kx',
+      'relationship.inverse': 'Berbalik: y = k/x',
+      kDirect: 'Konstanta k',
+    });
+  });
+
+  it('labels every visible control', () => {
+    for (const values of [direct(2), inverse(12)]) {
+      const labels = proportion.text('en').labels;
+      for (const param of proportion.params(values)) {
+        expect(labels[param.id]).toBeTruthy();
+        if (param.kind === 'choice') for (const option of param.options) expect(labels[`${param.id}.${option}`]).toBeTruthy();
+      }
+    }
+  });
+
+  it('writes the remaining spec cases', () => {
+    expect(proportion.readout(inverse(12, 7), 'id').trace).toBe('(7; 12/7 ≈ 1,71)');
+    expect(proportion.readout(inverse(25, 3), 'en')).toMatchObject({ trace: '(3, 25/3 ≈ 8.33)', invariant: 'x × y = 3 × 25/3 = 25' });
+    expect(proportion.readout(inverse(1, 4), 'en')).toMatchObject({ formula: 'y = 1/x', trace: '(4, 0.25)', invariant: 'x × y = 4 × 0.25 = 1' });
+    expect(proportion.readout(direct(0.5, 4), 'en')).toMatchObject({ trace: '(4, 2)', invariant: 'y ÷ x = 2 ÷ 4 = 0.5' });
+    expect(proportion.table!(inverse(1), 'en').ys).toEqual(['1', '0.5', '≈ 0.33', '0.25', '0.2', '≈ 0.17']);
   });
 });
