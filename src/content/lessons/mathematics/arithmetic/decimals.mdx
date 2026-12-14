@@ -1,0 +1,225 @@
+---
+title: Decimals and Rounding
+description: Convert fractions to decimals, round sensibly and estimate answers.
+order: 5
+duration: 25
+level: basic
+objectives:
+  - Read the place value of each digit in a decimal
+  - Convert between fractions and decimals, including recurring decimals
+  - Round to a number of decimal places or significant figures
+  - Estimate an answer before calculating it
+quiz:
+  questions:
+    - question: Which number is the largest?
+      options: ['0.6', '0.58', '0.508', '0.06']
+      answer: '0.6'
+      explanation: Written with three decimal places they are 0.600, 0.580, 0.508 and 0.060, so 0.6 is the largest.
+    - question: What is $\frac{3}{8}$ as a decimal?
+      options: ['0.38', '0.375', '3.8', '0.83']
+      answer: '0.375'
+      explanation: $3 \div 8 = 0.375$.
+    - question: Round 0.07264 to 2 significant figures.
+      options: ['0.07', '0.073', '0.0726', '0.072']
+      answer: '0.073'
+      explanation: The first significant figure is the 7. Keep 7 and 2; the next digit is 6, so round up to 0.073.
+    - question: Which fraction gives a recurring decimal?
+      options: ['$\frac{3}{20}$', '$\frac{7}{8}$', '$\frac{5}{6}$', '$\frac{9}{25}$']
+      answer: '$\frac{5}{6}$'
+      explanation: Its denominator, 6, has the prime factor 3. The others have only 2s and 5s, so they terminate (0.15, 0.875, 0.36).
+    - question: What is $0.4 \times 0.3$?
+      options: ['1.2', '0.12', '0.012', '12']
+      answer: '0.12'
+      explanation: $4 \times 3 = 12$, and the question has two decimal places in total, so the answer is 0.12.
+---
+
+Prices, measurements and test results are usually written as decimals: €2.49, 1.75 m,
+37.5 °C. Decimals are another way to write fractions, and they are what a calculator shows.
+In this lesson you learn to read them, convert them, and round them sensibly.
+
+## Place value
+
+Each digit in a number has a **place value**. To the left of the decimal point are the
+units, tens, hundreds and so on. To the right are tenths, hundredths, thousandths and so on.
+Each place is worth ten times less than the one to its left.
+
+Here is the number 3.472:
+
+| Units | Tenths | Hundredths | Thousandths |
+|---|---|---|---|
+| 3 | 4 | 7 | 2 |
+
+So 3.472 means 3 units, 4 tenths, 7 hundredths and 2 thousandths:
+
+$$
+3.472 = 3 + \frac{4}{10} + \frac{7}{100} + \frac{2}{1000}
+$$
+
+## Comparing decimals
+
+Which is greater, 0.5 or 0.45? It is tempting to say 0.45, because 45 is more than 5. But
+compare the tenths first: 0.5 has 5 tenths and 0.45 has only 4.
+
+A safe method is to **pad with zeros** so that both numbers have the same number of decimal
+places. Adding zeros at the end doesn't change the value:
+
+$$
+0.5 = 0.50 \qquad \text{and} \qquad 0.50 > 0.45
+$$
+
+To put 0.3, 0.29 and 0.305 in order, write them all with three decimal places: 0.300, 0.290
+and 0.305. Now the order is easy to see: 0.29, 0.3, 0.305.
+
+## Fractions to decimals
+
+Some fractions are easy to convert, because you can turn the denominator into 10, 100 or
+1000:
+
+$$
+\frac{7}{20} = \frac{35}{100} = 0.35
+$$
+
+Every fraction is a division, so you can always divide the top by the bottom:
+$\frac{3}{8} = 3 \div 8 = 0.375$.
+
+### Recurring decimals
+
+Some divisions never end. A digit, or a group of digits, repeats forever. This is a
+**recurring decimal**, and we draw a line over the part that repeats:
+
+$$
+\begin{aligned}
+\frac{1}{3} &= 0.333\ldots = 0.\overline{3} \\
+\frac{2}{11} &= 0.1818\ldots = 0.\overline{18} \\
+\frac{5}{12} &= 0.41666\ldots = 0.41\overline{6}
+\end{aligned}
+$$
+
+### Which fractions terminate?
+
+You can tell in advance whether a fraction gives a decimal that ends (a **terminating
+decimal**). Write the fraction in its simplest form, then find the prime factors of the
+denominator (see the lesson on factors).
+
+**Rule:** the decimal terminates exactly when the denominator has no prime factors other than
+2 and 5.
+
+- $\frac{7}{40}$ terminates, because $40 = 2^3 \times 5$. Indeed $\frac{7}{40} = 0.175$.
+- $\frac{5}{12}$ recurs, because $12 = 2^2 \times 3$ has the prime factor 3.
+
+The reason is that 10 is $2 \times 5$. Only a denominator built from 2s and 5s can be turned
+into 10, 100, 1000 and so on.
+
+Choose 8 parts in each whole and 3 parts: the readout shows 0.375. Then choose 3 parts in
+each whole and 1 part. The decimal never ends, so it is shown rounded.
+
+{/* SIM: fraction-line */}
+
+## Decimals to fractions
+
+To go the other way, read the place value of the last digit. Then simplify.
+
+$$
+\begin{aligned}
+0.65 &= \frac{65}{100} = \frac{13}{20} \\
+0.125 &= \frac{125}{1000} = \frac{1}{8}
+\end{aligned}
+$$
+
+0.65 ends in the hundredths place, so it is 65 hundredths. 0.125 ends in the thousandths
+place, so it is 125 thousandths.
+
+## Calculating with decimals
+
+**Multiplying.** Ignore the decimal points and multiply the whole numbers. Then count the
+decimal places in the question: the answer has the same number.
+
+For $0.3 \times 0.4$, work out $3 \times 4 = 12$. The question has two decimal places in
+total, so the answer is 0.12.
+
+**Dividing.** Multiply both numbers by the same power of 10 until you divide by a whole
+number. The answer doesn't change:
+
+$$
+4.5 \div 0.15 = 450 \div 15 = 30
+$$
+
+Here both numbers were multiplied by 100.
+
+Computers also calculate with decimals, but sometimes in a surprising way. Run this.
+
+```js run
+console.log(0.1 + 0.2);
+console.log((0.1 + 0.2).toFixed(2));
+```
+
+<Callout type="note">
+Computers store numbers in binary (base 2). Most decimals, like 0.1, can't be stored exactly
+in binary, so tiny errors appear. Round a result when you show it, as the second line does.
+</Callout>
+
+## Rounding
+
+Often you don't need all the digits. Rounding keeps the important ones. Look at the first
+digit you drop: if it is 5 or more, round up; otherwise, round down.
+
+### Decimal places
+
+Rounding to **decimal places** (d.p.) keeps a fixed number of digits after the point.
+
+- 3.14159 is 3.14 to 2 d.p. The next digit is 1, so round down.
+- 3.14159 is 3.142 to 3 d.p. The next digit is 5, so round up.
+- 2.4951 is 2.50 to 2 d.p. Keep the final zero: it shows that the answer is accurate to 2
+  decimal places.
+
+### Significant figures
+
+Rounding to **significant figures** (s.f.) keeps a fixed number of important digits,
+wherever the point is. The first significant figure is the **first non-zero digit**.
+
+- 48760 is 49000 to 2 s.f. and 48800 to 3 s.f. The zeros keep the number the right size.
+- 0.004072 is 0.0041 to 2 s.f. The zeros at the start are not significant; the first
+  significant figure is the 4.
+
+### Your turn
+
+This program should round 7.3846 to 2 decimal places, but it prints `7.4`. Fix it.
+
+```js exercise expected="7.38" hint="toFixed(n) rounds to n decimal places."
+// Round 7.3846 to 2 decimal places.
+console.log((7.3846).toFixed(1));
+```
+
+## Estimating
+
+Before you calculate, make a quick **estimate**. Round each number to 1 significant figure,
+then work it out in your head:
+
+$$
+6.12 \times 39.8 \approx 6 \times 40 = 240
+$$
+
+The exact answer is 243.576, close to the estimate. If your calculator had shown 24.3576,
+the estimate would tell you at once that something went wrong.
+
+<Callout type="tip">
+Estimate first, then calculate. A quick estimate catches a misplaced decimal point.
+</Callout>
+
+## Common mistakes
+
+- **Thinking a longer decimal is bigger.** 0.45 is less than 0.5. Pad with zeros to compare.
+- **Dropping a needed zero.** 2.4951 to 2 d.p. is 2.50, not 2.5.
+- **Losing the place value when rounding.** 48760 to 2 s.f. is 49000, not 49.
+- **Counting leading zeros as significant figures.** In 0.004072 the first significant
+  figure is the 4.
+- **Misplacing the point.** $0.3 \times 0.4$ is 0.12, not 1.2.
+
+## Summary
+
+- Each digit after the point is worth tenths, hundredths, thousandths, and so on.
+- To compare decimals, pad them with zeros to the same length.
+- A fraction becomes a decimal by dividing. In simplest form, it terminates exactly when the
+  denominator has only the prime factors 2 and 5; otherwise it recurs.
+- Round to decimal places or significant figures by looking at the first digit you drop.
+- Estimate with 1 significant figure to check your answers.

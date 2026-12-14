@@ -13,7 +13,8 @@ interface Props {
 }
 
 const { type = 'note', title } = Astro.props;
-const { label, tone } = calloutConfig(type, langFromPath(Astro.url.pathname));
+const lang = langFromPath(Astro.url.pathname);
+const { label, tone } = calloutConfig(type, lang);
 
 const tones = {
   tip: 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/40',
@@ -28,7 +29,8 @@ const labelTones = {
 ---
 
 <aside role="note" data-callout={tone} class:list={['not-prose my-6 rounded-xl border px-4 py-3', tones[tone]]}>
-  <p class:list={['text-sm font-semibold', labelTones[tone]]}>{title ?? label}</p>
+  {/* The built-in label is interface text in the page language; an author's title is lesson text. */}
+  <p lang={title ? undefined : lang} class:list={['text-sm font-semibold', labelTones[tone]]}>{title ?? label}</p>
   <div class="callout-body prose prose-slate mt-1 max-w-none text-[0.95rem] dark:prose-invert">
     <slot />
   </div>

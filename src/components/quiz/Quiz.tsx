@@ -23,6 +23,10 @@ const LETTERS = 'ABCDEF';
 /**
  * Multiple-choice quiz with instant feedback, one question at a time. Question text
  * is pre-rendered HTML (Markdown + math) produced at build time from the lesson file.
+ *
+ * Interface text from t(lang) carries lang={lang}. Questions, options and explanations
+ * carry none: they inherit the lesson's language from the quiz section, which differs
+ * from `lang` on /id/ pages of lessons that are not translated yet.
  */
 export default function Quiz({ lessonId, passScore, questions, nextLesson, lang }: Props) {
   const text = t(lang).quiz;
@@ -61,8 +65,9 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson, lang 
   }, [state.finished]);
 
   if (state.finished) {
+    // The whole result panel is interface text, in the page's language.
     return (
-      <div className="rounded-2xl border border-slate-200 p-5 sm:p-6 dark:border-slate-800">
+      <div lang={lang} className="rounded-2xl border border-slate-200 p-5 sm:p-6 dark:border-slate-800">
         <h3
           ref={resultsRef}
           tabIndex={-1}
@@ -140,7 +145,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson, lang 
   return (
     <div className="rounded-2xl border border-slate-200 p-5 sm:p-6 dark:border-slate-800">
       <div className="flex items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-        <span>
+        <span lang={lang}>
           {text.progress(state.index + 1, questions.length)}
         </span>
       </div>
@@ -206,7 +211,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson, lang 
                 : 'bg-red-50 text-red-900 dark:bg-red-950/40 dark:text-red-200'
             }`}
           >
-            <p className="font-semibold">{wasCorrect ? text.correct : text.wrong}</p>
+            <p lang={lang} className="font-semibold">{wasCorrect ? text.correct : text.wrong}</p>
             {question.explanationHtml && (
               <p className="mt-1 text-sm" dangerouslySetInnerHTML={{ __html: question.explanationHtml }} />
             )}
@@ -219,6 +224,7 @@ export default function Quiz({ lessonId, passScore, questions, nextLesson, lang 
           <button
             ref={nextRef}
             type="button"
+            lang={lang}
             onClick={() => {
               focusTarget.current = isLast ? 'results' : 'first-option';
               dispatch({ type: 'next' });
