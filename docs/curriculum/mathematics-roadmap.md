@@ -1,17 +1,17 @@
 # Mathematics roadmap: arithmetic to introductory calculus
 
-Status: proposal by the Leader, 2026-12-14. Binding design:
+Status: batch 1 (arithmetic) built. Updated for batch 2: chapter 2 now has three lessons, and the
+function grapher is first built in chapter 2. Binding design:
 `docs/superpowers/specs/2026-12-14-math-curriculum-design.md`.
 
-The path has **11 chapters and 49 lessons** for students aged 15–18. It is written in English
+The path has **11 chapters and 50 lessons** for students aged 15–18. It is written in English
 first and built **one chapter per batch**, with a check-in after each one. Lesson ids have the
 form `mathematics/<chapter>/<lesson>`. In the tables, prerequisites inside the same chapter
 give only the lesson slug, and prerequisites in other chapters give `<chapter>/<lesson>`.
 
-**About prerequisites.** The lesson schema (`src/lib/content-schema.ts`) has no
-`prerequisites` field. The prerequisites below are for planning, and for "Before you start"
-links in the lesson text. Don't put them in frontmatter until the site supports them (see
-"Open questions").
+**About prerequisites.** The user decided there will be no `prerequisites` field. The
+prerequisites below are for planning. Each lesson names them in its text, as a
+"Before you start" line with links (from batch 2 on).
 
 **Levels.** Chapters 1–4 are `basic`. Most lessons from chapter 6 on are `intermediate`.
 
@@ -32,7 +32,7 @@ once lessons 4.1 and 4.2 exist. Until then it stays `order: 1`.
 | Order | Chapter slug | Title | Description | Lessons |
 |---|---|---|---|---|
 | 1 | `arithmetic` | Arithmetic | Negative numbers, order of operations, factors, fractions, decimals and percentages. | 6 |
-| 2 | `ratio-and-proportion` | Ratio and Proportion | Compare quantities, work with rates and units, and spot proportional relationships. | 2 |
+| 2 | `ratio-and-proportion` | Ratio and Proportion | Compare quantities, work with rates and units, and spot proportional relationships. | 3 |
 | 3 | `powers-and-roots` | Powers and Roots | Exponent laws, scientific notation, square roots and surds. | 3 |
 | 4 | `algebra` (exists) | Algebra | Work with unknowns and solve equations step by step. (unchanged) | 5 |
 | 5 | `linear-functions` | Functions and Linear Graphs | What a function is, gradients, straight lines and simultaneous equations. | 5 |
@@ -62,8 +62,14 @@ Planned batches: one per chapter, in this order. Batch 1 is `arithmetic`.
 
 | # | Slug | Title | Goal | Prerequisites | Level | Min | Code / interactive |
 |---|---|---|---|---|---|---|---|
-| 1 | `ratios-and-rates` | Ratios and Rates | Simplify ratios, share an amount in a given ratio, and use rates and unit conversions. | arithmetic/fractions, arithmetic/percentages | basic | 25 | Py exercise (share in a ratio) |
-| 2 | `direct-and-inverse-proportion` | Direct and Inverse Proportion | Recognise $y = kx$ and $y = k/x$ from tables and use them to solve problems. | ratios-and-rates | basic | 25 | JS run (table of values) |
+| 1 | `ratios` | Ratios | Simplify ratios, link them to fractions, share an amount in a given ratio, and use map scales. | arithmetic/fractions, arithmetic/factors-and-multiples | basic | 25 | Py exercise (share in a ratio) |
+| 2 | `rates-and-units` | Rates and Unit Conversions | Compare unit rates, use speed and density, and convert units, including area units and km/h to m/s. | ratios, arithmetic/decimals | basic | 25 | JS run + exercise (km/h to m/s) |
+| 3 | `direct-and-inverse-proportion` | Direct and Inverse Proportion | Recognise $y = kx$ and $y = k/x$ from tables, formulas and graphs, and use them to solve problems. | rates-and-units, arithmetic/percentages | basic | 30 | JS run (table check) · **proportion-grapher** |
+
+Batch 2 split the planned "Ratios and Rates" lesson in two. Unit conversion was a real gap
+before chapter 3: scientific notation, the physics lessons and gradient-as-rate all need
+compound units and area units, and one 25-minute lesson could not hold them alongside
+ratios.
 
 ### 3. Powers and Roots (`powers-and-roots`)
 
@@ -87,8 +93,8 @@ Planned batches: one per chapter, in this order. Batch 1 is `arithmetic`.
 
 | # | Slug | Title | Goal | Prerequisites | Level | Min | Code / interactive |
 |---|---|---|---|---|---|---|---|
-| 1 | `functions` | Functions | Use $f(x)$ notation, find domain and range, and read a graph as input → output. | algebra/algebraic-expressions | basic | 25 | JS run (functions in code) · **function-grapher** |
-| 2 | `gradient` | Gradient of a Line | Calculate gradient as rise over run and read it as a rate of change. | functions, ratio-and-proportion/ratios-and-rates | basic | 20 | **function-grapher** |
+| 1 | `functions` | Functions | Use $f(x)$ notation, find domain and range, and read a graph as input → output. | algebra/algebraic-expressions, ratio-and-proportion/direct-and-inverse-proportion | basic | 25 | JS run (functions in code) · **function-grapher** |
+| 2 | `gradient` | Gradient of a Line | Calculate gradient as rise over run and read it as a rate of change. | functions, ratio-and-proportion/rates-and-units | basic | 20 | **line-grapher** |
 | 3 | `equation-of-a-line` | Equation of a Straight Line | Find $y = mx + c$ from a gradient and a point, or from two points; parallel and perpendicular lines. | gradient, algebra/rearranging-formulas | basic | 30 | **function-grapher** |
 | 4 | `simultaneous-linear-equations` | Simultaneous Linear Equations | Solve two linear equations by substitution, elimination and graphing. | equation-of-a-line, algebra/linear-equations | intermediate | 30 | Py exercise · **function-grapher** (two lines) |
 | 5 | `arithmetic-sequences` | Arithmetic Sequences and Series | Find the $n$th term and the sum of an arithmetic sequence, and link it to linear functions. | equation-of-a-line | basic | 25 | JS exercise (loop sum) |
@@ -151,7 +157,7 @@ Planned batches: one per chapter, in this order. Batch 1 is `arithmetic`.
 | 3 | `the-fundamental-theorem` | The Definite Integral and the Fundamental Theorem | Evaluate definite integrals with antiderivatives, and see why this gives the area. | area-under-a-curve | intermediate | 30 | **area-under-curve** |
 | 4 | `applications-of-integration` | Applications of Integration | Find areas between curves, and displacement from velocity. | the-fundamental-theorem, derivatives/tangents-and-rates-of-change | intermediate | 30 | **area-under-curve** (links to physics uniform motion) |
 
-Total: 6 + 2 + 3 + 5 + 5 + 5 + 5 + 5 + 3 + 6 + 4 = **49 lessons**, about 1,335 minutes (22 hours).
+Total: 6 + 3 + 3 + 5 + 5 + 5 + 5 + 5 + 3 + 6 + 4 = **50 lessons**, about 1,365 minutes (23 hours).
 
 ## Interactive parts the path needs (in the order they are first needed)
 
@@ -162,7 +168,7 @@ goes in `src/lib/math/` and is tested with Vitest.
 | # | Part (simulation names) | First needed | Used by | What it does |
 |---|---|---|---|---|
 | 1 | **Number line** (`number-line`, `fraction-line`); **batch 1** | arithmetic/negative-numbers | arithmetic/negative-numbers, arithmetic/fractions, arithmetic/decimals; later algebra/linear-inequalities (new `inequality` mode: open or closed endpoint plus a shaded ray) | Integer jumps for + and −; points at $n/d$ with fraction, mixed-number and decimal readouts |
-| 2 | **Function grapher with sliders** (`function-grapher` plus named presets, e.g. `line-grapher`, `parabola-grapher`) | linear-functions/functions | linear-functions/functions, gradient, equation-of-a-line, simultaneous-linear-equations; quadratics/quadratic-functions, transforming-graphs; exponentials-and-logarithms/composite-and-inverse-functions, exponential-functions; trigonometry/trigonometric-graphs; limits/what-is-a-limit, limits-at-infinity-and-continuity; derivatives/stationary-points-and-optimisation | Plots one or two functions from a family with coefficient sliders; a trace point with a coordinate readout; optional $y = x$ line. Reuses `LineChart` and `lib/chart/scale` |
+| 2 | **Function grapher with sliders**: one component, one simulation name per preset. Batch 2 builds `proportion-grapher`; later presets are e.g. `line-grapher`, `two-lines-grapher`, `parabola-grapher`, `exponential-grapher`, `trig-grapher` | ratio-and-proportion/direct-and-inverse-proportion (batch 2) | ratio-and-proportion/direct-and-inverse-proportion; linear-functions/functions, gradient, equation-of-a-line, simultaneous-linear-equations; quadratics/quadratic-functions, transforming-graphs; exponentials-and-logarithms/composite-and-inverse-functions, exponential-functions; trigonometry/trigonometric-graphs; limits/what-is-a-limit, limits-at-infinity-and-continuity; derivatives/stationary-points-and-optimisation | Plots one or more functions from a family with coefficient sliders; a trace point with a coordinate readout; an optional table of values; later reference lines ($y = x$, asymptotes) and marked points. Drawn at real pixel width like the number line, with `lib/chart/scale`; presets live in `src/lib/math/grapher/` (see `batch-2-ratio-and-proportion.md`) |
 | 3 | **Unit circle** (`unit-circle`) | trigonometry/radians-and-the-unit-circle | trigonometry/radians-and-the-unit-circle, trigonometric-graphs, trigonometric-identities-and-equations | An angle slider (degrees/radians); the point $(\cos\theta, \sin\theta)$; sin and cos segments; linked sine graph |
 | 4 | **Tangent/secant explorer** (`tangent-secant`) | derivatives/the-derivative | derivatives/the-derivative, derivatives-of-special-functions, tangents-and-rates-of-change | A curve, a point $x$, a gap $h$ slider; the secant gradient readout approaches the tangent gradient as $h \to 0$ |
 | 5 | **Area under a curve** (`area-under-curve`) | integrals/area-under-a-curve | integrals/area-under-a-curve, the-fundamental-theorem, applications-of-integration | Bounds $a$ and $b$, a number of rectangles $n$, left/right/midpoint; Riemann sum vs exact integral |
@@ -206,9 +212,9 @@ Statistics and probability, vectors, matrices, complex numbers, and Euclidean ge
 syllabuses. They are outside "arithmetic to introductory calculus". They could become
 later chapters.
 
-## Open questions for the user
+## User decisions (after batch 1)
 
-1. Should statistics and probability (and perhaps geometry) be added after calculus, or
-   left out?
-2. Should lesson pages show prerequisites ("Before you start: …")? That needs a schema
-   field and a small UI. Until then, lessons only link to them in the text.
+- English only for now. € is the currency in examples.
+- Statistics, probability and geometry stay out for now.
+- Prerequisites go in the lesson text, with links. The lesson schema gets no field for
+  them.

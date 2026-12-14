@@ -6,6 +6,7 @@ import Callout from '../components/content/Callout.astro';
 import ScrollTable from '../components/content/ScrollTable.astro';
 import CodeRunner from '../components/content/CodeRunner.astro';
 import Simulation from '../components/content/Simulation.astro';
+import LessonLink from '../components/content/LessonLink.astro';
 import { getLessonEntry, getSubjectTree } from '../lib/content';
 import { renderQuiz } from '../lib/inline-markdown';
 import type { Lang } from '../i18n/locales';
@@ -25,5 +26,5 @@ const quiz = entry.data.quiz ? await renderQuiz(entry.data.quiz) : undefined;
 
 <LessonLayout tree={tree} lesson={lesson} objectives={entry.data.objectives} quiz={quiz} lang={lang} translated={translated}>
   <!-- Components lessons can use without importing them. -->
-  <Content components={{ Callout, CodeRunner, Simulation, table: ScrollTable }} />
+  <Content components={{ Callout, CodeRunner, Simulation, table: ScrollTable, a: LessonLink }} />
 </LessonLayout>

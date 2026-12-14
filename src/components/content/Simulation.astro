@@ -1,11 +1,13 @@
 ---
 /**
  * Interactive simulation inside a lesson: <Simulation name="uniform-motion" />.
- * Unknown names fail the build. Register new simulations in ../sims/registry.ts and here.
+ * Unknown names fail the build. Register new simulations in ../sims/registry.ts and here;
+ * function grapher presets are drawn by FunctionGrapherSim and need no change here.
  */
-import { assertSimulation } from '../sims/registry';
+import { assertSimulation, isGrapherPreset } from '../sims/registry';
 import UniformMotionSim from '../sims/UniformMotionSim';
 import NumberLineSim from '../sims/NumberLineSim';
+import FunctionGrapherSim from '../sims/FunctionGrapherSim';
 import { langFromPath } from '../../i18n/paths';
 
 interface Props {
@@ -19,3 +21,4 @@ const lang = langFromPath(Astro.url.pathname);
 {simulation === 'uniform-motion' && <UniformMotionSim client:visible lang={lang} />}
 {simulation === 'number-line' && <NumberLineSim client:visible lang={lang} mode="integers" />}
 {simulation === 'fraction-line' && <NumberLineSim client:visible lang={lang} mode="fractions" />}
+{isGrapherPreset(simulation) && <FunctionGrapherSim client:visible lang={lang} preset={simulation} />}

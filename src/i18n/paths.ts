@@ -23,3 +23,13 @@ export function langFromPath(pathname: string, base: string = import.meta.env.BA
   const first = rest.split('/')[0];
   return isLang(first) ? first : DEFAULT_LANG;
 }
+
+/**
+ * A link written in lesson text, ready for the current page. Root-relative paths
+ * (`/mathematics/arithmetic/fractions/`) get the language prefix and the site base;
+ * anything else (other sites, `#anchors`, `//host` links, relative paths) is unchanged.
+ */
+export function lessonHref(raw: string, lang: Lang, base: string = import.meta.env.BASE_URL ?? '/'): string {
+  if (!raw.startsWith('/') || raw.startsWith('//')) return raw;
+  return url(localizePath(raw, lang), base);
+}
