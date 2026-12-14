@@ -53,6 +53,14 @@ test.describe('Language marking', () => {
     expect(await langOf(retry)).toBe('id');
   });
 
+  test('the number line on /id/ is marked Indonesian inside English text', async ({ page }) => {
+    await page.goto(ID_UNTRANSLATED);
+    const sim = page.locator('[data-simulation="number-line"]');
+    await sim.scrollIntoViewIfNeeded();
+    await expect(sim).toHaveAttribute('lang', 'id');
+    expect(await langOf(sim.locator('xpath=..'))).toBe('en');
+  });
+
   test('a translated lesson on /id/ marks the quiz as Indonesian', async ({ page }) => {
     await page.goto('/id/mathematics/algebra/linear-equations/');
     await expect(page.locator(QUIZ_SECTION)).toHaveAttribute('lang', 'id');

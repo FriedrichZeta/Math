@@ -2,7 +2,7 @@
  * Simulations lessons can embed with <Simulation name="…" />. When adding one, also
  * render it in src/components/content/Simulation.astro.
  */
-export const SIMULATIONS = ['uniform-motion'] as const;
+export const SIMULATIONS = ['uniform-motion', 'number-line', 'fraction-line'] as const;
 export type SimulationName = (typeof SIMULATIONS)[number];
 
 export function assertSimulation(name: string): SimulationName {

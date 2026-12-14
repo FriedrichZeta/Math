@@ -194,6 +194,8 @@ Available simulations:
 | Name             | What it shows                                                                  |
 | ---------------- | ------------------------------------------------------------------------------ |
 | `uniform-motion` | A car at constant velocity, with sliders, the position formula and x–t / v–t graphs |
+| `number-line`    | A jump on the number line from −20 to 20: a start number plus or minus a second number, with the equation |
+| `fraction-line`  | A fraction n/d as n steps of 1/d on a number line from 0 to 3, with its simplest form, mixed number and decimal |
 
 A misspelled name stops the build with a message listing the available names. Adding a
 new simulation needs code: build it in `src/components/sims/`, add its name to

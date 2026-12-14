@@ -5,6 +5,7 @@
  */
 import { assertSimulation } from '../sims/registry';
 import UniformMotionSim from '../sims/UniformMotionSim';
+import NumberLineSim from '../sims/NumberLineSim';
 import { langFromPath } from '../../i18n/paths';
 
 interface Props {
@@ -12,6 +13,9 @@ interface Props {
 }
 
 const simulation = assertSimulation(Astro.props.name);
+const lang = langFromPath(Astro.url.pathname);
 ---
 
-{simulation === 'uniform-motion' && <UniformMotionSim client:visible lang={langFromPath(Astro.url.pathname)} />}
+{simulation === 'uniform-motion' && <UniformMotionSim client:visible lang={lang} />}
+{simulation === 'number-line' && <NumberLineSim client:visible lang={lang} mode="integers" />}
+{simulation === 'fraction-line' && <NumberLineSim client:visible lang={lang} mode="fractions" />}

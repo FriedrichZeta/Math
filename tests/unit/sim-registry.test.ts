@@ -7,7 +7,15 @@ describe('simulation registry', () => {
     expect(assertSimulation('uniform-motion')).toBe('uniform-motion');
   });
 
+  it('knows both modes of the number line', () => {
+    expect(SIMULATIONS).toEqual(['uniform-motion', 'number-line', 'fraction-line']);
+    expect(assertSimulation('number-line')).toBe('number-line');
+    expect(assertSimulation('fraction-line')).toBe('fraction-line');
+  });
+
   it('rejects unknown names with the list of available simulations', () => {
-    expect(() => assertSimulation('nope')).toThrow('Unknown simulation "nope". Available: uniform-motion.');
+    expect(() => assertSimulation('nope')).toThrow(
+      'Unknown simulation "nope". Available: uniform-motion, number-line, fraction-line.',
+    );
   });
 });
