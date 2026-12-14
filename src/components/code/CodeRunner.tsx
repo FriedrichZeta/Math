@@ -61,6 +61,7 @@ export default function CodeRunner({ language, code, mode, expected, hint, lang 
     <div
       data-code-runner={mode}
       data-language={language}
+      lang={lang}
       className="not-prose my-6 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"
     >
       <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">

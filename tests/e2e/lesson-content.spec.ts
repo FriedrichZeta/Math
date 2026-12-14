@@ -12,6 +12,36 @@ const LESSONS = [
     math: true,
   },
   {
+    path: '/mathematics/arithmetic/negative-numbers/',
+    headings: ['The number line', 'Absolute value', 'Adding and subtracting', 'Multiplying and dividing'],
+    math: true,
+  },
+  {
+    path: '/mathematics/arithmetic/order-of-operations/',
+    headings: ['Why we need an order', 'The order of operations', 'Powers and negative numbers', 'The fraction bar as brackets'],
+    math: true,
+  },
+  {
+    path: '/mathematics/arithmetic/factors-and-multiples/',
+    headings: ['Factors and multiples', 'Prime numbers', 'Prime factorisation', 'Highest common factor and lowest common multiple'],
+    math: true,
+  },
+  {
+    path: '/mathematics/arithmetic/fractions/',
+    headings: ['Equivalent fractions', 'Mixed numbers', 'Adding and subtracting fractions', 'Dividing fractions'],
+    math: true,
+  },
+  {
+    path: '/mathematics/arithmetic/decimals/',
+    headings: ['Place value', 'Fractions to decimals', 'Rounding', 'Estimating'],
+    math: true,
+  },
+  {
+    path: '/mathematics/arithmetic/percentages/',
+    headings: ['Percentage change', 'Multipliers', 'Reverse percentages', 'Repeated percentage change'],
+    math: true,
+  },
+  {
     path: '/physics/kinematics/uniform-linear-motion/',
     headings: ['Position and displacement', 'Velocity', 'The position formula', 'Reading motion graphs'],
     math: true,

@@ -1,0 +1,203 @@
+---
+title: Order of Operations
+description: Work out expressions in the right order, from brackets and powers to adding and subtracting.
+order: 2
+duration: 20
+level: basic
+objectives:
+  - Use the agreed order of operations
+  - Work from left to right when operations have equal priority
+  - Tell the square of a negative number apart from the negative of a square
+  - Treat a fraction bar as brackets
+quiz:
+  questions:
+    - question: What is $8 + 2 \times 5$?
+      options: ['$50$', '$18$', '$20$', '$15$']
+      answer: '$18$'
+      explanation: Multiply first, $2 \times 5 = 10$, then add, $8 + 10 = 18$.
+    - question: What is $18 \div 3 \times 2$?
+      options: ['$3$', '$12$', '$6$', '$9$']
+      answer: '$12$'
+      explanation: Division and multiplication have equal priority, so work from left to right, $18 \div 3 = 6$ and $6 \times 2 = 12$.
+    - question: What is $-4^2$?
+      options: ['$-16$', '$16$', '$-8$', '$8$']
+      answer: '$-16$'
+      explanation: The power is done before the minus sign, so $-4^2 = -(4^2) = -16$. Only $(-4)^2$ equals 16.
+    - question: What is $\frac{6 + 9}{8 - 3}$?
+      options: ['$1$', '$3$', '$5$', '$15$']
+      answer: '$3$'
+      explanation: The fraction bar groups the top and the bottom, so it is $15 \div 5 = 3$.
+    - question: What is $2 \times (7 - 3)^2$?
+      options: ['$32$', '$64$', '$16$', '$80$']
+      answer: '$32$'
+      explanation: Brackets first ($4$), then the power ($16$), then multiply, $2 \times 16 = 32$.
+---
+
+Two friends work out $2 + 3 \times 4$. One gets 20 and the other gets 14. They used the same
+numbers, so who is right?
+
+Only one of them can be. A calculation must mean the same thing to everybody, so maths has
+an **agreed order** for doing the operations. In this lesson you learn that order.
+
+## Why we need an order
+
+The friend who got 20 worked from left to right: $2 + 3 = 5$, then $5 \times 4 = 20$. That
+feels natural, but it breaks the rules.
+
+The agreed rule is to **multiply before you add**. So the correct working is
+
+$$
+\begin{aligned}
+2 + 3 \times 4 &= 2 + 12 && \text{multiply first} \\
+&= 14 && \text{then add}
+\end{aligned}
+$$
+
+The answer is 14. Without one fixed order, the same line of maths could have two answers,
+and nobody could trust a formula, a spreadsheet or a computer program.
+
+## The order of operations
+
+Work through an expression in these four steps:
+
+1. **Brackets**, starting with the innermost ones.
+2. **Powers** (and roots). A power is repeated multiplication: $2^3 = 2 \times 2 \times 2 = 8$.
+   Powers get a full chapter later.
+3. **Multiplication and division**, from left to right.
+4. **Addition and subtraction**, from left to right.
+
+Notice that steps 3 and 4 each hold **two** operations with equal priority. Within a step,
+you simply work from left to right.
+
+<Callout type="warning">
+Memory aids like BIDMAS or PEMDAS do **not** mean "multiply before divide" or "add before
+subtract". Multiplication and division have equal priority, and so do addition and
+subtraction. Operations of equal priority go from left to right.
+</Callout>
+
+## Powers and negative numbers
+
+A power belongs only to the thing directly in front of it. Compare these two:
+
+$$
+\begin{aligned}
+(-3)^2 &= (-3) \times (-3) = 9 \\
+-3^2 &= -(3^2) = -9
+\end{aligned}
+$$
+
+In $(-3)^2$ the brackets say that $-3$ is squared. In $-3^2$ only the 3 is squared, because
+the power comes before the minus sign. The minus is applied last.
+
+Python follows the same rule. Predict the three lines, then press Run.
+
+```python run
+print(-3**2)
+print((-3)**2)
+print(48 / 6 / 2)
+```
+
+Python's `/` always gives a decimal, which is why the last line shows `4.0` and not `4`.
+
+<Callout type="note">
+JavaScript refuses to guess. In JavaScript, `-3 ** 2` is an error, and you must write
+`(-3) ** 2` or `-(3 ** 2)` to say which one you mean.
+</Callout>
+
+## The fraction bar as brackets
+
+A fraction bar groups everything above it and everything below it. Work out the top and the
+bottom first, then divide:
+
+$$
+\frac{8 + 4}{5 - 2} = \frac{12}{3} = 4
+$$
+
+A calculator or a program has no fraction bar, so you must add the brackets yourself. Type
+`(8 + 4) / (5 - 2)`, not `8 + 4 / 5 - 2`.
+
+## Worked examples
+
+### Example 1: equal priority
+
+Division and multiplication have equal priority, so go from left to right.
+
+$$
+\begin{aligned}
+20 - 12 \div 4 \times 2 &= 20 - 3 \times 2 && \text{divide} \\
+&= 20 - 6 && \text{multiply} \\
+&= 14 && \text{subtract}
+\end{aligned}
+$$
+
+### Example 2: brackets and a power
+
+$$
+\begin{aligned}
+(5 - 2)^2 \times 4 - 10 &= 3^2 \times 4 - 10 && \text{brackets} \\
+&= 9 \times 4 - 10 && \text{power} \\
+&= 36 - 10 && \text{multiply} \\
+&= 26 && \text{subtract}
+\end{aligned}
+$$
+
+### Example 3: two divisions
+
+$$
+\begin{aligned}
+48 \div 6 \div 2 &= 8 \div 2 \\
+&= 4
+\end{aligned}
+$$
+
+The answer is not $48 \div 3 = 16$. That would mean doing the second division first.
+
+### Example 4: brackets inside brackets
+
+Start with the innermost brackets and work outwards.
+
+$$
+\begin{aligned}
+3 \times [10 - (2 + 4)] &= 3 \times [10 - 6] && \text{inner brackets} \\
+&= 3 \times 4 && \text{outer brackets} \\
+&= 12
+\end{aligned}
+$$
+
+### Example 5: a negative number squared
+
+$$
+\begin{aligned}
+-2 \times (-3)^2 + 5 &= -2 \times 9 + 5 && \text{power} \\
+&= -18 + 5 && \text{multiply} \\
+&= -13 && \text{add}
+\end{aligned}
+$$
+
+### Your turn
+
+This program works out $2 + 3 \times 4$ and prints 14. Add brackets so that it adds first.
+
+```js exercise expected="20" hint="Brackets are worked out first. Where do they need to go?"
+// Add brackets so that this prints 20.
+console.log(2 + 3 * 4);
+```
+
+## Common mistakes
+
+- **Working strictly from left to right.** $2 + 3 \times 4$ is 14, not 20. Multiply before
+  you add.
+- **Doing every × before any ÷.** $18 \div 3 \times 2$ is 12, not 3. They have equal
+  priority, so go left to right.
+- **Mixing up $-3^2$ and $(-3)^2$.** The first is $-9$ and the second is 9.
+- **Ignoring the fraction bar.** It groups the whole top and the whole bottom.
+- **Typing a fraction without brackets.** $\frac{6+9}{8-3}$ must be typed as
+  `(6 + 9) / (8 - 3)`, not `6 + 9 / 8 - 3`.
+
+## Summary
+
+- Everybody uses the same order, so a calculation has only one answer.
+- The order is: brackets, powers, then × and ÷, then + and −.
+- Operations of equal priority are done from left to right.
+- $-3^2 = -9$ but $(-3)^2 = 9$: a power applies only to what is directly in front of it.
+- A fraction bar acts like brackets around the top and the bottom.

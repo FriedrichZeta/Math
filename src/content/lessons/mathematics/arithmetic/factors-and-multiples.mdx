@@ -1,0 +1,231 @@
+---
+title: Factors, Multiples and Primes
+description: Break numbers into primes and use the HCF and LCM to solve problems.
+order: 3
+duration: 25
+level: basic
+objectives:
+  - Find the factors and multiples of a number
+  - Recognise prime numbers
+  - Write a number as a product of prime factors
+  - Find the highest common factor and the lowest common multiple
+  - Use the HCF and LCM to solve problems
+quiz:
+  questions:
+    - question: Which of these numbers is prime?
+      options: ['21', '27', '29', '33']
+      answer: '29'
+      explanation: 29 has exactly two factors, 1 and 29. The others are $3 \times 7$, $3 \times 9$ and $3 \times 11$.
+    - question: Which is the prime factorisation of 60?
+      options: ['$2^2 \times 3 \times 5$', '$2 \times 3 \times 10$', '$2^2 \times 15$', '$4 \times 3 \times 5$']
+      answer: '$2^2 \times 3 \times 5$'
+      explanation: All the others multiply to 60 but contain a number that is not prime (10, 15 or 4).
+    - question: What is the highest common factor (HCF) of 24 and 40?
+      options: ['4', '8', '120', '240']
+      answer: '8'
+      explanation: $24 = 2^3 \times 3$ and $40 = 2^3 \times 5$. They share $2^3 = 8$.
+    - question: What is the lowest common multiple (LCM) of 6 and 8?
+      options: ['2', '14', '24', '48']
+      answer: '24'
+      explanation: Multiples of 8 are 8, 16, 24, … and 24 is the first one that 6 also divides.
+    - question: Two lights flash together. One flashes every 4 seconds and the other every 10 seconds. After how many seconds do they next flash together?
+      options: ['2 s', '14 s', '20 s', '40 s']
+      answer: '20 s'
+      explanation: They meet at common multiples of 4 and 10, and the lowest is 20.
+---
+
+Whole numbers can be broken into smaller building blocks, much like a molecule is made of
+atoms. In this lesson you find those building blocks, the **prime numbers**, and use them to
+answer questions like "when do two buses next leave together?"
+
+## Factors and multiples
+
+A **factor** of a number divides it exactly, with nothing left over. 4 is a factor of 12,
+because $12 \div 4 = 3$.
+
+A **multiple** of a number is in its times table. 12 is a multiple of 4, because
+$4 \times 3 = 12$.
+
+So "4 is a factor of 12" and "12 is a multiple of 4" say the same thing from two sides.
+
+### Finding all the factors
+
+Factors come in pairs that multiply to the number. To find all the factors of 36, try 1, 2,
+3 and so on, and write each pair:
+
+$$
+1 \times 36 \qquad 2 \times 18 \qquad 3 \times 12 \qquad 4 \times 9 \qquad 6 \times 6
+$$
+
+5 does not divide 36, so it gives no pair. The next number to try is 6, and $6 \times 6$
+uses the same number twice: the pairs have met, so you can stop. The factors of 36 are 1, 2,
+3, 4, 6, 9, 12, 18 and 36.
+
+A number has endless multiples. The multiples of 6 are 6, 12, 18, 24, 30, and so on.
+
+### Divisibility tests
+
+These quick tests tell you whether a number divides another, without doing the division.
+
+| Divisible by | Test |
+|---|---|
+| 2 | the last digit is even |
+| 3 | the digit sum is divisible by 3 |
+| 5 | the number ends in 0 or 5 |
+| 9 | the digit sum is divisible by 9 |
+| 10 | the number ends in 0 |
+
+The **digit sum** is what you get when you add the digits. For 2316 it is
+$2 + 3 + 1 + 6 = 12$. 12 is divisible by 3, so 2316 is too: $2316 = 3 \times 772$. But 12 is
+not divisible by 9, so 2316 is not divisible by 9.
+
+### Your turn
+
+This program should list the factors of 36, but it prints `5 7 35`. Find the bug and fix it.
+
+```js exercise expected="1 2 3 4 6 9 12 18 36" hint="d is a factor of n when the remainder n % d is 0."
+// This should list the factors of 36, but it has a bug.
+const n = 36;
+const factors = [];
+for (let d = 1; d <= n; d++) {
+  if (n % d === 1) factors.push(d);
+}
+console.log(factors.join(' '));
+```
+
+## Prime numbers
+
+A **prime number** has exactly two factors: 1 and itself. 7 is prime, because only 1 and 7
+divide it. 8 is not prime, because 2 and 4 divide it too.
+
+The primes below 30 are
+
+$$
+2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29
+$$
+
+2 is the only even prime. Every other even number has 2 as a factor, so it has at least
+three factors.
+
+<Callout type="note">
+1 is **not** a prime number, because it has only one factor. Leaving 1 out has a big
+advantage: every whole number greater than 1 can then be written as a product of primes in
+exactly one way.
+</Callout>
+
+## Prime factorisation
+
+Writing a number as a product of primes is called its **prime factorisation**. A **factor
+tree** is a good way to find it: split the number into any two factors, then keep splitting
+until every branch ends in a prime.
+
+Here is the factor tree for 360, written step by step:
+
+- $360 = 36 \times 10$
+  - $36 = 4 \times 9$
+    - $4 = 2 \times 2$
+    - $9 = 3 \times 3$
+  - $10 = 2 \times 5$
+
+Every branch now ends in a prime. Collect them all, and group equal primes as powers:
+
+$$
+\begin{aligned}
+360 &= 36 \times 10 \\
+&= (4 \times 9) \times (2 \times 5) \\
+&= 2 \times 2 \times 3 \times 3 \times 2 \times 5 \\
+&= 2^3 \times 3^2 \times 5
+\end{aligned}
+$$
+
+A second example: $84 = 4 \times 21 = 2 \times 2 \times 3 \times 7$, so
+$84 = 2^2 \times 3 \times 7$.
+
+<Callout type="tip">
+It doesn't matter how you start the tree. Splitting 360 as $2 \times 180$ or $6 \times 60$
+leads to the same primes in the end.
+</Callout>
+
+## Highest common factor and lowest common multiple
+
+The **highest common factor** (HCF) of two numbers is the largest number that divides both.
+It is also called the **GCD**, the greatest common divisor.
+
+The **lowest common multiple** (LCM) of two numbers is the smallest number that both divide.
+
+### The listing method
+
+For small numbers, write the lists. Take 12 and 18.
+
+- Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The largest number in
+  both lists is 6, so the HCF is 6.
+- Multiples of 12: 12, 24, 36, 48, … Multiples of 18: 18, 36, 54, … The first number in both
+  lists is 36, so the LCM is 36.
+
+### The prime method
+
+For larger numbers, use the prime factorisations. Take 84 and 360:
+
+$$
+84 = 2^2 \times 3 \times 7 \qquad 360 = 2^3 \times 3^2 \times 5
+$$
+
+- **HCF:** take only the primes that both numbers share, each with its **lowest** power.
+  Both have a 2 and a 3, so the HCF is $2^2 \times 3 = 12$.
+- **LCM:** take **every** prime that appears, each with its **highest** power. So the LCM is
+  $2^3 \times 3^2 \times 5 \times 7 = 2520$.
+
+Here is a neat check. For two numbers, the HCF times the LCM equals the product of the
+numbers: $12 \times 2520 = 30240$, and $84 \times 360 = 30240$ too.
+
+Python has both built in. Run this to check the answers above.
+
+```python run
+import math
+print(math.gcd(84, 360), math.lcm(84, 360))
+```
+
+## Word problems
+
+### Example 1: buses
+
+Bus A leaves the station every 12 minutes, and bus B every 18 minutes. Both leave at 8:00.
+When do they next leave together?
+
+Bus A leaves at multiples of 12 minutes, and bus B at multiples of 18 minutes. They leave
+together at the common multiples, and the first one is LCM(12, 18) = 36. So they next leave
+together after 36 minutes, at 8:36.
+
+### Example 2: packs
+
+You have 48 pencils and 60 erasers. You want to pack them into identical packs, with nothing
+left over. What is the greatest number of packs you can make?
+
+The number of packs must divide both 48 and 60, and you want the largest such number. That
+is HCF(48, 60) = 12. So you make 12 packs, each with $48 \div 12 = 4$ pencils and
+$60 \div 12 = 5$ erasers.
+
+<Callout type="tip">
+Look for the key words. "At the same time again" points to the LCM. "Split into the largest
+equal groups" points to the HCF.
+</Callout>
+
+## Common mistakes
+
+- **Calling 1 a prime number.** A prime has exactly two factors, and 1 has only one.
+- **Mixing up HCF and LCM.** The HCF is never bigger than the smaller number, and the LCM is
+  never smaller than the larger one. Use this to check your answer.
+- **Leaving a non-prime in a prime factorisation.** $2 \times 3 \times 10$ equals 60, but 10
+  is not prime. Keep splitting: $60 = 2^2 \times 3 \times 5$.
+- **Missing factor pairs.** Work through the pairs in order, 1, 2, 3, …, until they meet.
+- **Taking too many primes into the HCF.** The HCF only uses primes that both numbers share.
+
+## Summary
+
+- A factor divides a number exactly; a multiple is in its times table.
+- A prime has exactly two factors, 1 and itself. 1 is not prime.
+- Every whole number greater than 1 is a product of primes in exactly one way, such as
+  $360 = 2^3 \times 3^2 \times 5$.
+- The HCF uses the shared primes with their lowest powers; the LCM uses every prime with its
+  highest power.
+- "Together again" problems need the LCM; "largest equal groups" problems need the HCF.

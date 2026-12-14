@@ -1,0 +1,220 @@
+---
+title: Percentages
+description: Find percentages of amounts, percentage changes and original values with multipliers.
+order: 6
+duration: 30
+level: basic
+objectives:
+  - Convert between percentages, fractions and decimals
+  - Find a percentage of an amount
+  - Calculate a percentage increase or decrease
+  - Use multipliers for percentage changes
+  - Find the original value after a percentage change
+quiz:
+  questions:
+    - question: What is 30% of 70?
+      options: ['21', '2.1', '210', '40']
+      answer: '21'
+      explanation: $0.3 \times 70 = 21$. Or 10% of 70 is 7, so 30% is $3 \times 7 = 21$.
+    - question: A price rises from €50 to €60. What is the percentage increase?
+      options: ['10%', '16.7%', '20%', '60%']
+      answer: '20%'
+      explanation: The change is €10, and $\frac{10}{50} = 0.2 = 20\%$. Always divide by the original value.
+    - question: Which multiplier gives a 15% decrease?
+      options: ['0.15', '0.85', '1.15', '1.85']
+      answer: '0.85'
+      explanation: After a 15% decrease, $100\% - 15\% = 85\%$ is left, so multiply by 0.85.
+    - question: After a 25% discount a game costs €36. What was the original price?
+      options: ['€45', '€48', '€27', '€61']
+      answer: '€48'
+      explanation: The sale price is 75% of the original, so the original is $36 \div 0.75 = 48$ euros.
+    - question: A price goes up by 10% and then down by 10%. What happens overall?
+      options: ['It is unchanged', 'It is 1% lower', 'It is 1% higher', 'It is 20% lower']
+      answer: 'It is 1% lower'
+      explanation: $1.1 \times 0.9 = 0.99$, so the final price is 99% of the original.
+---
+
+Sales, interest rates, test scores and phone batteries all use percentages. A "20% off"
+sign or a "5% pay rise" is everyday maths, and it is easy to get wrong. In this lesson you
+learn one tool that handles almost every percentage question: the **multiplier**.
+
+## What a percentage is
+
+"Per cent" means "per hundred". So 35% means 35 out of every 100:
+
+$$
+35\% = \frac{35}{100} = 0.35 = \frac{7}{20}
+$$
+
+To turn a percentage into a decimal, divide by 100. To turn a decimal into a percentage,
+multiply by 100. Here are some values worth knowing by heart:
+
+| Percentage | Fraction | Decimal |
+|---|---|---|
+| 50% | $\frac{1}{2}$ | 0.5 |
+| 25% | $\frac{1}{4}$ | 0.25 |
+| 10% | $\frac{1}{10}$ | 0.1 |
+| 12.5% | $\frac{1}{8}$ | 0.125 |
+| 150% | $\frac{3}{2}$ | 1.5 |
+
+A percentage can be more than 100%. 150% means one and a half times the whole.
+
+## Percentage of an amount
+
+To find a percentage of an amount, turn the percentage into a decimal and multiply. For 15%
+of 80:
+
+$$
+0.15 \times 80 = 12
+$$
+
+You can also do it in your head. 10% of 80 is 8, and 5% is half of that, 4. So 15% is
+$8 + 4 = 12$.
+
+To write one amount as a **percentage of another**, divide, then multiply by 100%. If you
+score 18 out of 24 on a test:
+
+$$
+\frac{18}{24} = 0.75 = 75\%
+$$
+
+## Percentage change
+
+When a value changes, the percentage change compares the change with the **original** value:
+
+$$
+\text{percentage change} = \frac{\text{change}}{\text{original}} \times 100\%
+$$
+
+**An increase.** A price goes from €40 to €46. The change is €6, so
+
+$$
+\frac{6}{40} = 0.15 = 15\%
+$$
+
+That is a 15% increase.
+
+**A decrease.** A town's population goes from 2500 to 2150. The change is
+$2150 - 2500 = -350$, so
+
+$$
+\frac{-350}{2500} = -0.14 = -14\%
+$$
+
+The minus sign tells you it went down: a 14% decrease.
+
+<Callout type="warning">
+Always divide by the **original** value, the one before the change. Dividing by the new
+value gives a different, wrong answer.
+</Callout>
+
+## Multipliers
+
+After a 5% increase, you have the original 100% plus 5% more, which is 105%. So you can do
+the whole increase in one step by multiplying by 1.05. This number is the **multiplier**.
+
+- An increase of $p\%$ means multiplying by $1 + \frac{p}{100}$.
+- A decrease of $p\%$ means multiplying by $1 - \frac{p}{100}$.
+
+**Example: a pay rise.** A salary of €1800 a month rises by 5%. The multiplier is 1.05:
+
+$$
+1800 \times 1.05 = 1890
+$$
+
+The new salary is €1890.
+
+**Example: a sale.** A jacket costs €65 and is 20% off. After a 20% decrease, 80% is left,
+so the multiplier is 0.8:
+
+$$
+65 \times 0.8 = 52
+$$
+
+The sale price is €52.
+
+## Reverse percentages
+
+Sometimes you know the value **after** the change and want the original. The multiplier
+works backwards too: **divide** by it.
+
+**Example: before the sale.** After a 20% discount, a jacket costs €52. The original price
+times 0.8 gave 52, so
+
+$$
+52 \div 0.8 = 65
+$$
+
+The original price was €65. It is **not** $52 \times 1.2 = 62.40$. Adding 20% to the sale
+price uses 20% of the wrong amount.
+
+**Example: before tax.** A price including 11% tax is €333. The multiplier for the tax is
+1.11, so the price before tax is
+
+$$
+333 \div 1.11 = 300
+$$
+
+The price before tax was €300.
+
+## Repeated percentage change
+
+When one change follows another, multiply by each multiplier in turn.
+
+**Up and down.** €200 goes up by 10% and then down by 10%:
+
+$$
+\begin{aligned}
+200 \times 1.1 &= 220 && \text{up 10\%} \\
+220 \times 0.9 &= 198 && \text{down 10\%}
+\end{aligned}
+$$
+
+You don't get back to €200. The second 10% is taken from a bigger amount. Overall, the
+multiplier is $1.1 \times 0.9 = 0.99$, which is a 1% decrease.
+
+**Compound interest.** You put €1000 in a savings account that pays 5% interest a year. Each
+year the amount is multiplied by 1.05, so after 3 years you have
+
+$$
+1000 \times 1.05 \times 1.05 \times 1.05 = 1000 \times 1.05^3 = 1157.625
+$$
+
+That is about €1157.63. Growth that multiplies by the same number again and again is called
+**exponential growth**. It gets its own chapter later.
+
+### Your turn
+
+€2000 grows by 10% each year. This program should print the amount after each of 3 years,
+but it adds €10 each year instead. Fix it.
+
+```js exercise expected="2200.00\n2420.00\n2662.00" hint="A 10% increase means multiplying by 1.1."
+// €2000 grows by 10% each year. Print the amount after each of 3 years.
+let amount = 2000;
+for (let year = 1; year <= 3; year++) {
+  amount = amount + 10;
+  console.log(amount.toFixed(2));
+}
+```
+
+## Common mistakes
+
+- **Dividing by the new value** when working out a percentage change. Always divide by the
+  original.
+- **Reversing a percentage the wrong way.** To undo a 20% discount on €52, divide by the
+  multiplier ($52 \div 0.8$), don't add 20% ($52 \times 1.2$).
+- **Adding successive percentages.** +10% and then −10% is not "no change"; it is a 1%
+  decrease.
+- **Using the wrong multiplier for a decrease.** A 15% decrease uses 0.85, not 0.15.
+- **Confusing 0.5% with 0.5.** 0.5 is 50%; 0.5% is the decimal 0.005.
+
+## Summary
+
+- A percentage is a number out of 100: $35\% = 0.35 = \frac{7}{20}$.
+- To find a percentage of an amount, multiply by the decimal: 15% of 80 is
+  $0.15 \times 80 = 12$.
+- Percentage change is the change divided by the original value.
+- An increase of $p\%$ multiplies by $1 + \frac{p}{100}$; a decrease multiplies by
+  $1 - \frac{p}{100}$.
+- To find the original value, divide by the multiplier.
+- For repeated changes, multiply the multipliers.
